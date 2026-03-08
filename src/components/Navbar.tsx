@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Download, Monitor, MonitorOff } from 'lucide-react';
+import { Menu, X, FileText, Monitor, MonitorOff } from 'lucide-react';
+import { useResumeModal } from '@/hooks/useResumeModal';
 import { Button } from '@/components/ui/button';
 import { use3DMode } from '@/hooks/use3DMode';
 import { toast } from 'sonner';
