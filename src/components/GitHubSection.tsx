@@ -1,9 +1,10 @@
-import { Github, Star, GitFork } from 'lucide-react';
+import { Github, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const repos = [
+  { name: 'Zentry', description: 'Award-winning game-style website clone with GSAP animations', lang: 'JavaScript', stars: 0 },
   { name: 'vibe', description: 'Collaborative platform for real-time team work', lang: 'TypeScript', stars: 1 },
   { name: 'Chat-With-Web', description: 'AI chatbot to chat with web content using RAG', lang: 'TypeScript', stars: 0 },
   { name: 'agentic-rag', description: 'Agentic RAG system with tool-calling & multi-step reasoning', lang: 'TypeScript', stars: 0 },
@@ -11,7 +12,6 @@ const repos = [
   { name: 'figma', description: 'Collaborative web design platform (Figma-like)', lang: 'TypeScript', stars: 0 },
   { name: 'form_field_detection', description: 'ML-based form field detection from document images', lang: 'Python', stars: 0 },
   { name: 'aura-social-media-platform', description: 'Instagram-like social media platform', lang: 'TypeScript', stars: 0 },
-  { name: 'Zentry', description: 'Award-winning game-style website clone', lang: 'JavaScript', stars: 0 },
 ];
 
 const langColors: Record<string, string> = {
@@ -51,7 +51,6 @@ export default function GitHubSection() {
               className={`glass rounded-xl p-5 block group relative overflow-hidden transition-all duration-700 hover:border-primary/20 hover:scale-[1.02] ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
               style={{ transitionDelay: `${i * 80}ms` }}
             >
-              {/* Hover line */}
               <div className="absolute top-0 left-0 w-0 group-hover:w-full h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-500" />
               
               <div className="flex items-center gap-2 mb-3">

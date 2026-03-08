@@ -63,8 +63,8 @@ export default function ContactSection() {
           </p>
         </div>
 
-        <div className={`max-w-4xl mx-auto grid md:grid-cols-5 gap-10 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`} style={{ transitionDelay: '200ms' }}>
-          <form onSubmit={handleSubmit} className="md:col-span-3 space-y-5">
+        <div className={`max-w-4xl mx-auto grid md:grid-cols-2 gap-10 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`} style={{ transitionDelay: '200ms' }}>
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div className="relative group">
               <Input
                 placeholder="Your name"
@@ -100,21 +100,21 @@ export default function ContactSection() {
             </Button>
           </form>
 
-          <div className="md:col-span-2 flex flex-col justify-center gap-3">
+          <div className="flex flex-col gap-3">
             {socials.map(({ icon: Icon, href, label, detail }, i) => (
               <a
                 key={label}
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`flex items-center gap-4 glass rounded-xl p-4 group relative overflow-hidden transition-all duration-500 hover:border-primary/20 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'}`}
+                className={`flex items-center gap-4 glass rounded-xl p-4 group relative overflow-hidden transition-all duration-500 hover:border-primary/20 flex-1 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'}`}
                 style={{ transitionDelay: `${400 + i * 80}ms` }}
               >
                 <div className="absolute top-0 left-0 h-0 group-hover:h-full w-[2px] bg-gradient-to-b from-primary to-accent transition-all duration-500" />
                 <Icon size={18} className="text-primary group-hover:scale-110 transition-transform duration-300 shrink-0" />
-                <div>
+                <div className="min-w-0">
                   <span className="text-sm font-medium text-foreground block">{label}</span>
-                  <span className="text-xs text-muted-foreground">{detail}</span>
+                  <span className="text-xs text-muted-foreground truncate block">{detail}</span>
                 </div>
               </a>
             ))}
