@@ -16,16 +16,28 @@ import Footer from '@/components/Footer';
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Naveen R',
-  jobTitle: 'AI Engineer | Full-Stack Developer',
-  url: 'https://naveenr.dev',
-  email: 'naveenr08012005@gmail.com',
-  sameAs: [
-    'https://github.com/Naveen-671',
-    'https://www.linkedin.com/in/naveen-r-4413822a1/',
-    'https://leetcode.com/u/TPzIqmrcK5/',
-    'https://geeksforgeeks.org/user/naveenr09bgm/',
+  '@graph': [
+    {
+      '@type': 'Person',
+      name: 'Naveen R',
+      jobTitle: 'AI Engineer | Full-Stack Developer',
+      url: 'https://naveenr.dev',
+      email: 'naveenr08012005@gmail.com',
+      sameAs: [
+        'https://github.com/Naveen-671',
+        'https://www.linkedin.com/in/naveen-r-4413822a1/',
+        'https://huggingface.co/Naveen671',
+        'https://leetcode.com/u/TPzIqmrcK5/',
+        'https://geeksforgeeks.org/user/naveenr09bgm/',
+      ],
+    },
+    {
+      '@type': 'ScholarlyArticle',
+      name: 'Collaborative Web Designing Platform Using Liveblocks',
+      author: { '@type': 'Person', name: 'Naveen R' },
+      publisher: { '@type': 'Organization', name: 'IJRASET' },
+      description: 'Research paper on real-time collaborative design with live cursors, presence awareness, and AI-assisted code generation.',
+    },
   ],
 };
 

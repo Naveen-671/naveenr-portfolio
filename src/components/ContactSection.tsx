@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Linkedin, Github, Send, Code2, BookOpen } from 'lucide-react';
+import { Mail, Linkedin, Github, Send, Code2, BookOpen, Brain } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -17,6 +17,7 @@ const socials = [
   { icon: Mail, href: 'mailto:naveenr08012005@gmail.com', label: 'Email', detail: 'naveenr08012005@gmail.com' },
   { icon: Linkedin, href: 'https://www.linkedin.com/in/naveen-r-4413822a1/', label: 'LinkedIn', detail: 'naveen-r' },
   { icon: Github, href: 'https://github.com/Naveen-671', label: 'GitHub', detail: 'Naveen-671' },
+  { icon: Brain, href: 'https://huggingface.co/Naveen671', label: 'HuggingFace', detail: 'Naveen671' },
   { icon: Code2, href: 'https://leetcode.com/u/TPzIqmrcK5/', label: 'LeetCode', detail: 'TPzIqmrcK5' },
   { icon: BookOpen, href: 'https://geeksforgeeks.org/user/naveenr09bgm/', label: 'GeeksforGeeks', detail: 'naveenr09bgm' },
 ];

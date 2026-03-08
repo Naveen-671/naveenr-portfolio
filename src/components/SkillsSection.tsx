@@ -1,5 +1,6 @@
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { lazy, Suspense } from 'react';
+import { use3DMode } from '@/hooks/use3DMode';
 
 const SkillsGraph3D = lazy(() => import('./3d/SkillsGraph3D'));
 
@@ -14,13 +15,16 @@ const categories = [
 
 export default function SkillsSection() {
   const { ref, isVisible } = useScrollReveal();
+  const is3D = use3DMode((s) => s.enabled);
 
   return (
     <section id="skills" className="py-28 relative" ref={ref}>
       {/* 3D Neural Network Background */}
-      <Suspense fallback={null}>
-        <SkillsGraph3D />
-      </Suspense>
+      {is3D && (
+        <Suspense fallback={null}>
+          <SkillsGraph3D />
+        </Suspense>
+      )}
 
       <div className="container mx-auto px-4 relative z-10">
         <div className={`text-center mb-20 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>

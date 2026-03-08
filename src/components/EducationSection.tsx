@@ -1,4 +1,4 @@
-import { GraduationCap, Award, ExternalLink } from 'lucide-react';
+import { GraduationCap, Award, ExternalLink, FileText } from 'lucide-react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const certs = [
@@ -19,6 +19,15 @@ const certs = [
     provider: 'Hugging Face',
     detail: 'Course with 72K+ enrollments covering agentic AI, tool-calling, multi-agent orchestration, and RAG agents. Dual certification.',
     color: 'neon-cyan',
+  },
+];
+
+const publications = [
+  {
+    title: 'Collaborative Web Designing Platform Using Liveblocks',
+    journal: 'IJRASET — International Journal for Research in Applied Science & Engineering Technology',
+    description: 'Research paper on building a real-time collaborative design platform with live cursors, presence awareness, component libraries, and AI-assisted code generation using Liveblocks and WebContainers.',
+    tags: ['Liveblocks', 'Real-time Collaboration', 'WebContainers', 'AI Code Generation'],
   },
 ];
 
@@ -62,6 +71,36 @@ export default function EducationSection() {
               </div>
             </div>
           </div>
+
+          {/* Publications */}
+          {publications.map((pub, i) => (
+            <div
+              key={pub.title}
+              className={`glass rounded-2xl p-8 relative overflow-hidden group transition-all duration-700 hover:border-primary/20 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+              style={{ transitionDelay: `${150 + i * 150}ms` }}
+            >
+              <div className="absolute top-0 left-0 w-0 group-hover:w-full h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-700" />
+              
+              <div className="flex items-start gap-5">
+                <div className="p-3 rounded-xl bg-muted/60 text-primary group-hover:scale-110 transition-transform duration-500">
+                  <FileText size={28} />
+                </div>
+                <div className="flex-1">
+                  <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider mb-2 block">Published Research</span>
+                  <h3 className="text-lg font-bold mb-1 group-hover:text-primary transition-colors duration-300">{pub.title}</h3>
+                  <p className="text-xs text-primary/70 font-medium mb-3">{pub.journal}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">{pub.description}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {pub.tags.map((tag) => (
+                      <span key={tag} className="text-[10px] font-medium text-primary/80 bg-primary/10 px-2 py-1 rounded-md">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
 
           {/* Certifications */}
           <div className="grid md:grid-cols-3 gap-6">

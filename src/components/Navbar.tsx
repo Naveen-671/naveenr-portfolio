@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Download } from 'lucide-react';
+import { Menu, X, Download, Monitor, MonitorOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { use3DMode } from '@/hooks/use3DMode';
 
 const links = [
   { label: 'About', href: '#hero' },
@@ -15,6 +16,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('#hero');
   const [scrolled, setScrolled] = useState(false);
+  const { enabled: is3D, toggle: toggle3D } = use3DMode();
 
   useEffect(() => {
     const sections = links.map((l) => document.querySelector(l.href));
@@ -67,7 +69,23 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
-          <Button size="sm" asChild className="gap-2 ml-4 glow-blue">
+          
+          {/* 3D Mode Toggle */}
+          <button
+            onClick={toggle3D}
+            className={`ml-2 p-2 rounded-lg text-xs font-medium transition-all duration-300 flex items-center gap-1.5 ${
+              is3D
+                ? 'text-primary bg-primary/10'
+                : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+            }`}
+            aria-label={is3D ? 'Disable 3D mode' : 'Enable 3D mode'}
+            title={is3D ? '3D Mode: ON' : '3D Mode: OFF'}
+          >
+            {is3D ? <Monitor size={14} /> : <MonitorOff size={14} />}
+            <span className="hidden lg:inline">3D</span>
+          </button>
+
+          <Button size="sm" asChild className="gap-2 ml-2 glow-blue">
             <a href="/Naveen_R_Resume.pdf" download>
               <Download className="h-3.5 w-3.5" /> Resume
             </a>
@@ -75,13 +93,22 @@ export default function Navbar() {
         </div>
 
         {/* Mobile toggle */}
-        <button
-          className="md:hidden text-foreground"
-          onClick={() => setOpen(!open)}
-          aria-label={open ? 'Close menu' : 'Open menu'}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <div className="md:hidden flex items-center gap-2">
+          <button
+            onClick={toggle3D}
+            className={`p-2 rounded-lg transition-all duration-300 ${is3D ? 'text-primary' : 'text-muted-foreground'}`}
+            aria-label={is3D ? 'Disable 3D mode' : 'Enable 3D mode'}
+          >
+            {is3D ? <Monitor size={18} /> : <MonitorOff size={18} />}
+          </button>
+          <button
+            className="text-foreground"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}

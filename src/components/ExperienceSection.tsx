@@ -2,6 +2,14 @@ import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const experiences = [
   {
+    company: 'Cryptotech',
+    role: 'Full-Stack Developer Intern',
+    period: '2024 – Present',
+    description:
+      'Built production-grade e-commerce and social media platforms from the ground up. Developed a Qwen-VL-based form field parser that extracts structured data from document images using vision-language models. Implemented agentic RAG systems with multi-step reasoning and tool-calling for enterprise document workflows.',
+    highlights: ['E-commerce platform', 'Instagram clone', 'Qwen-VL Form Parser', 'Agentic RAG systems'],
+  },
+  {
     company: 'ScalePods',
     role: 'AI Automation Intern',
     period: '2024',
