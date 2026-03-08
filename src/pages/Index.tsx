@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet-async';
 import Navbar from '@/components/Navbar';
 import ScrollProgress from '@/components/ScrollProgress';
 import FloatingElements from '@/components/FloatingElements';
+import MouseSpotlight from '@/components/MouseSpotlight';
 import HeroSection from '@/components/HeroSection';
 import GlowingDivider from '@/components/GlowingDivider';
 import MetricsStrip from '@/components/MetricsStrip';
@@ -23,6 +24,8 @@ const jsonLd = {
   sameAs: [
     'https://github.com/Naveen-671',
     'https://www.linkedin.com/in/naveen-r-4413822a1/',
+    'https://leetcode.com/u/TPzIqmrcK5/',
+    'https://geeksforgeeks.org/user/naveenr09bgm/',
   ],
 };
 
@@ -41,6 +44,7 @@ const Index = () => (
     </Helmet>
     <ScrollProgress />
     <Navbar />
+    <MouseSpotlight />
     <FloatingElements />
     <main className="relative z-10">
       <HeroSection />
