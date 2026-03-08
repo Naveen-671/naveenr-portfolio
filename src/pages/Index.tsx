@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import Navbar from '@/components/Navbar';
 import ResumePreviewModal from '@/components/ResumePreviewModal';
+import ScrollProgress from '@/components/ScrollProgress';
 import FloatingElements from '@/components/FloatingElements';
 import MouseSpotlight from '@/components/MouseSpotlight';
 import HeroSection from '@/components/HeroSection';
