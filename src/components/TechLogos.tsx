@@ -144,6 +144,141 @@ export function N8nLogo({ size = 20, className }: LogoProps) {
   );
 }
 
+export function GitLogo({ size = 20, className }: LogoProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className}>
+      <path d="M23.546 10.93L13.067.452a1.55 1.55 0 00-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 012.327 2.341l2.66 2.66a1.838 1.838 0 11-1.103 1.03l-2.48-2.48v6.53a1.838 1.838 0 11-1.51-.048V8.79a1.838 1.838 0 01-.998-2.41L7.62 3.636.452 10.806a1.55 1.55 0 000 2.188l10.48 10.477a1.55 1.55 0 002.186 0l10.43-10.43a1.55 1.55 0 000-2.188" fill="#F05032"/>
+    </svg>
+  );
+}
+
+export function VercelLogo({ size = 20, className }: LogoProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className}>
+      <path d="M12 2L2 19.5h20L12 2z" fill="white"/>
+    </svg>
+  );
+}
+
+export function JavaLogo({ size = 20, className }: LogoProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className}>
+      <rect width="24" height="24" rx="3" fill="#ED8B00"/>
+      <text x="12" y="16" textAnchor="middle" fill="white" fontSize="10" fontWeight="bold" fontFamily="serif">J</text>
+    </svg>
+  );
+}
+
+export function FastAPILogo({ size = 20, className }: LogoProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className}>
+      <rect width="24" height="24" rx="3" fill="#009688"/>
+      <path d="M13 4L7 13h5l-1 7 6-9h-5l1-7z" fill="white"/>
+    </svg>
+  );
+}
+
+export function MongoDBLogo({ size = 20, className }: LogoProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className}>
+      <path d="M12.5 2c0 3.07-3 5.5-3 8.5a3 3 0 003 3 3 3 0 003-3C15.5 7.5 12.5 5.07 12.5 2z" fill="#4DB33D"/>
+      <path d="M12 13.5v8.5s.5 0 .5-.5v-8h-.5z" fill="#3F9B34"/>
+      <rect x="11.5" y="13" width="1" height="9" rx=".5" fill="#4DB33D" opacity="0.5"/>
+    </svg>
+  );
+}
+
+export function PostgreSQLLogo({ size = 20, className }: LogoProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className}>
+      <rect width="24" height="24" rx="3" fill="#336791"/>
+      <path d="M12 5a5 5 0 00-5 5c0 3 2 5 5 7 3-2 5-4 5-7a5 5 0 00-5-5z" fill="white" opacity="0.3"/>
+      <text x="12" y="16" textAnchor="middle" fill="white" fontSize="7" fontWeight="bold" fontFamily="monospace">PG</text>
+    </svg>
+  );
+}
+
+export function SQLLogo({ size = 20, className }: LogoProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className}>
+      <rect width="24" height="24" rx="3" fill="#CC2927"/>
+      <text x="12" y="16" textAnchor="middle" fill="white" fontSize="8" fontWeight="bold" fontFamily="monospace">SQL</text>
+    </svg>
+  );
+}
+
+export function TailwindLogo({ size = 20, className }: LogoProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className}>
+      <path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z" fill="#06B6D4"/>
+    </svg>
+  );
+}
+
+export function HTMLLogo({ size = 20, className }: LogoProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className}>
+      <path d="M3 2l1.578 17.824L12 22l7.468-2.175L21 2H3zm14.256 5.996H9.35l.25 2.784h7.376l-.75 8.34L12 20.4v.015l-.06.017-4.196-1.164-.288-3.232h2.733l.147 1.65 1.664.45 1.664-.45.174-1.94H7.93L7.2 7.97h9.782l-.726.026z" fill="#E44D26"/>
+    </svg>
+  );
+}
+
+export function CSSLogo({ size = 20, className }: LogoProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className}>
+      <path d="M3 2l1.578 17.824L12 22l7.468-2.175L21 2H3zm14.256 5.996l-.494 5.545-.352 3.945L12 18.8v.014l-.06.018-4.196-1.164-.288-3.232h2.733l.147 1.65 1.664.45 1.664-.45.174-1.94H7.93l-.496-5.572-.106-1.178h9.782l-.208 2.326-.226 2.524H9.35l.25 2.784h5.026l-.37 4.146z" fill="#1572B6"/>
+    </svg>
+  );
+}
+
+export function ExpressLogo({ size = 20, className }: LogoProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className}>
+      <rect width="24" height="24" rx="3" fill="#333333"/>
+      <text x="12" y="15" textAnchor="middle" fill="white" fontSize="6" fontWeight="bold" fontFamily="monospace">EX</text>
+    </svg>
+  );
+}
+
+export function NextJSLogo({ size = 20, className }: LogoProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className}>
+      <circle cx="12" cy="12" r="11" fill="black" stroke="white" strokeWidth="1"/>
+      <path d="M10 8v8l6-4z" fill="white"/>
+    </svg>
+  );
+}
+
+export function PineconeLogo({ size = 20, className }: LogoProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className}>
+      <rect width="24" height="24" rx="3" fill="#1A1A2E"/>
+      <path d="M12 4l2 4-2 2-2-2 2-4zm0 8l2 4-2 2-2-2 2-4z" fill="#00C4B4"/>
+    </svg>
+  );
+}
+
+export function ChromaDBLogo({ size = 20, className }: LogoProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className}>
+      <rect width="24" height="24" rx="3" fill="#FF6F61"/>
+      <circle cx="9" cy="12" r="3" fill="#FFD700" opacity="0.8"/>
+      <circle cx="15" cy="12" r="3" fill="#4169E1" opacity="0.8"/>
+      <circle cx="12" cy="9" r="3" fill="#32CD32" opacity="0.8"/>
+    </svg>
+  );
+}
+
+export function PostmanLogo({ size = 20, className }: LogoProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className}>
+      <rect width="24" height="24" rx="3" fill="#FF6C37"/>
+      <circle cx="12" cy="12" r="5" fill="white" opacity="0.3"/>
+      <path d="M10 9l5 3-5 3V9z" fill="white"/>
+    </svg>
+  );
+}
+
 // Map skill/provider names to their logo components
 export const techLogoMap: Record<string, React.FC<LogoProps>> = {
   'Python': PythonLogo,
@@ -161,6 +296,21 @@ export const techLogoMap: Record<string, React.FC<LogoProps>> = {
   'freeCodeCamp': FreeCodeCampLogo,
   'LangChain': LangChainLogo,
   'n8n': N8nLogo,
+  'Git': GitLogo,
+  'Vercel': VercelLogo,
+  'Java': JavaLogo,
+  'FastAPI': FastAPILogo,
+  'MongoDB': MongoDBLogo,
+  'PostgreSQL': PostgreSQLLogo,
+  'SQL': SQLLogo,
+  'TailwindCSS': TailwindLogo,
+  'HTML': HTMLLogo,
+  'CSS': CSSLogo,
+  'Express.js': ExpressLogo,
+  'Next.js': NextJSLogo,
+  'Pinecone': PineconeLogo,
+  'ChromaDB': ChromaDBLogo,
+  'Postman': PostmanLogo,
 };
 
 // Get a logo for a provider name (checks partial matches)
