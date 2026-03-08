@@ -1,7 +1,9 @@
 import { ExternalLink, Github } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
-import { useRef, useState } from 'react';
+import { useRef, useState, lazy, Suspense } from 'react';
+
+const ProjectHolograms = lazy(() => import('./3d/ProjectHolograms'));
 
 const projects = [
   {
@@ -73,18 +75,13 @@ function ProjectCard({ project, index, isVisible }: { project: typeof projects[0
       className={`glass rounded-2xl p-8 group relative overflow-hidden transition-all duration-700 hover:border-primary/30 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-16'}`}
       style={{ transitionDelay: `${index * 200}ms`, willChange: 'transform' }}
     >
-      {/* Mouse-tracking spotlight */}
       <div
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
         style={{
           background: `radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, hsla(var(--neon-blue) / 0.08), transparent 40%)`,
         }}
       />
-
-      {/* Gradient border glow on hover */}
       <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none border-gradient" />
-
-      {/* Top color bar */}
       <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-${project.color} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
 
       <div className="relative z-10">
@@ -98,9 +95,7 @@ function ProjectCard({ project, index, isVisible }: { project: typeof projects[0
           </div>
         </div>
 
-        <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-          {project.description}
-        </p>
+        <p className="text-sm text-muted-foreground mb-6 leading-relaxed">{project.description}</p>
 
         <ul className="grid grid-cols-2 gap-2 mb-6">
           {project.features.map((f, fi) => (
@@ -132,7 +127,12 @@ export default function ProjectsSection() {
 
   return (
     <section id="projects" className="py-28 relative" ref={ref}>
-      <div className="container mx-auto px-4">
+      {/* 3D Holographic Background */}
+      <Suspense fallback={null}>
+        <ProjectHolograms />
+      </Suspense>
+
+      <div className="container mx-auto px-4 relative z-10">
         <div className={`text-center mb-20 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
           <span className="text-xs font-semibold text-primary uppercase tracking-[0.3em] mb-4 block">Portfolio</span>
           <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-4">
