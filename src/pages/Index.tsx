@@ -56,7 +56,7 @@ const Index = () => (
     </Helmet>
     <ScrollProgress />
     <Navbar />
-    <MouseSpotlight />
+    <ResumePreviewModal />
     <FloatingElements />
     <main className="relative z-10">
       <HeroSection />
