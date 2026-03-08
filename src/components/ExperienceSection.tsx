@@ -16,20 +16,24 @@ const experiences = [
 ];
 
 export default function ExperienceSection() {
-  const ref = useScrollReveal();
+  const { ref, isVisible } = useScrollReveal();
 
   return (
-    <section id="experience" className="py-24 border-t border-border" ref={ref}>
-      <div className="section-fade container mx-auto px-4" ref={ref}>
-        <div className="text-center mb-16">
+    <section id="experience" className="py-24" ref={ref}>
+      <div className="container mx-auto px-4">
+        <div className={`text-center mb-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
           <h2 className="text-3xl md:text-5xl font-bold mb-4">
             Work <span className="gradient-text">Experience</span>
           </h2>
         </div>
 
         <div className="max-w-2xl mx-auto space-y-6">
-          {experiences.map((exp) => (
-            <div key={exp.company} className="glass rounded-xl p-6 card-hover relative">
+          {experiences.map((exp, i) => (
+            <div
+              key={exp.company}
+              className={`glass rounded-xl p-6 card-hover relative transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+              style={{ transitionDelay: `${i * 200}ms` }}
+            >
               <div className="absolute top-6 left-0 w-1 h-10 rounded-r-full bg-gradient-to-b from-primary to-accent" />
               <h3 className="text-lg font-semibold">{exp.company}</h3>
               <p className="text-sm text-primary font-medium mb-3">{exp.role}</p>

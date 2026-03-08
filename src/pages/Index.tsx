@@ -1,6 +1,9 @@
 import { Helmet } from 'react-helmet-async';
 import Navbar from '@/components/Navbar';
+import ScrollProgress from '@/components/ScrollProgress';
+import FloatingElements from '@/components/FloatingElements';
 import HeroSection from '@/components/HeroSection';
+import GlowingDivider from '@/components/GlowingDivider';
 import MetricsStrip from '@/components/MetricsStrip';
 import ProjectsSection from '@/components/ProjectsSection';
 import SkillsSection from '@/components/SkillsSection';
@@ -36,15 +39,24 @@ const Index = () => (
       <meta property="og:type" content="website" />
       <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
     </Helmet>
+    <ScrollProgress />
     <Navbar />
-    <main>
+    <FloatingElements />
+    <main className="relative z-10">
       <HeroSection />
+      <GlowingDivider />
       <MetricsStrip />
+      <GlowingDivider />
       <ProjectsSection />
+      <GlowingDivider />
       <SkillsSection />
+      <GlowingDivider />
       <ExperienceSection />
+      <GlowingDivider />
       <EducationSection />
+      <GlowingDivider />
       <GitHubSection />
+      <GlowingDivider />
       <ContactSection />
     </main>
     <Footer />
