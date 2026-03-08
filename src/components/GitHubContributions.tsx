@@ -117,11 +117,14 @@ export default function GitHubContributions() {
       <div className="glass rounded-xl p-4 md:p-6 overflow-x-auto">
         {/* Month labels */}
         <div className="relative mb-2" style={{ height: '16px' }}>
-          <div className="relative" style={{ width: `${weeks.length * 13 + (weeks.length - 1) * 3}px` }}>
-            {monthLabels.map((m, i) => (
+          <div className="relative" style={{ width: `${weeks.length * 16}px` }}>
+            {monthLabels.filter((m, i, arr) => {
+              if (i === 0) return true;
+              return (m.col - arr[i - 1].col) >= 3;
+            }).map((m, i) => (
               <span
                 key={i}
-                className="absolute text-[10px] text-muted-foreground leading-4"
+                className="absolute text-[10px] text-muted-foreground leading-4 whitespace-nowrap"
                 style={{ left: `${m.col * 16}px` }}
               >
                 {m.label}
