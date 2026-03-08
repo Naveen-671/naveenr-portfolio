@@ -4,23 +4,15 @@ const experiences = [
   {
     company: 'Cryptotech',
     role: 'Full-Stack Developer Intern',
-    period: '2024 – Present',
+    period: 'Feb 2026 – Present',
     description:
       'Developed a Qwen-VL-based form field parser that extracts structured data from document images using vision-language models. Implemented agentic RAG systems with multi-step reasoning and tool-calling for enterprise document workflows.',
     highlights: ['Qwen-VL Form Parser', 'Agentic RAG systems', 'Vision-Language Models', 'Enterprise Workflows'],
   },
   {
-    company: 'CodeAlpha',
-    role: 'Full-Stack Developer Intern',
-    period: '2024',
-    description:
-      'Built production-grade e-commerce and social media platforms from the ground up. Developed a full-featured online store with product catalog, cart, checkout, and payment integration. Created an Instagram-style social media app with user feeds, image uploads, likes, comments, and real-time notifications.',
-    highlights: ['E-commerce platform', 'Instagram clone', 'Payment integration', 'Real-time notifications'],
-  },
-  {
     company: 'ScalePods',
     role: 'AI Automation Intern',
-    period: '2024',
+    period: 'Oct 2025 – Jan 2026',
     description:
       'Built AI-driven WhatsApp outreach automation using Apify and n8n workflows. Developed conversational AI agents to qualify leads, schedule meetings, and track interactions across multiple channels.',
     highlights: ['WhatsApp AI automation', 'n8n workflow orchestration', 'Lead qualification agents', 'CRM integration'],
@@ -28,10 +20,18 @@ const experiences = [
   {
     company: 'Infosys Springboard',
     role: 'AI Intern',
-    period: '2024',
+    period: 'Oct 2025 – Dec 2025',
     description:
       'Built an AI financial document analysis platform using NLP pipelines and RAG-based querying to extract insights from financial reports. Implemented entity extraction, sentiment analysis, and interactive visualizations.',
     highlights: ['NLP pipelines', 'RAG-based querying', 'Financial report analysis', 'Named entity recognition'],
+  },
+  {
+    company: 'CodeAlpha',
+    role: 'Full-Stack Developer Intern',
+    period: 'Sep 2024',
+    description:
+      'Built production-grade e-commerce and social media platforms from the ground up. Developed a full-featured online store with product catalog, cart, checkout, and payment integration. Created an Instagram-style social media app with user feeds, image uploads, likes, comments, and real-time notifications.',
+    highlights: ['E-commerce platform', 'Instagram clone', 'Payment integration', 'Real-time notifications'],
   },
 ];
 
@@ -77,12 +77,12 @@ export default function ExperienceSection() {
                 {/* Animated side bar */}
                 <div className={`absolute ${i % 2 === 0 ? 'left-0' : 'right-0 md:left-0'} top-0 w-[3px] h-0 group-hover:h-full bg-gradient-to-b from-primary to-accent transition-all duration-700`} />
                 
-                <div className="flex items-center justify-between mb-3">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
                   <div>
                     <h3 className="text-lg font-bold">{exp.company}</h3>
                     <p className="text-sm text-primary font-medium">{exp.role}</p>
                   </div>
-                  <span className="text-xs text-muted-foreground font-mono bg-muted/60 px-2 py-1 rounded-md">{exp.period}</span>
+                  <span className="text-xs text-muted-foreground font-mono bg-muted/60 px-2 py-1 rounded-md whitespace-nowrap self-start">{exp.period}</span>
                 </div>
                 
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">{exp.description}</p>

@@ -8,6 +8,16 @@ const ProjectHolograms = lazy(() => import('./3d/ProjectHolograms'));
 
 const projects = [
   {
+    title: 'Zentry — Award-Winning Game Website Clone',
+    description:
+      'A visually stunning, award-winning game-style website clone built with cinematic scroll animations, GSAP-powered transitions, and immersive UI design inspired by Zentry.',
+    features: ['Cinematic scroll animations', 'GSAP transitions', 'Immersive UI design', 'Responsive layout', 'Video backgrounds', 'Interactive hover effects'],
+    stack: ['React', 'GSAP', 'Tailwind CSS'],
+    color: 'neon-blue',
+    github: 'https://github.com/Naveen-671/Zentry',
+    liveDemo: 'https://zentry-ecru-sigma.vercel.app/',
+  },
+  {
     title: 'E-Commerce Store',
     description:
       'Full-stack e-commerce platform with product catalog, cart management, checkout flow, and order tracking. Built during CodeAlpha internship with responsive design and real-time inventory updates.',

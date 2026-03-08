@@ -1,5 +1,6 @@
-import { GraduationCap, Award, FileText } from 'lucide-react';
+import { GraduationCap, Award, FileText, ExternalLink } from 'lucide-react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { getProviderLogo } from './TechLogos';
 
 const certs = [
   {
@@ -52,6 +53,7 @@ const publications = [
     journal: 'IJRASET — International Journal for Research in Applied Science & Engineering Technology',
     description: 'Research paper on building a real-time collaborative design platform with live cursors, presence awareness, component libraries, and AI-assisted code generation using Liveblocks and WebContainers.',
     tags: ['Liveblocks', 'Real-time Collaboration', 'WebContainers', 'AI Code Generation'],
+    url: 'https://www.ijraset.com/best-journal/collaborative-web-designing-platform-using-liveblocks',
   },
 ];
 
@@ -114,12 +116,22 @@ export default function EducationSection() {
                   <h3 className="text-lg font-bold mb-1 group-hover:text-primary transition-colors duration-300">{pub.title}</h3>
                   <p className="text-xs text-primary/70 font-medium mb-3">{pub.journal}</p>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-4">{pub.description}</p>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     {pub.tags.map((tag) => (
                       <span key={tag} className="text-[10px] font-medium text-primary/80 bg-primary/10 px-2 py-1 rounded-md">
                         {tag}
                       </span>
                     ))}
+                    {pub.url && (
+                      <a
+                        href={pub.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:underline ml-auto"
+                      >
+                        Read Paper <ExternalLink size={12} />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
@@ -128,36 +140,42 @@ export default function EducationSection() {
 
           {/* Certifications */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {certs.map((cert, i) => (
-              <div
-                key={cert.name}
-                className={`glass rounded-2xl p-6 group relative overflow-hidden transition-all duration-700 hover:border-primary/20 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-90'}`}
-                style={{ transitionDelay: `${200 + i * 100}ms` }}
-              >
-                <div className="absolute top-0 left-0 w-0 group-hover:w-full h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-700" />
-                
-                <div className="flex items-center gap-3 mb-4">
-                  {/* Brand color dot as logo indicator */}
-                  <div
-                    className="h-8 w-8 rounded-lg flex items-center justify-center shrink-0"
-                    style={{ backgroundColor: `${cert.brandColor}20` }}
-                  >
+            {certs.map((cert, i) => {
+              const ProviderLogo = getProviderLogo(cert.provider);
+              return (
+                <div
+                  key={cert.name}
+                  className={`glass rounded-2xl p-6 group relative overflow-hidden transition-all duration-700 hover:border-primary/20 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-90'}`}
+                  style={{ transitionDelay: `${200 + i * 100}ms` }}
+                >
+                  <div className="absolute top-0 left-0 w-0 group-hover:w-full h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-700" />
+                  
+                  <div className="flex items-center gap-3 mb-4">
                     <div
-                      className="h-3 w-3 rounded-full"
-                      style={{ backgroundColor: cert.brandColor }}
-                    />
+                      className="h-8 w-8 rounded-lg flex items-center justify-center shrink-0 overflow-hidden"
+                      style={{ backgroundColor: `${cert.brandColor}20` }}
+                    >
+                      {ProviderLogo ? (
+                        <ProviderLogo size={20} />
+                      ) : (
+                        <div
+                          className="h-3 w-3 rounded-full"
+                          style={{ backgroundColor: cert.brandColor }}
+                        />
+                      )}
+                    </div>
+                    <div>
+                      <Award size={14} className="text-primary mb-0.5" />
+                      <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider block">{cert.provider}</span>
+                    </div>
                   </div>
-                  <div>
-                    <Award size={14} className="text-primary mb-0.5" />
-                    <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider block">{cert.provider}</span>
-                  </div>
+                  
+                  <h4 className="text-sm font-bold mb-3 leading-snug group-hover:text-primary transition-colors duration-300">{cert.name}</h4>
+                  
+                  <p className="text-xs text-muted-foreground leading-relaxed">{cert.detail}</p>
                 </div>
-                
-                <h4 className="text-sm font-bold mb-3 leading-snug group-hover:text-primary transition-colors duration-300">{cert.name}</h4>
-                
-                <p className="text-xs text-muted-foreground leading-relaxed">{cert.detail}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

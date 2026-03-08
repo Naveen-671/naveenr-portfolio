@@ -1,6 +1,7 @@
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { lazy, Suspense } from 'react';
 import { use3DMode } from '@/hooks/use3DMode';
+import { techLogoMap } from './TechLogos';
 
 const SkillsGraph3D = lazy(() => import('./3d/SkillsGraph3D'));
 
@@ -19,7 +20,6 @@ export default function SkillsSection() {
 
   return (
     <section id="skills" className="py-28 relative" ref={ref}>
-      {/* 3D Neural Network Background */}
       {is3D && (
         <Suspense fallback={null}>
           <SkillsGraph3D />
@@ -49,15 +49,19 @@ export default function SkillsSection() {
 
               <h3 className="text-sm font-semibold text-primary mb-5 uppercase tracking-wider">{cat.title}</h3>
               <div className="flex flex-wrap gap-2">
-                {cat.skills.map((skill, skillIdx) => (
-                  <span
-                    key={skill}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-lg bg-muted/60 text-foreground/80 hover:bg-primary/20 hover:text-primary transition-all duration-300 hover:scale-110 hover:shadow-[0_0_20px_-5px_hsla(var(--neon-blue)/0.3)] cursor-default ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-                    style={{ transitionDelay: `${catIdx * 120 + skillIdx * 60}ms`, animationDelay: `${skillIdx * 0.5}s` }}
-                  >
-                    {skill}
-                  </span>
-                ))}
+                {cat.skills.map((skill, skillIdx) => {
+                  const Logo = techLogoMap[skill];
+                  return (
+                    <span
+                      key={skill}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-muted/60 text-foreground/80 hover:bg-primary/20 hover:text-primary transition-all duration-300 hover:scale-110 hover:shadow-[0_0_20px_-5px_hsla(var(--neon-blue)/0.3)] cursor-default ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+                      style={{ transitionDelay: `${catIdx * 120 + skillIdx * 60}ms`, animationDelay: `${skillIdx * 0.5}s` }}
+                    >
+                      {Logo && <Logo size={14} />}
+                      {skill}
+                    </span>
+                  );
+                })}
               </div>
             </div>
           ))}
