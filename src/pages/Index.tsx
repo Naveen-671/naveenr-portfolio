@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import Navbar from '@/components/Navbar';
+import ResumePreviewModal from '@/components/ResumePreviewModal';
 import ScrollProgress from '@/components/ScrollProgress';
 import FloatingElements from '@/components/FloatingElements';
 import MouseSpotlight from '@/components/MouseSpotlight';
@@ -10,7 +11,6 @@ import ProjectsSection from '@/components/ProjectsSection';
 import SkillsSection from '@/components/SkillsSection';
 import ExperienceSection from '@/components/ExperienceSection';
 import EducationSection from '@/components/EducationSection';
-import ResumeSection from '@/components/ResumeSection';
 import GitHubSection from '@/components/GitHubSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
@@ -57,6 +57,7 @@ const Index = () => (
     </Helmet>
     <ScrollProgress />
     <Navbar />
+    <ResumePreviewModal />
     <MouseSpotlight />
     <FloatingElements />
     <main className="relative z-10">
@@ -71,8 +72,6 @@ const Index = () => (
       <ExperienceSection />
       <GlowingDivider />
       <EducationSection />
-      <GlowingDivider />
-      <ResumeSection />
       <GlowingDivider />
       <GitHubSection />
       <GlowingDivider />
