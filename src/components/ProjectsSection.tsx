@@ -2,17 +2,38 @@ import { ExternalLink, Github } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { useRef, useState, lazy, Suspense } from 'react';
+import { use3DMode } from '@/hooks/use3DMode';
 
 const ProjectHolograms = lazy(() => import('./3d/ProjectHolograms'));
 
 const projects = [
+  {
+    title: 'E-Commerce Store',
+    description:
+      'Full-stack e-commerce platform with product catalog, cart management, checkout flow, and order tracking. Built during Cryptotech internship with responsive design and real-time inventory updates.',
+    features: ['Product catalog & search', 'Cart & checkout flow', 'Order management', 'Responsive design', 'Payment integration', 'Inventory tracking'],
+    stack: ['React', 'TypeScript', 'Node.js', 'MongoDB'],
+    color: 'neon-blue',
+    github: 'https://github.com/Naveen-671',
+    liveDemo: 'https://staging-ecommerce-store-mum2.frontend.encr.app',
+  },
+  {
+    title: 'Instagram Clone — Social Media App',
+    description:
+      'Full-featured social media platform with user profiles, image feeds, likes, comments, follow system, and real-time notifications. Built during Cryptotech internship.',
+    features: ['User profiles & feeds', 'Image upload & display', 'Like & comment system', 'Follow / unfollow', 'Real-time notifications', 'Responsive mobile UI'],
+    stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
+    color: 'neon-purple',
+    github: 'https://github.com/Naveen-671',
+    liveDemo: 'https://staging-leap-app-i6ri.frontend.encr.app',
+  },
   {
     title: 'Chat With PDF — RAG Chatbot',
     description:
       'AI chatbot that allows users to upload PDF documents and ask questions using natural language. Features document ingestion, vector embeddings, semantic retrieval, and context-aware LLM responses with citation support.',
     features: ['Document ingestion & chunking', 'Vector embeddings (Pinecone)', 'Semantic retrieval', 'Context-aware LLM responses', 'Citation support', 'Multi-document Q&A'],
     stack: ['Python', 'LangChain', 'Pinecone', 'OpenAI', 'FastAPI'],
-    color: 'neon-blue',
+    color: 'neon-cyan',
     github: 'https://github.com/Naveen-671/Chat-With-Web',
   },
   {
@@ -21,7 +42,7 @@ const projects = [
       'A real-time collaborative design platform similar to Figma with built-in AI code generation. Features multi-user collaboration with live cursors, AI-powered design-to-code generation, and WebContainer-based live preview.',
     features: ['Multi-user real-time collaboration', 'Live cursors & presence', 'AI design→code generation', 'WebContainer live preview', 'Canvas-based editing', 'Component library'],
     stack: ['Next.js', 'Liveblocks', 'Fabric.js', 'WebContainers', 'AI Agents'],
-    color: 'neon-purple',
+    color: 'neon-blue',
     github: 'https://github.com/Naveen-671/figma',
   },
   {
@@ -30,7 +51,7 @@ const projects = [
       'End-to-end AI automation system for lead generation and conversational outreach. Integrates Google Maps scraping for lead discovery, automated WhatsApp messaging, AI-driven conversation flows, and a CRM dashboard for tracking.',
     features: ['Google Maps lead scraping', 'Automated WhatsApp messaging', 'AI conversation flows', 'Meeting scheduling', 'CRM dashboard', 'n8n workflow orchestration'],
     stack: ['Apify', 'n8n', 'Webhooks', 'AI Agents', 'WhatsApp API'],
-    color: 'neon-cyan',
+    color: 'neon-purple',
     github: 'https://github.com/Naveen-671/n8n-workflows',
   },
   {
@@ -39,7 +60,7 @@ const projects = [
       'AI platform that analyzes financial reports and extracts insights using NLP and RAG pipelines. Provides named entity extraction, sentiment analysis, and interactive document visualization with natural language querying.',
     features: ['Named entity extraction', 'Sentiment analysis', 'RAG-based querying', 'Interactive visualization', 'Multi-format document support', 'Trend analysis'],
     stack: ['Python', 'FastAPI', 'LangChain', 'Transformers', 'React'],
-    color: 'neon-blue',
+    color: 'neon-cyan',
     github: 'https://github.com/Naveen-671/Financial-Insight-AI',
   },
 ];
@@ -88,12 +109,30 @@ function ProjectCard({ project, index, isVisible }: { project: typeof projects[0
         <div className="flex items-start justify-between mb-5">
           <h3 className="text-xl font-bold leading-snug pr-4 group-hover:gradient-text transition-all duration-300">{project.title}</h3>
           <div className="flex gap-2 shrink-0 mt-1">
-            <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors duration-300">
+            <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors duration-300" aria-label="GitHub">
               <Github size={18} />
             </a>
-            <ExternalLink size={18} className="text-muted-foreground group-hover:text-primary transition-colors group-hover:rotate-12 duration-300" />
+            {project.liveDemo ? (
+              <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors duration-300" aria-label="Live Demo">
+                <ExternalLink size={18} />
+              </a>
+            ) : (
+              <ExternalLink size={18} className="text-muted-foreground group-hover:text-primary transition-colors group-hover:rotate-12 duration-300" />
+            )}
           </div>
         </div>
+
+        {project.liveDemo && (
+          <a
+            href={project.liveDemo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full mb-4 hover:bg-primary/20 transition-colors duration-300"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            Live Demo
+          </a>
+        )}
 
         <p className="text-sm text-muted-foreground mb-6 leading-relaxed">{project.description}</p>
 
@@ -124,13 +163,16 @@ function ProjectCard({ project, index, isVisible }: { project: typeof projects[0
 
 export default function ProjectsSection() {
   const { ref, isVisible } = useScrollReveal();
+  const is3D = use3DMode((s) => s.enabled);
 
   return (
     <section id="projects" className="py-28 relative" ref={ref}>
       {/* 3D Holographic Background */}
-      <Suspense fallback={null}>
-        <ProjectHolograms />
-      </Suspense>
+      {is3D && (
+        <Suspense fallback={null}>
+          <ProjectHolograms />
+        </Suspense>
+      )}
 
       <div className="container mx-auto px-4 relative z-10">
         <div className={`text-center mb-20 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
