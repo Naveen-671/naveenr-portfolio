@@ -116,9 +116,11 @@ export function LinkedInLogo({ size = 20, className }: LogoProps) {
   );
 }
 
+import freeCodeCampLogoSrc from '@/assets/freecodecamp_logo.png';
+
 export function FreeCodeCampLogo({ size = 20, className }: LogoProps) {
   return (
-    <img src="/assets/freecodecamp_logo.png" width={size} height={size} alt="freeCodeCamp" className={className} />
+    <img src={freeCodeCampLogoSrc} width={size} height={size} alt="freeCodeCamp" className={`rounded-sm ${className || ''}`} />
   );
 }
 
