@@ -71,8 +71,6 @@ const Index = () => (
       <GlowingDivider />
       <EducationSection />
       <GlowingDivider />
-      <ResumeSection />
-      <GlowingDivider />
       <GitHubSection />
       <GlowingDivider />
       <ContactSection />
