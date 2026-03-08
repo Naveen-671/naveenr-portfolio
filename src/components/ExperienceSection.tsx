@@ -6,8 +6,16 @@ const experiences = [
     role: 'Full-Stack Developer Intern',
     period: '2024 – Present',
     description:
-      'Built production-grade e-commerce and social media platforms from the ground up. Developed a Qwen-VL-based form field parser that extracts structured data from document images using vision-language models. Implemented agentic RAG systems with multi-step reasoning and tool-calling for enterprise document workflows.',
-    highlights: ['E-commerce platform', 'Instagram clone', 'Qwen-VL Form Parser', 'Agentic RAG systems'],
+      'Developed a Qwen-VL-based form field parser that extracts structured data from document images using vision-language models. Implemented agentic RAG systems with multi-step reasoning and tool-calling for enterprise document workflows.',
+    highlights: ['Qwen-VL Form Parser', 'Agentic RAG systems', 'Vision-Language Models', 'Enterprise Workflows'],
+  },
+  {
+    company: 'CodeAlpha',
+    role: 'Full-Stack Developer Intern',
+    period: '2024',
+    description:
+      'Built production-grade e-commerce and social media platforms from the ground up. Developed a full-featured online store with product catalog, cart, checkout, and payment integration. Created an Instagram-style social media app with user feeds, image uploads, likes, comments, and real-time notifications.',
+    highlights: ['E-commerce platform', 'Instagram clone', 'Payment integration', 'Real-time notifications'],
   },
   {
     company: 'ScalePods',

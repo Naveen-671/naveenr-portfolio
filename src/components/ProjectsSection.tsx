@@ -10,7 +10,7 @@ const projects = [
   {
     title: 'E-Commerce Store',
     description:
-      'Full-stack e-commerce platform with product catalog, cart management, checkout flow, and order tracking. Built during Cryptotech internship with responsive design and real-time inventory updates.',
+      'Full-stack e-commerce platform with product catalog, cart management, checkout flow, and order tracking. Built during CodeAlpha internship with responsive design and real-time inventory updates.',
     features: ['Product catalog & search', 'Cart & checkout flow', 'Order management', 'Responsive design', 'Payment integration', 'Inventory tracking'],
     stack: ['React', 'TypeScript', 'Node.js', 'MongoDB'],
     color: 'neon-blue',
@@ -20,7 +20,7 @@ const projects = [
   {
     title: 'Instagram Clone — Social Media App',
     description:
-      'Full-featured social media platform with user profiles, image feeds, likes, comments, follow system, and real-time notifications. Built during Cryptotech internship.',
+      'Full-featured social media platform with user profiles, image feeds, likes, comments, follow system, and real-time notifications. Built during CodeAlpha internship.',
     features: ['User profiles & feeds', 'Image upload & display', 'Like & comment system', 'Follow / unfollow', 'Real-time notifications', 'Responsive mobile UI'],
     stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
     color: 'neon-purple',
@@ -88,18 +88,21 @@ function ProjectCard({ project, index, isVisible }: { project: typeof projects[0
     if (card) card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateY(0) scale(1)';
   };
 
+  const slideDir = index % 2 === 0 ? 'translate-x-0' : 'translate-x-0';
+  const slideFrom = index % 2 === 0 ? '-translate-x-12' : 'translate-x-12';
+
   return (
     <article
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`glass rounded-2xl p-8 group relative overflow-hidden transition-all duration-700 hover:border-primary/30 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-16'}`}
-      style={{ transitionDelay: `${index * 200}ms`, willChange: 'transform' }}
+      className={`glass rounded-2xl p-8 group relative overflow-hidden transition-all duration-700 hover:border-primary/30 ${isVisible ? `opacity-100 ${slideDir}` : `opacity-0 ${slideFrom}`}`}
+      style={{ transitionDelay: `${index * 150}ms`, willChange: 'transform' }}
     >
       <div
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
         style={{
-          background: `radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, hsla(var(--neon-blue) / 0.08), transparent 40%)`,
+          background: `radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, hsla(var(--neon-blue) / 0.1), transparent 40%)`,
         }}
       />
       <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none border-gradient" />
@@ -141,7 +144,7 @@ function ProjectCard({ project, index, isVisible }: { project: typeof projects[0
             <li
               key={f}
               className={`text-xs text-muted-foreground flex items-center gap-2 transition-all duration-500 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`}
-              style={{ transitionDelay: `${index * 200 + fi * 60}ms` }}
+              style={{ transitionDelay: `${index * 150 + fi * 60}ms` }}
             >
               <span className="h-1.5 w-1.5 rounded-full bg-primary shrink-0 animate-pulse-glow" />
               {f}
@@ -167,7 +170,6 @@ export default function ProjectsSection() {
 
   return (
     <section id="projects" className="py-28 relative" ref={ref}>
-      {/* 3D Holographic Background */}
       {is3D && (
         <Suspense fallback={null}>
           <ProjectHolograms />
