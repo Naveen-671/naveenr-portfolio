@@ -1,5 +1,6 @@
 import { Code2, GitFork, Award, Briefcase } from 'lucide-react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { useScrollParallax } from '@/hooks/useScrollParallax';
 import AnimatedCounter from './AnimatedCounter';
 
 const metrics = [
@@ -11,12 +12,21 @@ const metrics = [
 
 export default function MetricsStrip() {
   const { ref, isVisible } = useScrollReveal();
+  const { parallax } = useScrollParallax();
 
   return (
     <section id="metrics" className="py-20 border-y border-border relative overflow-hidden" ref={ref}>
-      {/* Background glow */}
-      <div className="absolute inset-0 bg-gradient-to-r from-neon-blue/[0.02] via-transparent to-neon-purple/[0.02]" />
-      
+      {/* Background glow with parallax */}
+      <div
+        className="absolute inset-0 bg-gradient-to-r from-neon-blue/[0.02] via-transparent to-neon-purple/[0.02]"
+        style={{ transform: `translateX(${parallax(-0.03)}px)` }}
+      />
+      {/* Extra floating orb */}
+      <div
+        className="absolute -top-20 left-1/3 w-64 h-64 rounded-full bg-neon-blue/[0.03] blur-[80px]"
+        style={{ transform: `translateY(${parallax(-0.06)}px)` }}
+      />
+
       <div className="container mx-auto px-4 relative z-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {metrics.map(({ icon: Icon, label, value, suffix }, i) => (
@@ -26,7 +36,6 @@ export default function MetricsStrip() {
               style={{ transitionDelay: `${i * 150}ms` }}
             >
               <div className="relative">
-                {/* Pulsing glow ring */}
                 <div className="absolute inset-0 rounded-xl bg-primary/20 blur-xl scale-150 opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-pulse-glow" />
                 <div className="relative p-4 rounded-xl bg-muted/50 text-primary group-hover:bg-primary/10 transition-all duration-500 group-hover:scale-110">
                   <Icon size={28} strokeWidth={1.5} />
