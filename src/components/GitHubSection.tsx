@@ -2,6 +2,7 @@ import { Github, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import GitHubContributions from './GitHubContributions';
 
 const repos = [
   { name: 'Zentry', description: 'Award-winning game-style website clone with GSAP animations', lang: 'JavaScript', stars: 0 },
@@ -72,6 +73,8 @@ export default function GitHubSection() {
             </a>
           ))}
         </div>
+
+        <GitHubContributions />
       </div>
     </section>
   );
