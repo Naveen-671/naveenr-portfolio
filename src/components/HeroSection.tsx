@@ -16,7 +16,7 @@ export default function HeroSection() {
       id="hero"
       className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16"
     >
-      {/* 3D Developer Workspace Background — moves slower (depth layer) */}
+      {/* 3D Developer Workspace Background */}
       {is3D && (
         <div style={{ transform: `translateY(${parallax(0.3)}px)` }}>
           <Suspense fallback={null}>
@@ -25,10 +25,24 @@ export default function HeroSection() {
         </div>
       )}
 
-      {/* Gradient orbs with parallax */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-blue/10 rounded-full blur-[120px] animate-pulse-glow" style={{ transform: `translateY(${parallax(0.15)}px)` }} />
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-neon-purple/10 rounded-full blur-[120px] animate-pulse-glow" style={{ transform: `translateY(${parallax(0.1)}px)`, animationDelay: '1.5s' }} />
-      <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-neon-cyan/5 rounded-full blur-[100px] animate-pulse-glow" style={{ transform: `translateY(${parallax(0.2)}px)`, animationDelay: '3s' }} />
+      {/* Gradient orbs — stronger when 3D is off */}
+      <div
+        className={`absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-[120px] animate-pulse-glow ${is3D ? 'bg-neon-blue/10' : 'bg-neon-blue/20'}`}
+        style={{ transform: `translateY(${parallax(0.15)}px)` }}
+      />
+      <div
+        className={`absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full blur-[120px] animate-pulse-glow ${is3D ? 'bg-neon-purple/10' : 'bg-neon-purple/20'}`}
+        style={{ transform: `translateY(${parallax(0.1)}px)`, animationDelay: '1.5s' }}
+      />
+      <div
+        className={`absolute top-1/2 left-1/2 w-72 h-72 rounded-full blur-[100px] animate-pulse-glow ${is3D ? 'bg-neon-cyan/5' : 'bg-neon-cyan/15'}`}
+        style={{ transform: `translateY(${parallax(0.2)}px)`, animationDelay: '3s' }}
+      />
+      {/* Extra orb for depth */}
+      <div
+        className="absolute top-1/3 right-1/3 w-64 h-64 rounded-full bg-neon-purple/8 blur-[140px] animate-morph"
+        style={{ transform: `translateY(${parallax(0.25)}px)` }}
+      />
 
       {/* Hero content */}
       <div className="relative z-10 container mx-auto px-4 text-center max-w-4xl" style={{ transform: `translateY(${parallax(0.05)}px)` }}>

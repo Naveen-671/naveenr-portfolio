@@ -14,26 +14,26 @@ function HologramPanel({ position, rotation, color, delay }: {
   useFrame((state) => {
     const t = state.clock.getElapsedTime();
     if (meshRef.current) {
-      meshRef.current.position.y = position[1] + Math.sin(t * 0.6 + delay) * 0.15;
+      meshRef.current.position.y = position[1] + Math.sin(t * 0.6 + delay) * 0.2;
       const mat = meshRef.current.material as THREE.MeshBasicMaterial;
-      mat.opacity = 0.04 + Math.sin(t * 1.2 + delay) * 0.02;
+      mat.opacity = 0.12 + Math.sin(t * 1.2 + delay) * 0.05;
     }
     if (edgeRef.current) {
-      edgeRef.current.position.y = position[1] + Math.sin(t * 0.6 + delay) * 0.15;
+      edgeRef.current.position.y = position[1] + Math.sin(t * 0.6 + delay) * 0.2;
       const mat = edgeRef.current.material as THREE.LineBasicMaterial;
-      mat.opacity = 0.15 + Math.sin(t * 1.2 + delay) * 0.05;
+      mat.opacity = 0.4 + Math.sin(t * 1.2 + delay) * 0.15;
     }
   });
 
   return (
     <group>
       <mesh ref={meshRef} position={position} rotation={rotation}>
-        <planeGeometry args={[1.8, 1.2]} />
-        <meshBasicMaterial color={color} transparent opacity={0.05} side={THREE.DoubleSide} />
+        <planeGeometry args={[2, 1.4]} />
+        <meshBasicMaterial color={color} transparent opacity={0.15} side={THREE.DoubleSide} />
       </mesh>
       <lineSegments ref={edgeRef} position={position} rotation={rotation}>
-        <edgesGeometry args={[new THREE.PlaneGeometry(1.8, 1.2)]} />
-        <lineBasicMaterial color={color} transparent opacity={0.2} />
+        <edgesGeometry args={[new THREE.PlaneGeometry(2, 1.4)]} />
+        <lineBasicMaterial color={color} transparent opacity={0.5} />
       </lineSegments>
     </group>
   );
@@ -41,21 +41,21 @@ function HologramPanel({ position, rotation, color, delay }: {
 
 function ConnectorLines() {
   const ref = useRef<THREE.Points>(null);
-  const count = 150;
+  const count = 250;
 
   const positions = useMemo(() => {
     const arr = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      arr[i * 3] = (Math.random() - 0.5) * 10;
-      arr[i * 3 + 1] = (Math.random() - 0.5) * 6;
-      arr[i * 3 + 2] = (Math.random() - 0.5) * 4;
+      arr[i * 3] = (Math.random() - 0.5) * 12;
+      arr[i * 3 + 1] = (Math.random() - 0.5) * 8;
+      arr[i * 3 + 2] = (Math.random() - 0.5) * 5;
     }
     return arr;
   }, []);
 
   useFrame((state) => {
     if (ref.current) {
-      ref.current.rotation.y = state.clock.getElapsedTime() * 0.01;
+      ref.current.rotation.y = state.clock.getElapsedTime() * 0.015;
     }
   });
 
@@ -64,7 +64,7 @@ function ConnectorLines() {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" count={count} array={positions} itemSize={3} />
       </bufferGeometry>
-      <pointsMaterial size={0.02} color="#8b5cf6" transparent opacity={0.35} sizeAttenuation />
+      <pointsMaterial size={0.035} color="#8b5cf6" transparent opacity={0.6} sizeAttenuation />
     </points>
   );
 }
@@ -82,8 +82,8 @@ function HologramScene() {
 
   useFrame(() => {
     if (groupRef.current) {
-      groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, pointer.x * 0.08, 0.03);
-      groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, pointer.y * 0.04, 0.03);
+      groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, pointer.x * 0.12, 0.03);
+      groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, pointer.y * 0.06, 0.03);
     }
   });
 
@@ -106,7 +106,9 @@ export default function ProjectHolograms() {
         gl={{ antialias: true, alpha: true }}
         style={{ background: 'transparent' }}
       >
-        <ambientLight intensity={0.1} />
+        <ambientLight intensity={0.25} />
+        <pointLight position={[3, 3, 3]} intensity={0.5} color="#3b82f6" />
+        <pointLight position={[-3, -2, 2]} intensity={0.3} color="#8b5cf6" />
         <HologramScene />
       </Canvas>
     </div>

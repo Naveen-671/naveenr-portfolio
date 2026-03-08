@@ -71,34 +71,50 @@ function buildNodes(): SkillNode[] {
 /* ── Single Node ── */
 function SkillSphere({ node, onHover }: { node: SkillNode; onHover: (name: string | null) => void }) {
   const meshRef = useRef<THREE.Mesh>(null);
+  const glowRef = useRef<THREE.Mesh>(null);
   const [hovered, setHovered] = useState(false);
 
   useFrame((state) => {
     if (meshRef.current) {
       const t = state.clock.getElapsedTime();
-      meshRef.current.position.y = node.position.y + Math.sin(t * 1.5 + node.position.x) * 0.03;
-      const scale = hovered ? 1.8 : 1;
+      meshRef.current.position.y = node.position.y + Math.sin(t * 1.5 + node.position.x) * 0.05;
+      const scale = hovered ? 2.2 : 1;
       meshRef.current.scale.lerp(new THREE.Vector3(scale, scale, scale), 0.1);
+    }
+    if (glowRef.current) {
+      const t = state.clock.getElapsedTime();
+      glowRef.current.position.y = node.position.y + Math.sin(t * 1.5 + node.position.x) * 0.05;
+      const mat = glowRef.current.material as THREE.MeshBasicMaterial;
+      mat.opacity = hovered ? 0.3 : 0.1 + Math.sin(t * 2 + node.position.x) * 0.05;
+      const s = hovered ? 3 : 1.8;
+      glowRef.current.scale.lerp(new THREE.Vector3(s, s, s), 0.1);
     }
   });
 
   return (
-    <mesh
-      ref={meshRef}
-      position={node.position}
-      onPointerEnter={() => { setHovered(true); onHover(node.name); }}
-      onPointerLeave={() => { setHovered(false); onHover(null); }}
-    >
-      <sphereGeometry args={[0.08, 16, 16]} />
-      <meshBasicMaterial color={node.color} transparent opacity={hovered ? 1 : 0.75} />
-      {hovered && (
-        <Html center distanceFactor={6} style={{ pointerEvents: 'none' }}>
-          <div className="glass rounded-lg px-3 py-1.5 text-xs font-medium text-foreground whitespace-nowrap border border-primary/20">
-            {node.name}
-          </div>
-        </Html>
-      )}
-    </mesh>
+    <group>
+      {/* Glow sphere */}
+      <mesh ref={glowRef} position={node.position}>
+        <sphereGeometry args={[0.14, 12, 12]} />
+        <meshBasicMaterial color={node.color} transparent opacity={0.1} />
+      </mesh>
+      <mesh
+        ref={meshRef}
+        position={node.position}
+        onPointerEnter={() => { setHovered(true); onHover(node.name); }}
+        onPointerLeave={() => { setHovered(false); onHover(null); }}
+      >
+        <sphereGeometry args={[0.14, 16, 16]} />
+        <meshBasicMaterial color={node.color} transparent opacity={hovered ? 1 : 0.85} />
+        {hovered && (
+          <Html center distanceFactor={6} style={{ pointerEvents: 'none' }}>
+            <div className="glass rounded-lg px-3 py-1.5 text-xs font-medium text-foreground whitespace-nowrap border border-primary/30 shadow-lg shadow-primary/20">
+              {node.name}
+            </div>
+          </Html>
+        )}
+      </mesh>
+    </group>
   );
 }
 
@@ -111,7 +127,6 @@ function ConnectionLines({ nodes }: { nodes: SkillNode[] }) {
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
         const dist = nodes[i].position.distanceTo(nodes[j].position);
-        // Connect within same category or close nodes
         if (nodes[i].category === nodes[j].category || dist < 1.5) {
           positions.push(nodes[i].position.x, nodes[i].position.y, nodes[i].position.z);
           positions.push(nodes[j].position.x, nodes[j].position.y, nodes[j].position.z);
@@ -126,13 +141,13 @@ function ConnectionLines({ nodes }: { nodes: SkillNode[] }) {
   useFrame((state) => {
     if (linesRef.current) {
       const mat = linesRef.current.material as THREE.LineBasicMaterial;
-      mat.opacity = 0.08 + Math.sin(state.clock.getElapsedTime() * 0.8) * 0.04;
+      mat.opacity = 0.2 + Math.sin(state.clock.getElapsedTime() * 0.8) * 0.08;
     }
   });
 
   return (
     <lineSegments ref={linesRef} geometry={geometry}>
-      <lineBasicMaterial color="#3b82f6" transparent opacity={0.1} />
+      <lineBasicMaterial color="#3b82f6" transparent opacity={0.25} />
     </lineSegments>
   );
 }
@@ -148,8 +163,8 @@ function GraphScene() {
   useFrame((state) => {
     if (groupRef.current) {
       const t = state.clock.getElapsedTime();
-      groupRef.current.rotation.y = t * 0.05 + pointer.x * 0.15;
-      groupRef.current.rotation.x = Math.sin(t * 0.03) * 0.05 + pointer.y * 0.08;
+      groupRef.current.rotation.y = t * 0.06 + pointer.x * 0.2;
+      groupRef.current.rotation.x = Math.sin(t * 0.03) * 0.08 + pointer.y * 0.1;
     }
   });
 
@@ -172,9 +187,10 @@ export default function SkillsGraph3D() {
         gl={{ antialias: true, alpha: true }}
         style={{ background: 'transparent' }}
       >
-        <ambientLight intensity={0.2} />
-        <pointLight position={[4, 4, 4]} intensity={0.4} color="#3b82f6" />
-        <pointLight position={[-4, -2, 3]} intensity={0.3} color="#8b5cf6" />
+        <ambientLight intensity={0.4} />
+        <pointLight position={[4, 4, 4]} intensity={0.8} color="#3b82f6" />
+        <pointLight position={[-4, -2, 3]} intensity={0.6} color="#8b5cf6" />
+        <pointLight position={[0, 3, -2]} intensity={0.4} color="#06b6d4" />
         <GraphScene />
       </Canvas>
     </div>

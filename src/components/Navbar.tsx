@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Menu, X, Download, Monitor, MonitorOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { use3DMode } from '@/hooks/use3DMode';
+import { toast } from 'sonner';
 
 const links = [
   { label: 'About', href: '#hero' },
@@ -43,6 +44,13 @@ export default function Navbar() {
     };
   }, []);
 
+  const handleToggle3D = () => {
+    toggle3D();
+    toast(is3D ? '3D Mode disabled — lighter experience' : '3D Mode enabled — immersive visuals', {
+      duration: 2000,
+    });
+  };
+
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'glass-strong shadow-lg shadow-background/50' : 'bg-transparent'}`}
@@ -72,16 +80,16 @@ export default function Navbar() {
           
           {/* 3D Mode Toggle */}
           <button
-            onClick={toggle3D}
+            onClick={handleToggle3D}
             className={`ml-2 p-2 rounded-lg text-xs font-medium transition-all duration-300 flex items-center gap-1.5 ${
               is3D
-                ? 'text-primary bg-primary/10'
+                ? 'text-primary bg-primary/10 shadow-[0_0_12px_-3px_hsla(var(--neon-blue)/0.4)]'
                 : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
             }`}
             aria-label={is3D ? 'Disable 3D mode' : 'Enable 3D mode'}
             title={is3D ? '3D Mode: ON' : '3D Mode: OFF'}
           >
-            {is3D ? <Monitor size={14} /> : <MonitorOff size={14} />}
+            {is3D ? <Monitor size={14} className="animate-pulse" /> : <MonitorOff size={14} />}
             <span className="hidden lg:inline">3D</span>
           </button>
 
@@ -95,11 +103,11 @@ export default function Navbar() {
         {/* Mobile toggle */}
         <div className="md:hidden flex items-center gap-2">
           <button
-            onClick={toggle3D}
-            className={`p-2 rounded-lg transition-all duration-300 ${is3D ? 'text-primary' : 'text-muted-foreground'}`}
+            onClick={handleToggle3D}
+            className={`p-2 rounded-lg transition-all duration-300 ${is3D ? 'text-primary shadow-[0_0_10px_-3px_hsla(var(--neon-blue)/0.4)]' : 'text-muted-foreground'}`}
             aria-label={is3D ? 'Disable 3D mode' : 'Enable 3D mode'}
           >
-            {is3D ? <Monitor size={18} /> : <MonitorOff size={18} />}
+            {is3D ? <Monitor size={18} className="animate-pulse" /> : <MonitorOff size={18} />}
           </button>
           <button
             className="text-foreground"

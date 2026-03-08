@@ -67,7 +67,6 @@
     scroll-behavior: smooth;
   }
 
-  /* Custom selection color */
   ::selection {
     background: hsla(var(--neon-blue) / 0.3);
     color: hsl(var(--foreground));
@@ -148,6 +147,36 @@
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
+  }
+
+  /* Gradient mesh background */
+  .gradient-mesh {
+    background:
+      radial-gradient(at 20% 30%, hsla(var(--neon-blue) / 0.15) 0, transparent 50%),
+      radial-gradient(at 80% 20%, hsla(var(--neon-purple) / 0.12) 0, transparent 50%),
+      radial-gradient(at 50% 80%, hsla(var(--neon-cyan) / 0.1) 0, transparent 50%),
+      radial-gradient(at 90% 70%, hsla(var(--neon-blue) / 0.08) 0, transparent 50%);
+  }
+
+  /* Glow border on hover */
+  .glow-border {
+    position: relative;
+  }
+
+  .glow-border::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, hsla(var(--neon-blue) / 0.5), hsla(var(--neon-purple) / 0.5), hsla(var(--neon-cyan) / 0.4));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    filter: blur(8px);
+  }
+
+  .glow-border:hover::after {
+    opacity: 1;
   }
 
   /* Scrollbar styling */

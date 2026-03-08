@@ -1,24 +1,48 @@
-import { GraduationCap, Award, ExternalLink, FileText } from 'lucide-react';
+import { GraduationCap, Award, FileText } from 'lucide-react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const certs = [
   {
+    name: 'Oracle Cloud Infrastructure 2025 AI Foundations',
+    provider: 'Oracle',
+    detail: 'Associate certification covering OCI AI services, machine learning fundamentals, and generative AI on Oracle Cloud.',
+    brandColor: '#F80000',
+  },
+  {
+    name: 'AI Agents Fundamentals',
+    provider: 'Hugging Face',
+    detail: 'Course with 72K+ enrollments covering agentic AI, tool-calling, multi-agent orchestration, and RAG agents. Dual certification.',
+    brandColor: '#FFD21E',
+  },
+  {
+    name: 'Artificial Intelligence Fundamentals',
+    provider: 'IBM SkillsBuild',
+    detail: 'Credential covering NLP, computer vision, ML, deep learning, neural networks, and AI ethics.',
+    brandColor: '#0530AD',
+  },
+  {
+    name: 'Foundational C# with Microsoft',
+    provider: 'freeCodeCamp',
+    detail: 'Certification covering C# fundamentals, object-oriented programming, and .NET framework essentials.',
+    brandColor: '#0A0A23',
+  },
+  {
     name: 'Google Data Analytics Professional Certificate',
     provider: 'Google — Coursera',
     detail: '8-course program · 180+ hours covering SQL, R, Tableau, data visualization, and data-driven decision making.',
-    color: 'neon-blue',
+    brandColor: '#4285F4',
   },
   {
-    name: 'IBM AI Fundamentals',
-    provider: 'IBM SkillsBuild',
-    detail: 'Credential covering NLP, computer vision, ML, deep learning, neural networks, and AI ethics.',
-    color: 'neon-purple',
+    name: 'HTML Essential Training',
+    provider: 'LinkedIn Learning',
+    detail: 'Comprehensive training on semantic HTML5, accessibility best practices, and modern web standards.',
+    brandColor: '#0A66C2',
   },
   {
-    name: 'HuggingFace AI Agents',
-    provider: 'Hugging Face',
-    detail: 'Course with 72K+ enrollments covering agentic AI, tool-calling, multi-agent orchestration, and RAG agents. Dual certification.',
-    color: 'neon-cyan',
+    name: 'Google Cybersecurity Professional Certificate',
+    provider: 'Google — Coursera',
+    detail: 'Professional certification covering security frameworks, network security, threat analysis, and incident response.',
+    brandColor: '#34A853',
   },
 ];
 
@@ -103,18 +127,30 @@ export default function EducationSection() {
           ))}
 
           {/* Certifications */}
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {certs.map((cert, i) => (
               <div
                 key={cert.name}
-                className={`glass rounded-2xl p-6 group relative overflow-hidden transition-all duration-700 hover:border-primary/20 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-                style={{ transitionDelay: `${200 + i * 150}ms` }}
+                className={`glass rounded-2xl p-6 group relative overflow-hidden transition-all duration-700 hover:border-primary/20 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-90'}`}
+                style={{ transitionDelay: `${200 + i * 100}ms` }}
               >
                 <div className="absolute top-0 left-0 w-0 group-hover:w-full h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-700" />
                 
-                <div className="flex items-center gap-2 mb-4">
-                  <Award size={18} className="text-primary" />
-                  <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">{cert.provider}</span>
+                <div className="flex items-center gap-3 mb-4">
+                  {/* Brand color dot as logo indicator */}
+                  <div
+                    className="h-8 w-8 rounded-lg flex items-center justify-center shrink-0"
+                    style={{ backgroundColor: `${cert.brandColor}20` }}
+                  >
+                    <div
+                      className="h-3 w-3 rounded-full"
+                      style={{ backgroundColor: cert.brandColor }}
+                    />
+                  </div>
+                  <div>
+                    <Award size={14} className="text-primary mb-0.5" />
+                    <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider block">{cert.provider}</span>
+                  </div>
                 </div>
                 
                 <h4 className="text-sm font-bold mb-3 leading-snug group-hover:text-primary transition-colors duration-300">{cert.name}</h4>
