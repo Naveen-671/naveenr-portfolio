@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import TypewriterText from './TypewriterText';
 import { lazy, Suspense } from 'react';
 
-const NeuralNetwork3D = lazy(() => import('./NeuralNetwork3D'));
+const HeroWorkspace = lazy(() => import('./3d/HeroWorkspace'));
 
 export default function HeroSection() {
   return (
@@ -11,9 +11,9 @@ export default function HeroSection() {
       id="hero"
       className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16"
     >
-      {/* 3D Neural Network Background */}
+      {/* 3D Developer Workspace Background */}
       <Suspense fallback={null}>
-        <NeuralNetwork3D />
+        <HeroWorkspace />
       </Suspense>
 
       {/* Gradient orbs */}
