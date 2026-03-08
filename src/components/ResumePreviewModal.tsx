@@ -1,11 +1,10 @@
-import { FileText, Download, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { FileText, Download, X, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useResumeModal } from '@/hooks/useResumeModal';
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 
 export default function ResumePreviewModal() {
   const { open, setOpen } = useResumeModal();
-  const [zoom, setZoom] = useState(100);
 
   useEffect(() => {
     if (open) {
@@ -26,31 +25,53 @@ export default function ResumePreviewModal() {
           Naveen_R_Resume.pdf
         </h3>
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setZoom(z => Math.max(50, z - 25))}>
-            <ZoomOut size={16} />
+          <Button size="sm" variant="outline" className="gap-2" asChild>
+            <a href="/Naveen_R_Resume.pdf" target="_blank" rel="noopener noreferrer">
+              <ExternalLink size={14} /> Open in New Tab
+            </a>
           </Button>
-          <span className="text-xs text-muted-foreground w-12 text-center">{zoom}%</span>
-          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setZoom(z => Math.min(200, z + 25))}>
-            <ZoomIn size={16} />
-          </Button>
-          <Button size="sm" className="gap-2 ml-4 glow-blue" asChild>
+          <Button size="sm" className="gap-2 glow-blue" asChild>
             <a href="/Naveen_R_Resume.pdf" download>
               <Download size={14} /> Download
             </a>
           </Button>
-          <Button variant="ghost" size="icon" className="h-8 w-8 ml-2" onClick={() => { setOpen(false); setZoom(100); }}>
+          <Button variant="ghost" size="icon" className="h-8 w-8 ml-2" onClick={() => setOpen(false)}>
             <X size={18} />
           </Button>
         </div>
       </div>
 
       <div className="flex-1 overflow-auto flex justify-center p-4 md:p-6">
-        <iframe
-          src="/Naveen_R_Resume.pdf"
-          title="Resume Preview"
-          className="rounded-lg border border-border shadow-2xl bg-white transition-all duration-300"
-          style={{ width: `${zoom * 8}px`, height: `${zoom * 11}px`, maxWidth: '100%' }}
-        />
+        <object
+          data="/Naveen_R_Resume.pdf"
+          type="application/pdf"
+          className="w-full max-w-4xl h-full rounded-lg border border-border shadow-2xl"
+        >
+          {/* Fallback if browser blocks embedded PDF */}
+          <div className="flex flex-col items-center justify-center h-full gap-6 text-center p-8">
+            <div className="p-6 rounded-2xl bg-muted/50 text-primary">
+              <FileText size={64} strokeWidth={1.5} />
+            </div>
+            <div>
+              <h4 className="text-xl font-bold mb-2">PDF Preview Unavailable</h4>
+              <p className="text-muted-foreground mb-6 max-w-md">
+                Your browser is blocking the embedded PDF preview. You can download the resume or open it in a new tab.
+              </p>
+              <div className="flex gap-3 justify-center">
+                <Button variant="outline" className="gap-2" asChild>
+                  <a href="/Naveen_R_Resume.pdf" target="_blank" rel="noopener noreferrer">
+                    <ExternalLink size={14} /> Open in New Tab
+                  </a>
+                </Button>
+                <Button className="gap-2 glow-blue" asChild>
+                  <a href="/Naveen_R_Resume.pdf" download>
+                    <Download size={14} /> Download
+                  </a>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </object>
       </div>
     </div>
   );
