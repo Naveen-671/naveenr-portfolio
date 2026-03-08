@@ -83,7 +83,7 @@ function HoloMonitor() {
 
 /* ── Floating Terminal ── */
 function FloatingTerminal({ position, rotation, scale = 1 }: { position: [number, number, number]; rotation?: [number, number, number]; scale?: number }) {
-  const meshRef = useRef<THREE.Mesh>(null);
+  const meshRef = useRef<THREE.Group>(null);
 
   const termLines = useMemo(() => {
     const lines: { w: number; y: number }[] = [];
