@@ -33,7 +33,7 @@ export default function GitHubSection() {
             GitHub <span className="gradient-text">Repos</span>
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto mb-4 text-lg">
-            133+ contributions · Pull Shark x2 · GitHub Developer Program Member
+            123+ contributions in 2025 · Pull Shark x2 · GitHub Developer Program Member
           </p>
           <Button variant="outline" size="sm" asChild className="gap-2 hover:border-primary/50 transition-colors duration-300 hover:glow-blue">
             <a href="https://github.com/Naveen-671" target="_blank" rel="noopener noreferrer">
