@@ -94,10 +94,8 @@ export default function Navbar() {
             <span className="hidden lg:inline">3D</span>
           </button>
 
-          <Button size="sm" asChild className="gap-2 ml-2 glow-blue">
-            <a href="/Naveen_R_Resume.pdf" download>
-              <Download className="h-3.5 w-3.5" /> Resume
-            </a>
+          <Button size="sm" className="gap-2 ml-2 glow-blue" onClick={() => useResumeModal.getState().setOpen(true)}>
+            <FileText className="h-3.5 w-3.5" /> Resume
           </Button>
         </div>
 
