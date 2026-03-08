@@ -11,25 +11,25 @@ const repos = [
 ];
 
 const langColors: Record<string, string> = {
-  Python: 'bg-blue-500',
-  TypeScript: 'bg-sky-400',
+  Python: 'bg-neon-blue',
+  TypeScript: 'bg-neon-cyan',
   JavaScript: 'bg-yellow-400',
 };
 
 export default function GitHubSection() {
-  const ref = useScrollReveal();
+  const { ref, isVisible } = useScrollReveal();
 
   return (
-    <section className="py-24 border-t border-border" ref={ref}>
-      <div className="section-fade container mx-auto px-4" ref={ref}>
-        <div className="text-center mb-16">
+    <section id="github" className="py-24" ref={ref}>
+      <div className="container mx-auto px-4">
+        <div className={`text-center mb-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
           <h2 className="text-3xl md:text-5xl font-bold mb-4">
             Open <span className="gradient-text">Source</span>
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto mb-6">
             Pinned repositories and projects on GitHub.
           </p>
-          <Button variant="outline" size="sm" asChild className="gap-2">
+          <Button variant="outline" size="sm" asChild className="gap-2 hover:border-primary/50 transition-colors duration-300">
             <a href="https://github.com/Naveen-671" target="_blank" rel="noopener noreferrer">
               <Github size={16} /> View GitHub Profile
             </a>
@@ -37,17 +37,18 @@ export default function GitHubSection() {
         </div>
 
         <div className="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
-          {repos.map((repo) => (
+          {repos.map((repo, i) => (
             <a
               key={repo.name}
               href={`https://github.com/Naveen-671/${repo.name}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="glass rounded-xl p-5 card-hover block group"
+              className={`glass rounded-xl p-5 card-hover block group transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+              style={{ transitionDelay: `${i * 100}ms` }}
             >
               <div className="flex items-center gap-2 mb-2">
                 <Github size={14} className="text-muted-foreground" />
-                <span className="text-sm font-semibold group-hover:text-primary transition-colors">{repo.name}</span>
+                <span className="text-sm font-semibold group-hover:text-primary transition-colors duration-300">{repo.name}</span>
               </div>
               <p className="text-xs text-muted-foreground mb-3">{repo.description}</p>
               <Badge variant="secondary" className="text-[10px] gap-1.5">
