@@ -2,26 +2,32 @@ import { ArrowDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import TypewriterText from './TypewriterText';
 import { lazy, Suspense } from 'react';
+import { useScrollParallax } from '@/hooks/useScrollParallax';
 
 const HeroWorkspace = lazy(() => import('./3d/HeroWorkspace'));
 
 export default function HeroSection() {
+  const { parallax } = useScrollParallax();
+
   return (
     <section
       id="hero"
       className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16"
     >
-      {/* 3D Developer Workspace Background */}
-      <Suspense fallback={null}>
-        <HeroWorkspace />
-      </Suspense>
+      {/* 3D Developer Workspace Background — moves slower (depth layer) */}
+      <div style={{ transform: `translateY(${parallax(0.3)}px)` }}>
+        <Suspense fallback={null}>
+          <HeroWorkspace />
+        </Suspense>
+      </div>
 
-      {/* Gradient orbs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-blue/10 rounded-full blur-[120px] animate-pulse-glow" />
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-neon-purple/10 rounded-full blur-[120px] animate-pulse-glow" style={{ animationDelay: '1.5s' }} />
-      <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-neon-cyan/5 rounded-full blur-[100px] animate-pulse-glow" style={{ animationDelay: '3s' }} />
+      {/* Gradient orbs with parallax */}
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-blue/10 rounded-full blur-[120px] animate-pulse-glow" style={{ transform: `translateY(${parallax(0.15)}px)` }} />
+      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-neon-purple/10 rounded-full blur-[120px] animate-pulse-glow" style={{ transform: `translateY(${parallax(0.1)}px)`, animationDelay: '1.5s' }} />
+      <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-neon-cyan/5 rounded-full blur-[100px] animate-pulse-glow" style={{ transform: `translateY(${parallax(0.2)}px)`, animationDelay: '3s' }} />
 
-      <div className="relative z-10 container mx-auto px-4 text-center max-w-4xl">
+      {/* Hero content — moves at normal speed */}
+      <div className="relative z-10 container mx-auto px-4 text-center max-w-4xl" style={{ transform: `translateY(${parallax(0.05)}px)` }}>
         <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-4 py-1.5 text-xs text-muted-foreground mb-8 animate-fade-in backdrop-blur-sm">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
           Available for opportunities
