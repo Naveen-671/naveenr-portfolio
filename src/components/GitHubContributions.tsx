@@ -116,16 +116,17 @@ export default function GitHubContributions() {
 
       <div className="glass rounded-xl p-4 md:p-6 overflow-x-auto">
         {/* Month labels */}
-        <div className="flex mb-2">
-          <div className="grid gap-[3px]" style={{ gridTemplateColumns: `repeat(${weeks.length}, 13px)` }}>
-            {Array.from({ length: weeks.length }).map((_, i) => {
-              const label = monthLabels.find(m => m.col === i);
-              return (
-                <span key={i} className="text-[10px] text-muted-foreground h-4 leading-4 truncate">
-                  {label?.label || ''}
-                </span>
-              );
-            })}
+        <div className="relative mb-2" style={{ height: '16px' }}>
+          <div className="relative" style={{ width: `${weeks.length * 13 + (weeks.length - 1) * 3}px` }}>
+            {monthLabels.map((m, i) => (
+              <span
+                key={i}
+                className="absolute text-[10px] text-muted-foreground leading-4"
+                style={{ left: `${m.col * 16}px` }}
+              >
+                {m.label}
+              </span>
+            ))}
           </div>
         </div>
 
