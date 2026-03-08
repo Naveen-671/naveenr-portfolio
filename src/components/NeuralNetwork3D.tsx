@@ -1,12 +1,10 @@
-import { useRef, useMemo } from 'react';
+import { useRef, useMemo, forwardRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Float } from '@react-three/drei';
 import * as THREE from 'three';
 
 function NeuralMesh() {
-  const meshRef = useRef<THREE.Mesh>(null);
-  const pointsRef = useRef<THREE.Points>(null);
-  const linesRef = useRef<THREE.LineSegments>(null);
+  const groupRef = useRef<THREE.Group>(null);
   const { pointer } = useThree();
 
   const { nodePositions, lineGeometry } = useMemo(() => {
@@ -17,7 +15,6 @@ function NeuralMesh() {
       nodes.push(new THREE.Vector3(positions.getX(i), positions.getY(i), positions.getZ(i)));
     }
 
-    // Create connection lines between nearby nodes
     const linePositions: number[] = [];
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
@@ -36,30 +33,20 @@ function NeuralMesh() {
 
   useFrame((state) => {
     const t = state.clock.getElapsedTime();
-    if (meshRef.current) {
-      meshRef.current.rotation.y = t * 0.08 + pointer.x * 0.3;
-      meshRef.current.rotation.x = Math.sin(t * 0.05) * 0.1 + pointer.y * 0.2;
-    }
-    if (pointsRef.current) {
-      pointsRef.current.rotation.y = t * 0.08 + pointer.x * 0.3;
-      pointsRef.current.rotation.x = Math.sin(t * 0.05) * 0.1 + pointer.y * 0.2;
-    }
-    if (linesRef.current) {
-      linesRef.current.rotation.y = t * 0.08 + pointer.x * 0.3;
-      linesRef.current.rotation.x = Math.sin(t * 0.05) * 0.1 + pointer.y * 0.2;
+    if (groupRef.current) {
+      groupRef.current.rotation.y = t * 0.08 + pointer.x * 0.3;
+      groupRef.current.rotation.x = Math.sin(t * 0.05) * 0.1 + pointer.y * 0.2;
     }
   });
 
   return (
-    <group>
-      {/* Wireframe mesh */}
-      <mesh ref={meshRef}>
+    <group ref={groupRef}>
+      <mesh>
         <icosahedronGeometry args={[2.2, 2]} />
         <meshBasicMaterial wireframe transparent opacity={0.06} color="#3b82f6" />
       </mesh>
 
-      {/* Nodes as points */}
-      <points ref={pointsRef}>
+      <points>
         <bufferGeometry>
           <bufferAttribute
             attach="attributes-position"
@@ -71,8 +58,7 @@ function NeuralMesh() {
         <pointsMaterial size={0.06} color="#60a5fa" transparent opacity={0.9} sizeAttenuation />
       </points>
 
-      {/* Connection lines */}
-      <lineSegments ref={linesRef} geometry={lineGeometry}>
+      <lineSegments geometry={lineGeometry}>
         <lineBasicMaterial color="#3b82f6" transparent opacity={0.15} />
       </lineSegments>
     </group>
@@ -109,7 +95,7 @@ function FloatingParticles() {
 }
 
 function OrbitingRing({ radius, speed, color }: { radius: number; speed: number; color: string }) {
-  const ref = useRef<THREE.Mesh>(null);
+  const ref = useRef<THREE.Group>(null);
 
   useFrame((state) => {
     if (ref.current) {
@@ -119,10 +105,12 @@ function OrbitingRing({ radius, speed, color }: { radius: number; speed: number;
   });
 
   return (
-    <mesh ref={ref}>
-      <torusGeometry args={[radius, 0.008, 16, 100]} />
-      <meshBasicMaterial color={color} transparent opacity={0.2} />
-    </mesh>
+    <group ref={ref}>
+      <mesh>
+        <torusGeometry args={[radius, 0.008, 16, 100]} />
+        <meshBasicMaterial color={color} transparent opacity={0.2} />
+      </mesh>
+    </group>
   );
 }
 
