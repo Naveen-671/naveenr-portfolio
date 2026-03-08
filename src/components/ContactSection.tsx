@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Linkedin, Github, Send, Code2, BookOpen, Brain } from 'lucide-react';
+import { Mail, Linkedin, Github, Send, Code2, BookOpen, Brain, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -63,61 +63,81 @@ export default function ContactSection() {
           </p>
         </div>
 
-        <div className={`max-w-4xl mx-auto grid md:grid-cols-2 gap-10 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`} style={{ transitionDelay: '200ms' }}>
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div className="relative group">
-              <Input
-                placeholder="Your name"
-                value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="bg-muted/40 border-border focus:border-primary/50 transition-all duration-300 h-12"
-              />
-              <div className="absolute bottom-0 left-0 w-0 group-focus-within:w-full h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-500" />
-            </div>
-            <div className="relative group">
-              <Input
-                type="email"
-                placeholder="Your email"
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="bg-muted/40 border-border focus:border-primary/50 transition-all duration-300 h-12"
-              />
-              <div className="absolute bottom-0 left-0 w-0 group-focus-within:w-full h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-500" />
-            </div>
-            <div className="relative group">
-              <Textarea
-                placeholder="Your message"
-                rows={5}
-                value={form.message}
-                onChange={(e) => setForm({ ...form, message: e.target.value })}
-                className="bg-muted/40 border-border resize-none focus:border-primary/50 transition-all duration-300"
-              />
-              <div className="absolute bottom-0 left-0 w-0 group-focus-within:w-full h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-500" />
-            </div>
-            <Button type="submit" disabled={sending} className="gap-2 glow-blue group h-12 px-8">
-              <Send size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
-              {sending ? 'Sending...' : 'Send Message'}
-            </Button>
-          </form>
-
-          <div className="flex flex-col gap-3">
-            {socials.map(({ icon: Icon, href, label, detail }, i) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`flex items-center gap-4 glass rounded-xl p-4 group relative overflow-hidden transition-all duration-500 hover:border-primary/20 flex-1 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'}`}
-                style={{ transitionDelay: `${400 + i * 80}ms` }}
-              >
-                <div className="absolute top-0 left-0 h-0 group-hover:h-full w-[2px] bg-gradient-to-b from-primary to-accent transition-all duration-500" />
-                <Icon size={18} className="text-primary group-hover:scale-110 transition-transform duration-300 shrink-0" />
-                <div className="min-w-0">
-                  <span className="text-sm font-medium text-foreground block">{label}</span>
-                  <span className="text-xs text-muted-foreground truncate block">{detail}</span>
+        <div className={`max-w-5xl mx-auto grid md:grid-cols-[1.2fr_1fr] gap-12 items-start transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`} style={{ transitionDelay: '200ms' }}>
+          {/* Form card */}
+          <div className="glass rounded-2xl p-8 relative overflow-hidden group">
+            <div className="absolute top-0 left-0 w-0 group-hover:w-full h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-700" />
+            <h3 className="text-lg font-bold mb-1">Send a Message</h3>
+            <p className="text-sm text-muted-foreground mb-6">I'll get back to you as soon as possible.</p>
+            
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="relative group/input">
+                  <Input
+                    placeholder="Your name"
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    className="bg-muted/40 border-border focus:border-primary/50 transition-all duration-300 h-12"
+                  />
+                  <div className="absolute bottom-0 left-0 w-0 group-focus-within/input:w-full h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-500" />
                 </div>
-              </a>
-            ))}
+                <div className="relative group/input">
+                  <Input
+                    type="email"
+                    placeholder="Your email"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    className="bg-muted/40 border-border focus:border-primary/50 transition-all duration-300 h-12"
+                  />
+                  <div className="absolute bottom-0 left-0 w-0 group-focus-within/input:w-full h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-500" />
+                </div>
+              </div>
+              <div className="relative group/input">
+                <Textarea
+                  placeholder="Tell me about your project..."
+                  rows={6}
+                  value={form.message}
+                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                  className="bg-muted/40 border-border resize-none focus:border-primary/50 transition-all duration-300"
+                />
+                <div className="absolute bottom-0 left-0 w-0 group-focus-within/input:w-full h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-500" />
+              </div>
+              <Button type="submit" disabled={sending} className="w-full gap-2 glow-blue group/btn h-12 text-base">
+                <Send size={16} className="group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform duration-300" />
+                {sending ? 'Sending...' : 'Send Message'}
+              </Button>
+            </form>
+          </div>
+
+          {/* Social links */}
+          <div className="space-y-4">
+            <div className="mb-2">
+              <h3 className="text-lg font-bold mb-1">Connect With Me</h3>
+              <p className="text-sm text-muted-foreground">Find me on these platforms.</p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              {socials.map(({ icon: Icon, href, label, detail }, i) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`glass rounded-xl p-4 group/card relative overflow-hidden transition-all duration-500 hover:border-primary/20 hover:scale-[1.03] ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+                  style={{ transitionDelay: `${400 + i * 80}ms` }}
+                >
+                  <div className="absolute top-0 left-0 w-0 group-hover/card:w-full h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-500" />
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover/card:scale-110 transition-transform duration-300">
+                      <Icon size={16} />
+                    </div>
+                    <ArrowUpRight size={14} className="text-muted-foreground opacity-0 group-hover/card:opacity-100 group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5 transition-all duration-300" />
+                  </div>
+                  <span className="text-sm font-semibold text-foreground block mb-0.5">{label}</span>
+                  <span className="text-[11px] text-muted-foreground truncate block">{detail}</span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>
