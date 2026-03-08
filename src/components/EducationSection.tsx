@@ -8,42 +8,49 @@ const certs = [
     provider: 'Oracle',
     detail: 'Associate certification covering OCI AI services, machine learning fundamentals, and generative AI on Oracle Cloud.',
     brandColor: '#F80000',
+    verifyUrl: 'https://catalog-education.oracle.com/pls/certview/sharebadge?id=A18A7480D290ED804583BB2B45ABB04976B78C0A94C2C52E9E3139BF421ABFD1',
   },
   {
     name: 'AI Agents Fundamentals',
     provider: 'Hugging Face',
     detail: 'Course with 72K+ enrollments covering agentic AI, tool-calling, multi-agent orchestration, and RAG agents. Dual certification.',
     brandColor: '#FFD21E',
+    verifyUrl: 'https://huggingface.co/datasets/agents-course/certificates/resolve/main/certificates/Naveen671/2025-08-05.png',
   },
   {
     name: 'Artificial Intelligence Fundamentals',
     provider: 'IBM SkillsBuild',
     detail: 'Credential covering NLP, computer vision, ML, deep learning, neural networks, and AI ethics.',
     brandColor: '#0530AD',
+    verifyUrl: 'https://www.credly.com/badges/868a2af0-eef7-4cd3-86bf-d5d656da8674/linked_in_profile',
   },
   {
     name: 'Foundational C# with Microsoft',
     provider: 'freeCodeCamp',
     detail: 'Certification covering C# fundamentals, object-oriented programming, and .NET framework essentials.',
     brandColor: '#0A0A23',
+    verifyUrl: 'https://freecodecamp.org/certification/NaveenR/foundational-c-sharp-with-microsoft',
   },
   {
     name: 'Google Data Analytics Professional Certificate',
     provider: 'Google — Coursera',
     detail: '8-course program · 180+ hours covering SQL, R, Tableau, data visualization, and data-driven decision making.',
     brandColor: '#4285F4',
+    verifyUrl: 'https://www.coursera.org/account/accomplishments/specialization/6D4TE6RJBM5U',
   },
   {
     name: 'HTML Essential Training',
     provider: 'LinkedIn Learning',
     detail: 'Comprehensive training on semantic HTML5, accessibility best practices, and modern web standards.',
     brandColor: '#0A66C2',
+    verifyUrl: 'https://www.linkedin.com/learning/certificates/ce64aaa28d866a20c05e23eb0b393d6bd262af428a77d26c986f9cbb5d763b79',
   },
   {
     name: 'Google Cybersecurity Professional Certificate',
     provider: 'Google — Coursera',
     detail: 'Professional certification covering security frameworks, network security, threat analysis, and incident response.',
     brandColor: '#34A853',
+    verifyUrl: 'https://coursera.org/verify/professional-cert/JQ76TVT278HN',
   },
 ];
 
@@ -145,8 +152,10 @@ export default function EducationSection() {
               return (
                 <div
                   key={cert.name}
-                  className={`glass rounded-2xl p-6 group relative overflow-hidden transition-all duration-700 hover:border-primary/20 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-90'}`}
+                  className={`glass rounded-2xl p-6 group relative overflow-hidden transition-all duration-700 hover:border-primary/20 cursor-pointer select-none ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-90'}`}
                   style={{ transitionDelay: `${200 + i * 100}ms` }}
+                  onDoubleClick={() => cert.verifyUrl && window.open(cert.verifyUrl, '_blank', 'noopener,noreferrer')}
+                  title="Double-click to verify"
                 >
                   <div className="absolute top-0 left-0 w-0 group-hover:w-full h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-700" />
                   
@@ -172,7 +181,11 @@ export default function EducationSection() {
                   
                   <h4 className="text-sm font-bold mb-3 leading-snug group-hover:text-primary transition-colors duration-300">{cert.name}</h4>
                   
-                  <p className="text-xs text-muted-foreground leading-relaxed">{cert.detail}</p>
+                  <p className="text-xs text-muted-foreground leading-relaxed mb-3">{cert.detail}</p>
+                  
+                  <span className="inline-flex items-center gap-1 text-[10px] text-primary/60 font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <ExternalLink size={10} /> Double-click to verify
+                  </span>
                 </div>
               );
             })}
