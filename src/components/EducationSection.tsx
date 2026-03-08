@@ -152,8 +152,10 @@ export default function EducationSection() {
               return (
                 <div
                   key={cert.name}
-                  className={`glass rounded-2xl p-6 group relative overflow-hidden transition-all duration-700 hover:border-primary/20 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-90'}`}
+                  className={`glass rounded-2xl p-6 group relative overflow-hidden transition-all duration-700 hover:border-primary/20 cursor-pointer select-none ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-90'}`}
                   style={{ transitionDelay: `${200 + i * 100}ms` }}
+                  onDoubleClick={() => cert.verifyUrl && window.open(cert.verifyUrl, '_blank', 'noopener,noreferrer')}
+                  title="Double-click to verify"
                 >
                   <div className="absolute top-0 left-0 w-0 group-hover:w-full h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-700" />
                   
@@ -179,7 +181,11 @@ export default function EducationSection() {
                   
                   <h4 className="text-sm font-bold mb-3 leading-snug group-hover:text-primary transition-colors duration-300">{cert.name}</h4>
                   
-                  <p className="text-xs text-muted-foreground leading-relaxed">{cert.detail}</p>
+                  <p className="text-xs text-muted-foreground leading-relaxed mb-3">{cert.detail}</p>
+                  
+                  <span className="inline-flex items-center gap-1 text-[10px] text-primary/60 font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <ExternalLink size={10} /> Double-click to verify
+                  </span>
                 </div>
               );
             })}
