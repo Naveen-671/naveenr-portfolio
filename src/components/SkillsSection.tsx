@@ -1,4 +1,7 @@
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { lazy, Suspense } from 'react';
+
+const SkillsGraph3D = lazy(() => import('./3d/SkillsGraph3D'));
 
 const categories = [
   { title: 'Languages', skills: ['TypeScript', 'Python', 'Java', 'C', 'C#'], icon: '⟨/⟩' },
@@ -13,8 +16,13 @@ export default function SkillsSection() {
   const { ref, isVisible } = useScrollReveal();
 
   return (
-    <section id="skills" className="py-28" ref={ref}>
-      <div className="container mx-auto px-4">
+    <section id="skills" className="py-28 relative" ref={ref}>
+      {/* 3D Neural Network Background */}
+      <Suspense fallback={null}>
+        <SkillsGraph3D />
+      </Suspense>
+
+      <div className="container mx-auto px-4 relative z-10">
         <div className={`text-center mb-20 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
           <span className="text-xs font-semibold text-primary uppercase tracking-[0.3em] mb-4 block">Expertise</span>
           <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-4">
@@ -32,10 +40,7 @@ export default function SkillsSection() {
               className={`glass rounded-2xl p-6 group relative overflow-hidden transition-all duration-700 hover:border-primary/20 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
               style={{ transitionDelay: `${catIdx * 120}ms` }}
             >
-              {/* Category icon watermark */}
               <span className="absolute top-4 right-4 text-4xl opacity-[0.04] font-mono group-hover:opacity-[0.08] transition-opacity duration-500">{cat.icon}</span>
-              
-              {/* Animated top line */}
               <div className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-700 group-hover:w-full w-0" />
 
               <h3 className="text-sm font-semibold text-primary mb-5 uppercase tracking-wider">{cat.title}</h3>
