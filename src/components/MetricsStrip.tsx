@@ -5,9 +5,9 @@ import AnimatedCounter from './AnimatedCounter';
 
 const metrics = [
   { icon: Code2, label: 'Projects Built', value: 15, suffix: '+' },
-  { icon: GitFork, label: 'GitHub Contributions', value: 133, suffix: '+' },
+  { icon: GitFork, label: 'GitHub Contributions', value: 243, suffix: '+' },
   { icon: Award, label: 'Certifications', value: 7, suffix: '+' },
-  { icon: Briefcase, label: 'Internships', value: 3, suffix: '' },
+  { icon: Briefcase, label: 'Internships', value: 4, suffix: '' },
 ];
 
 export default function MetricsStrip() {
