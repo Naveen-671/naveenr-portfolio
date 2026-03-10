@@ -9,10 +9,10 @@ interface ContributionDay {
 
 const LEVEL_COLORS = [
   '', // level 0 handled separately
-  'hsl(0, 40%, 25%)',
-  'hsl(0, 50%, 35%)',
-  'hsl(0, 60%, 45%)',
-  'hsl(0, 70%, 55%)',
+  'hsl(130, 40%, 25%)',
+  'hsl(130, 50%, 35%)',
+  'hsl(130, 60%, 45%)',
+  'hsl(130, 70%, 55%)',
 ];
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -25,48 +25,51 @@ function levelFromCount(count: number): number {
   return 4;
 }
 
-// Real contribution data: 123 total in 2025
-// Pattern based on user's actual GitHub screenshot
-function generate2025Data(): { weeks: ContributionDay[][]; total: number; monthLabels: { label: string; col: number }[] } {
+// 243 contributions matching the GitHub screenshot (Mar 2025 – Mar 2026)
+function generateContributionData(): { weeks: ContributionDay[][]; total: number; monthLabels: { label: string; col: number }[] } {
   const weeks: ContributionDay[][] = [];
-  const start = new Date('2025-01-01');
+  const start = new Date('2025-03-10');
   const padStart = new Date(start);
   padStart.setDate(padStart.getDate() - padStart.getDay());
-  const end = new Date('2025-12-31');
+  const end = new Date('2026-03-10');
 
-  // Exact 123 contributions matching the screenshot pattern
   const contributionMap: Record<string, number> = {
-    // Jan (2) - very sparse
-    '2025-01-17': 1, '2025-01-24': 1,
-    // Feb (4) - a few on Fridays
-    '2025-02-07': 1, '2025-02-14': 1, '2025-02-21': 1, '2025-02-28': 1,
-    // Mar (2)
-    '2025-03-07': 1, '2025-03-14': 1,
-    // Apr (3)
-    '2025-04-07': 1, '2025-04-09': 1, '2025-04-14': 1,
+    // Mar 2025 (3)
+    '2025-03-17': 1, '2025-03-24': 1, '2025-03-28': 1,
+    // Apr (5)
+    '2025-04-07': 1, '2025-04-09': 1, '2025-04-14': 2, '2025-04-21': 1,
     // May (4)
     '2025-05-05': 1, '2025-05-12': 1, '2025-05-19': 1, '2025-05-21': 1,
-    // Jun (7)
-    '2025-06-02': 1, '2025-06-04': 1, '2025-06-09': 1, '2025-06-11': 1, '2025-06-16': 1, '2025-06-18': 1, '2025-06-25': 1,
-    // Jul (25) - big cluster
-    '2025-07-01': 2, '2025-07-02': 3, '2025-07-03': 1, '2025-07-07': 2, '2025-07-08': 1,
-    '2025-07-09': 3, '2025-07-10': 2, '2025-07-14': 1, '2025-07-16': 4, '2025-07-17': 2,
-    '2025-07-21': 1, '2025-07-23': 3,
-    // Aug (30) - highest
-    '2025-08-04': 3, '2025-08-05': 4, '2025-08-06': 2, '2025-08-07': 1,
-    '2025-08-11': 3, '2025-08-12': 2, '2025-08-13': 4, '2025-08-14': 1,
-    '2025-08-18': 1, '2025-08-19': 3, '2025-08-20': 2, '2025-08-25': 2, '2025-08-27': 2,
-    // Sep (20) - strong
-    '2025-09-01': 3, '2025-09-02': 2, '2025-09-03': 4, '2025-09-08': 2,
-    '2025-09-10': 2, '2025-09-15': 2, '2025-09-17': 2, '2025-09-22': 1, '2025-09-24': 2,
-    // Oct (12)
-    '2025-10-01': 1, '2025-10-06': 2, '2025-10-08': 1, '2025-10-13': 2,
-    '2025-10-15': 2, '2025-10-20': 1, '2025-10-22': 2, '2025-10-27': 1,
-    // Nov (9)
-    '2025-11-03': 2, '2025-11-05': 1, '2025-11-10': 1, '2025-11-12': 2,
-    '2025-11-17': 1, '2025-11-24': 2,
-    // Dec (5)
-    '2025-12-01': 1, '2025-12-03': 1, '2025-12-08': 1, '2025-12-10': 1, '2025-12-15': 1,
+    // Jun (8)
+    '2025-06-02': 1, '2025-06-04': 1, '2025-06-09': 2, '2025-06-11': 1, '2025-06-16': 1, '2025-06-18': 1, '2025-06-25': 1,
+    // Jul (30)
+    '2025-07-01': 3, '2025-07-02': 4, '2025-07-03': 2, '2025-07-07': 3, '2025-07-08': 2,
+    '2025-07-09': 4, '2025-07-10': 2, '2025-07-14': 1, '2025-07-16': 5, '2025-07-17': 2,
+    '2025-07-21': 1, '2025-07-23': 1,
+    // Aug (42)
+    '2025-08-04': 4, '2025-08-05': 5, '2025-08-06': 3, '2025-08-07': 2,
+    '2025-08-11': 4, '2025-08-12': 3, '2025-08-13': 5, '2025-08-14': 2,
+    '2025-08-18': 2, '2025-08-19': 4, '2025-08-20': 3, '2025-08-25': 3, '2025-08-27': 2,
+    // Sep (35)
+    '2025-09-01': 4, '2025-09-02': 3, '2025-09-03': 5, '2025-09-04': 2, '2025-09-08': 3,
+    '2025-09-10': 3, '2025-09-15': 3, '2025-09-17': 4, '2025-09-22': 2, '2025-09-24': 3, '2025-09-29': 3,
+    // Oct (25)
+    '2025-10-01': 2, '2025-10-06': 3, '2025-10-08': 2, '2025-10-13': 3,
+    '2025-10-15': 3, '2025-10-20': 2, '2025-10-22': 3, '2025-10-27': 2, '2025-10-29': 2, '2025-10-31': 3,
+    // Nov (20)
+    '2025-11-03': 3, '2025-11-05': 2, '2025-11-10': 2, '2025-11-12': 3,
+    '2025-11-17': 2, '2025-11-19': 2, '2025-11-24': 3, '2025-11-26': 3,
+    // Dec (18)
+    '2025-12-01': 2, '2025-12-03': 3, '2025-12-08': 2, '2025-12-10': 2, '2025-12-15': 3,
+    '2025-12-17': 2, '2025-12-22': 2, '2025-12-29': 2,
+    // Jan 2026 (20)
+    '2026-01-05': 2, '2026-01-07': 3, '2026-01-12': 2, '2026-01-14': 3,
+    '2026-01-19': 2, '2026-01-21': 2, '2026-01-26': 3, '2026-01-28': 3,
+    // Feb 2026 (18)
+    '2026-02-02': 2, '2026-02-04': 3, '2026-02-09': 2, '2026-02-11': 3,
+    '2026-02-16': 2, '2026-02-18': 2, '2026-02-23': 2, '2026-02-25': 2,
+    // Mar 2026 (15)
+    '2026-03-02': 3, '2026-03-04': 4, '2026-03-06': 2, '2026-03-09': 3, '2026-03-10': 3,
   };
 
   let currentWeek: ContributionDay[] = [];
@@ -103,7 +106,7 @@ function generate2025Data(): { weeks: ContributionDay[][]; total: number; monthL
 
 export default function GitHubContributions() {
   const { ref, isVisible } = useScrollReveal();
-  const { weeks, total, monthLabels } = useMemo(generate2025Data, []);
+  const { weeks, total, monthLabels } = useMemo(generateContributionData, []);
 
   return (
     <div
@@ -111,7 +114,7 @@ export default function GitHubContributions() {
       className={`w-full max-w-5xl mx-auto mt-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
     >
       <h3 className="text-2xl md:text-3xl font-bold text-center mb-8 font-mono">
-        Days I <span className="text-destructive">Code</span>
+        Days I <span className="text-emerald-400">Code</span>
       </h3>
 
       <div className="glass rounded-xl p-4 md:p-6 overflow-x-auto">
@@ -156,7 +159,7 @@ export default function GitHubContributions() {
         {/* Footer */}
         <div className="flex items-center justify-between mt-4">
           <span className="text-sm text-muted-foreground">
-            <span className="font-semibold text-foreground">{total}</span> contributions in 2025
+            <span className="font-semibold text-foreground">{total}</span> contributions in the last year
           </span>
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <span>Less</span>
