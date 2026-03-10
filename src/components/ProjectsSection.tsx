@@ -116,7 +116,10 @@ function ProjectCard({ project, index, isVisible }: { project: typeof projects[0
 
   const handleMouseLeave = () => {
     const card = cardRef.current;
-    if (card) card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateY(0) scale(1)';
+    if (card) {
+      card.style.transition = 'transform 0.3s ease-out';
+      card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateY(0) scale(1)';
+    }
     setShowDemoOptions(false);
   };
 
