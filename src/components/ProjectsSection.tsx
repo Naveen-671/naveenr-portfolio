@@ -36,6 +36,7 @@ const projects = [
     features: ['Product catalog & search', 'Cart & checkout flow', 'Order management', 'Responsive design', 'Payment integration', 'Inventory tracking'],
     stack: ['React', 'TypeScript', 'Node.js', 'MongoDB'],
     color: 'neon-blue',
+    image: ecommerceImg,
     github: 'https://github.com/Naveen-671',
     liveDemo: 'https://staging-ecommerce-store-mum2.frontend.encr.app',
   },
