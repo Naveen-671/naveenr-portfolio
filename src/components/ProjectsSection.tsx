@@ -198,6 +198,8 @@ function ProjectCard({ project, index, isVisible }: { project: typeof projects[0
           </a>
         )}
 
+        <p className="text-sm text-muted-foreground mb-6 leading-relaxed">{project.description}</p>
+
         <ul className="grid grid-cols-2 gap-2 mb-6">
           {project.features.map((f, fi) => (
             <li
