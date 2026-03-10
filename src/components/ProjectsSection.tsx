@@ -134,7 +134,7 @@ function ProjectCard({ project, index, isVisible }: { project: typeof projects[0
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`glass rounded-2xl p-8 group relative overflow-hidden transition-all duration-700 hover:border-primary/30 ${isVisible ? `opacity-100 ${slideDir}` : `opacity-0 ${slideFrom}`}`}
+      className={`glass rounded-2xl group relative overflow-hidden transition-all duration-300 hover:border-primary/30 ${isVisible ? `opacity-100 ${slideDir}` : `opacity-0 ${slideFrom}`}`}
       style={{ transitionDelay: `${index * 150}ms`, willChange: 'transform' }}
     >
       <div
