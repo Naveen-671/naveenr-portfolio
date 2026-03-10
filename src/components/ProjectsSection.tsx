@@ -91,6 +91,7 @@ const projects = [
 function ProjectCard({ project, index, isVisible }: { project: typeof projects[0]; index: number; isVisible: boolean }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [showDemoOptions, setShowDemoOptions] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const card = cardRef.current;
@@ -109,7 +110,11 @@ function ProjectCard({ project, index, isVisible }: { project: typeof projects[0
   const handleMouseLeave = () => {
     const card = cardRef.current;
     if (card) card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateY(0) scale(1)';
+    setShowDemoOptions(false);
   };
+
+  const hasMultipleDemos = !!(project as any).liveDemoOptions;
+  const demoOptions: LiveDemoOption[] = (project as any).liveDemoOptions || [];
 
   const slideDir = index % 2 === 0 ? 'translate-x-0' : 'translate-x-0';
   const slideFrom = index % 2 === 0 ? '-translate-x-12' : 'translate-x-12';
