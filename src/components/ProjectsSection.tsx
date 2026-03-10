@@ -110,6 +110,7 @@ function ProjectCard({ project, index, isVisible }: { project: typeof projects[0
     const centerY = rect.height / 2;
     const rotateX = ((y - centerY) / centerY) * -4;
     const rotateY = ((x - centerX) / centerX) * 4;
+    card.style.transition = 'transform 0.15s ease-out';
     card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px) scale(1.02)`;
   };
 
