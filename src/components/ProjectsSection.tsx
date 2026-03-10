@@ -3,8 +3,16 @@ import { Badge } from '@/components/ui/badge';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { useRef, useState, lazy, Suspense } from 'react';
 import { use3DMode } from '@/hooks/use3DMode';
+import vibeAiImg from '@/assets/vibe_ai_codegen.png';
+import webDesignerImg from '@/assets/web_designer.png';
 
 const ProjectHolograms = lazy(() => import('./3d/ProjectHolograms'));
+
+interface LiveDemoOption {
+  label: string;
+  url: string;
+  image: string;
+}
 
 const projects = [
   {
@@ -54,6 +62,10 @@ const projects = [
     stack: ['Next.js', 'Liveblocks', 'Fabric.js', 'WebContainers', 'AI Agents'],
     color: 'neon-blue',
     github: 'https://github.com/Naveen-671/figma',
+    liveDemoOptions: [
+      { label: 'AI Code Generation', url: 'https://vibe-seven-chi.vercel.app/', image: vibeAiImg },
+      { label: 'Web Designer', url: 'https://webdesigner-pi.vercel.app/signup', image: webDesignerImg },
+    ] as LiveDemoOption[],
   },
   {
     title: 'WhatsApp AI Outreach Automation',
@@ -72,12 +84,14 @@ const projects = [
     stack: ['Python', 'FastAPI', 'LangChain', 'Transformers', 'React'],
     color: 'neon-cyan',
     github: 'https://github.com/Naveen-671/Financial-Insight-AI',
+    liveDemo: 'https://webdesigner-pi.vercel.app/signin',
   },
 ];
 
 function ProjectCard({ project, index, isVisible }: { project: typeof projects[0]; index: number; isVisible: boolean }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [showDemoOptions, setShowDemoOptions] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const card = cardRef.current;
@@ -96,7 +110,11 @@ function ProjectCard({ project, index, isVisible }: { project: typeof projects[0
   const handleMouseLeave = () => {
     const card = cardRef.current;
     if (card) card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateY(0) scale(1)';
+    setShowDemoOptions(false);
   };
+
+  const hasMultipleDemos = !!(project as any).liveDemoOptions;
+  const demoOptions: LiveDemoOption[] = (project as any).liveDemoOptions || [];
 
   const slideDir = index % 2 === 0 ? 'translate-x-0' : 'translate-x-0';
   const slideFrom = index % 2 === 0 ? '-translate-x-12' : 'translate-x-12';
@@ -125,8 +143,15 @@ function ProjectCard({ project, index, isVisible }: { project: typeof projects[0
             <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors duration-300" aria-label="GitHub">
               <Github size={18} />
             </a>
-            {project.liveDemo ? (
-              <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors duration-300" aria-label="Live Demo">
+            {(project.liveDemo || hasMultipleDemos) ? (
+              <a
+                href={hasMultipleDemos ? demoOptions[0]?.url : project.liveDemo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-primary transition-colors duration-300"
+                aria-label="Live Demo"
+                onClick={hasMultipleDemos ? (e) => { e.preventDefault(); setShowDemoOptions(!showDemoOptions); } : undefined}
+              >
                 <ExternalLink size={18} />
               </a>
             ) : (
@@ -135,7 +160,40 @@ function ProjectCard({ project, index, isVisible }: { project: typeof projects[0
           </div>
         </div>
 
-        {project.liveDemo && (
+        {hasMultipleDemos && (
+          <div className="relative mb-4">
+            <button
+              onClick={() => setShowDemoOptions(!showDemoOptions)}
+              className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full hover:bg-primary/20 transition-colors duration-300"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              Live Demo
+              <ExternalLink size={10} />
+            </button>
+            {showDemoOptions && (
+              <div className="absolute top-full left-0 mt-2 z-30 flex gap-3 animate-in fade-in slide-in-from-top-2 duration-200">
+                {demoOptions.map((opt) => (
+                  <a
+                    key={opt.label}
+                    href={opt.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group/demo block rounded-xl overflow-hidden border border-border/50 bg-background/90 backdrop-blur-sm hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_-5px_hsla(var(--neon-blue)/0.3)] w-44"
+                  >
+                    <div className="h-24 overflow-hidden">
+                      <img src={opt.image} alt={opt.label} className="w-full h-full object-cover object-top group-hover/demo:scale-110 transition-transform duration-500" />
+                    </div>
+                    <div className="px-3 py-2 text-[11px] font-semibold text-foreground text-center">
+                      {opt.label}
+                    </div>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {!hasMultipleDemos && project.liveDemo && (
           <a
             href={project.liveDemo}
             target="_blank"
