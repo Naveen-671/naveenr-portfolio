@@ -137,16 +137,27 @@ function ProjectCard({ project, index, isVisible }: { project: typeof projects[0
       className={`glass rounded-2xl group relative overflow-hidden transition-all duration-300 hover:border-primary/30 ${isVisible ? `opacity-100 ${slideDir}` : `opacity-0 ${slideFrom}`}`}
       style={{ transitionDelay: `${index * 150}ms`, willChange: 'transform' }}
     >
+      {/* Project preview image */}
+      {project.image && (
+        <div className="h-44 overflow-hidden border-b border-border/30">
+          <img
+            src={project.image}
+            alt={project.title}
+            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+          />
+        </div>
+      )}
+
       <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
         style={{
           background: `radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, hsla(var(--neon-blue) / 0.1), transparent 40%)`,
         }}
       />
-      <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none border-gradient" />
-      <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-${project.color} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
+      <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none border-gradient" />
+      <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-${project.color} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
 
-      <div className="relative z-10">
+      <div className="relative z-10 p-8">
         <div className="flex items-start justify-between mb-5">
           <h3 className="text-xl font-bold leading-snug pr-4 group-hover:gradient-text transition-all duration-300">{project.title}</h3>
           <div className="flex gap-2 shrink-0 mt-1">
