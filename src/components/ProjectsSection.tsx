@@ -5,6 +5,9 @@ import { useRef, useState, lazy, Suspense } from 'react';
 import { use3DMode } from '@/hooks/use3DMode';
 import vibeAiImg from '@/assets/vibe_ai_codegen.png';
 import webDesignerImg from '@/assets/web_designer.png';
+import zentryImg from '@/assets/zentry_preview.png';
+import financialAiImg from '@/assets/financial_ai_preview.png';
+import ecommerceImg from '@/assets/ecommerce_preview.png';
 
 const ProjectHolograms = lazy(() => import('./3d/ProjectHolograms'));
 
