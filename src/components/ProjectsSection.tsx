@@ -62,6 +62,10 @@ const projects = [
     stack: ['Next.js', 'Liveblocks', 'Fabric.js', 'WebContainers', 'AI Agents'],
     color: 'neon-blue',
     github: 'https://github.com/Naveen-671/figma',
+    liveDemoOptions: [
+      { label: 'AI Code Generation', url: 'https://vibe-seven-chi.vercel.app/', image: vibeAiImg },
+      { label: 'Web Designer', url: 'https://webdesigner-pi.vercel.app/signup', image: webDesignerImg },
+    ] as LiveDemoOption[],
   },
   {
     title: 'WhatsApp AI Outreach Automation',
@@ -80,6 +84,7 @@ const projects = [
     stack: ['Python', 'FastAPI', 'LangChain', 'Transformers', 'React'],
     color: 'neon-cyan',
     github: 'https://github.com/Naveen-671/Financial-Insight-AI',
+    liveDemo: 'https://webdesigner-pi.vercel.app/signin',
   },
 ];
 
