@@ -25,6 +25,7 @@ const projects = [
     features: ['Cinematic scroll animations', 'GSAP transitions', 'Immersive UI design', 'Responsive layout', 'Video backgrounds', 'Interactive hover effects'],
     stack: ['React', 'GSAP', 'Tailwind CSS'],
     color: 'neon-blue',
+    image: zentryImg,
     github: 'https://github.com/Naveen-671/Zentry',
     liveDemo: 'https://zentry-ecru-sigma.vercel.app/',
   },
