@@ -3,8 +3,16 @@ import { Badge } from '@/components/ui/badge';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { useRef, useState, lazy, Suspense } from 'react';
 import { use3DMode } from '@/hooks/use3DMode';
+import vibeAiImg from '@/assets/vibe_ai_codegen.png';
+import webDesignerImg from '@/assets/web_designer.png';
 
 const ProjectHolograms = lazy(() => import('./3d/ProjectHolograms'));
+
+interface LiveDemoOption {
+  label: string;
+  url: string;
+  image: string;
+}
 
 const projects = [
   {
