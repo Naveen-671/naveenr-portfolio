@@ -123,8 +123,8 @@ function ProjectCard({ project, index, isVisible }: { project: typeof projects[0
     setShowDemoOptions(false);
   };
 
-  const hasMultipleDemos = !!(project as any).liveDemoOptions;
-  const demoOptions: LiveDemoOption[] = (project as any).liveDemoOptions || [];
+  const hasMultipleDemos = !!(project as { liveDemoOptions?: LiveDemoOption[] }).liveDemoOptions;
+  const demoOptions: LiveDemoOption[] = (project as { liveDemoOptions?: LiveDemoOption[] }).liveDemoOptions || [];
 
   const slideDir = index % 2 === 0 ? 'translate-x-0' : 'translate-x-0';
   const slideFrom = index % 2 === 0 ? '-translate-x-12' : 'translate-x-12';

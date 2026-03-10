@@ -12,7 +12,6 @@ export default function AnimatedCounter({ target, suffix = '', duration = 2000, 
 
   useEffect(() => {
     if (!isVisible) return;
-    let start = 0;
     const startTime = performance.now();
 
     const step = (now: number) => {
