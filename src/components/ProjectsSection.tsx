@@ -88,6 +88,7 @@ const projects = [
     features: ['Named entity extraction', 'Sentiment analysis', 'RAG-based querying', 'Interactive visualization', 'Multi-format document support', 'Trend analysis'],
     stack: ['Python', 'FastAPI', 'LangChain', 'Transformers', 'React'],
     color: 'neon-cyan',
+    image: financialAiImg,
     github: 'https://github.com/Naveen-671/Financial-Insight-AI',
     liveDemo: 'https://webdesigner-pi.vercel.app/signin',
   },
