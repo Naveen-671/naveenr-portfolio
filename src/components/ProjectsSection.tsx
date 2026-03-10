@@ -5,6 +5,9 @@ import { useRef, useState, lazy, Suspense } from 'react';
 import { use3DMode } from '@/hooks/use3DMode';
 import vibeAiImg from '@/assets/vibe_ai_codegen.png';
 import webDesignerImg from '@/assets/web_designer.png';
+import zentryImg from '@/assets/zentry_preview.png';
+import financialAiImg from '@/assets/financial_ai_preview.png';
+import ecommerceImg from '@/assets/ecommerce_preview.png';
 
 const ProjectHolograms = lazy(() => import('./3d/ProjectHolograms'));
 
@@ -22,6 +25,7 @@ const projects = [
     features: ['Cinematic scroll animations', 'GSAP transitions', 'Immersive UI design', 'Responsive layout', 'Video backgrounds', 'Interactive hover effects'],
     stack: ['React', 'GSAP', 'Tailwind CSS'],
     color: 'neon-blue',
+    image: zentryImg,
     github: 'https://github.com/Naveen-671/Zentry',
     liveDemo: 'https://zentry-ecru-sigma.vercel.app/',
   },
@@ -32,6 +36,7 @@ const projects = [
     features: ['Product catalog & search', 'Cart & checkout flow', 'Order management', 'Responsive design', 'Payment integration', 'Inventory tracking'],
     stack: ['React', 'TypeScript', 'Node.js', 'MongoDB'],
     color: 'neon-blue',
+    image: ecommerceImg,
     github: 'https://github.com/Naveen-671',
     liveDemo: 'https://staging-ecommerce-store-mum2.frontend.encr.app',
   },
@@ -83,6 +88,7 @@ const projects = [
     features: ['Named entity extraction', 'Sentiment analysis', 'RAG-based querying', 'Interactive visualization', 'Multi-format document support', 'Trend analysis'],
     stack: ['Python', 'FastAPI', 'LangChain', 'Transformers', 'React'],
     color: 'neon-cyan',
+    image: financialAiImg,
     github: 'https://github.com/Naveen-671/Financial-Insight-AI',
     liveDemo: 'https://webdesigner-pi.vercel.app/signin',
   },
@@ -104,12 +110,16 @@ function ProjectCard({ project, index, isVisible }: { project: typeof projects[0
     const centerY = rect.height / 2;
     const rotateX = ((y - centerY) / centerY) * -4;
     const rotateY = ((x - centerX) / centerX) * 4;
+    card.style.transition = 'transform 0.15s ease-out';
     card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px) scale(1.02)`;
   };
 
   const handleMouseLeave = () => {
     const card = cardRef.current;
-    if (card) card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateY(0) scale(1)';
+    if (card) {
+      card.style.transition = 'transform 0.3s ease-out';
+      card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateY(0) scale(1)';
+    }
     setShowDemoOptions(false);
   };
 
@@ -124,19 +134,30 @@ function ProjectCard({ project, index, isVisible }: { project: typeof projects[0
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`glass rounded-2xl p-8 group relative overflow-hidden transition-all duration-700 hover:border-primary/30 ${isVisible ? `opacity-100 ${slideDir}` : `opacity-0 ${slideFrom}`}`}
+      className={`glass rounded-2xl group relative overflow-hidden transition-all duration-300 hover:border-primary/30 ${isVisible ? `opacity-100 ${slideDir}` : `opacity-0 ${slideFrom}`}`}
       style={{ transitionDelay: `${index * 150}ms`, willChange: 'transform' }}
     >
+      {/* Project preview image */}
+      {project.image && (
+        <div className="h-44 overflow-hidden border-b border-border/30">
+          <img
+            src={project.image}
+            alt={project.title}
+            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+          />
+        </div>
+      )}
+
       <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
         style={{
           background: `radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, hsla(var(--neon-blue) / 0.1), transparent 40%)`,
         }}
       />
-      <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none border-gradient" />
-      <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-${project.color} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
+      <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none border-gradient" />
+      <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-${project.color} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
 
-      <div className="relative z-10">
+      <div className="relative z-10 p-8">
         <div className="flex items-start justify-between mb-5">
           <h3 className="text-xl font-bold leading-snug pr-4 group-hover:gradient-text transition-all duration-300">{project.title}</h3>
           <div className="flex gap-2 shrink-0 mt-1">
