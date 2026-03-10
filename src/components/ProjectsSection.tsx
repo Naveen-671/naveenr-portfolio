@@ -143,8 +143,15 @@ function ProjectCard({ project, index, isVisible }: { project: typeof projects[0
             <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors duration-300" aria-label="GitHub">
               <Github size={18} />
             </a>
-            {project.liveDemo ? (
-              <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors duration-300" aria-label="Live Demo">
+            {(project.liveDemo || hasMultipleDemos) ? (
+              <a
+                href={hasMultipleDemos ? demoOptions[0]?.url : project.liveDemo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-primary transition-colors duration-300"
+                aria-label="Live Demo"
+                onClick={hasMultipleDemos ? (e) => { e.preventDefault(); setShowDemoOptions(!showDemoOptions); } : undefined}
+              >
                 <ExternalLink size={18} />
               </a>
             ) : (
