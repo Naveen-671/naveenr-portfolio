@@ -1,10 +1,11 @@
-import { ArrowDown, ChevronDown } from 'lucide-react';
+import { ArrowDown, ChevronDown, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import TypewriterText from './TypewriterText';
 import { lazy, Suspense, useCallback, useRef, useState } from 'react';
 import { useScrollParallax } from '@/hooks/useScrollParallax';
 import { use3DMode } from '@/hooks/use3DMode';
 import { useMagneticHover } from '@/hooks/useMagneticHover';
+import { useResumeModal } from '@/hooks/useResumeModal';
 
 const HeroWorkspace = lazy(() => import('./3d/HeroWorkspace'));
 
@@ -15,6 +16,7 @@ export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const workBtn = useMagneticHover<HTMLDivElement>(10);
   const contactBtn = useMagneticHover<HTMLDivElement>(10);
+  const resumeBtn = useMagneticHover<HTMLDivElement>(10);
 
   const handleMouseMove = useCallback((e: React.MouseEvent) => {
     const rect = sectionRef.current?.getBoundingClientRect();
@@ -26,77 +28,71 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section
-      id="hero"
+    <section 
+      id="home" 
       ref={sectionRef}
       onMouseMove={handleMouseMove}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16"
+      className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden"
     >
-      {/* 3D Developer Workspace Background */}
-      {is3D && (
-        <div className="absolute inset-0" style={{ transform: `translateY(${parallax(0.3)}px)` }}>
-          <Suspense fallback={null}>
-            <HeroWorkspace />
-          </Suspense>
-        </div>
-      )}
-
-      {/* Mouse-reactive gradient blob */}
-      <div
-        className="absolute w-[600px] h-[600px] rounded-full blur-[160px] opacity-30 pointer-events-none transition-transform duration-[2s] ease-out"
+      <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,var(--primary)_0%,transparent_15%)] opacity-5 transition-opacity duration-1000" />
+      <div 
+        className="absolute inset-0 z-0 opacity-30 transition-transform duration-300 ease-out pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, hsla(var(--neon-blue) / 0.4), hsla(var(--neon-purple) / 0.2), transparent 70%)',
-          left: `${mousePos.x * 100}%`,
-          top: `${mousePos.y * 100}%`,
-          transform: `translate(-50%, -50%) translateY(${parallax(0.1)}px)`,
+          background: 'radial-gradient(circle at center, transparent 0%, var(--background) 70%)',
+          transform: `translate(${(mousePos.x - 0.5) * -20}px, ${(mousePos.y - 0.5) * -20}px)`,
         }}
       />
-
-      {/* Gradient orbs */}
-      <div
-        className={`absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-[120px] animate-pulse-glow ${is3D ? 'bg-neon-blue/10' : 'bg-neon-blue/25'}`}
-        style={{ transform: `translateY(${parallax(0.15)}px)` }}
-      />
-      <div
-        className={`absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full blur-[120px] animate-pulse-glow ${is3D ? 'bg-neon-purple/10' : 'bg-neon-purple/25'}`}
-        style={{ transform: `translateY(${parallax(0.1)}px)`, animationDelay: '1.5s' }}
-      />
-      <div
-        className={`absolute top-1/2 left-1/2 w-72 h-72 rounded-full blur-[100px] animate-pulse-glow ${is3D ? 'bg-neon-cyan/5' : 'bg-neon-cyan/20'}`}
-        style={{ transform: `translateY(${parallax(0.2)}px)`, animationDelay: '3s' }}
-      />
-      <div
-        className="absolute top-1/3 right-1/3 w-64 h-64 rounded-full bg-neon-purple/10 blur-[140px] animate-morph"
-        style={{ transform: `translateY(${parallax(0.25)}px)` }}
-      />
-
-      {/* Hero content */}
-      <div className="relative z-10 container mx-auto px-4 text-center max-w-4xl" style={{ transform: `translateY(${parallax(0.05)}px)` }}>
-        <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-4 py-1.5 text-xs text-muted-foreground mb-8 animate-fade-in backdrop-blur-sm">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          Available for opportunities
+      
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+        
+        <div className="mb-6 relative group animate-fade-in inline-block" style={{ animationDelay: '0.1s' }}>
+          <div className="absolute -inset-1 bg-gradient-to-r from-primary/30 to-accent/30 rounded-full blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border/50 bg-background/50 backdrop-blur-sm text-sm font-medium text-muted-foreground relative z-10 transition-all duration-300 hover:border-primary/50 hover:text-foreground">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            Available for opportunities
+          </span>
         </div>
 
-        <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.1] mb-4 animate-slide-up">
-          <TypewriterText />
-        </h1>
+        {is3D ? (
+          <Suspense fallback={<div className="h-[200px] w-full max-w-3xl flex items-center justify-center"><div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" /></div>}>
+            <div className="w-full max-w-4xl h-[300px] md:h-[400px] relative z-20 mx-auto mb-2 animate-fade-in">
+              <HeroWorkspace />
+            </div>
+          </Suspense>
+        ) : (
+          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight mb-4 select-none group">
+            <div className="overflow-hidden pb-2">
+              <span className="inline-block transform transition-transform duration-700 ease-out hover:scale-[1.02] bg-clip-text text-transparent bg-gradient-to-br from-foreground via-foreground to-muted-foreground">
+                <TypewriterText text="Full-Stack" delay={0} speed={100} />
+              </span>
+            </div>
+          </h1>
+        )}
 
-        <p className="text-lg sm:text-xl md:text-2xl text-foreground/80 font-medium mb-2 animate-slide-up" style={{ animationDelay: '0.15s' }}>
-          Building{' '}
-          <span className="gradient-text animate-shimmer bg-[length:200%_100%]">Intelligent Web Applications</span>
-        </p>
-
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold mb-6 tracking-tight animate-slide-up" style={{ animationDelay: '0.15s' }}>
+          Building <span className="gradient-text">AI-Powered Systems & Developer Tools</span>
+        </h2>
+        
         <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-10 animate-slide-up" style={{ animationDelay: '0.3s' }}>
-          I design and build AI-powered systems, developer platforms, and full-stack products using modern technologies like React, LangChain, and LLMs.
+          AI Engineer specializing in RAG systems, multi-agent workflows, and full-stack development. Building the future with LangChain, LLMs, and modern web technologies.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up" style={{ animationDelay: '0.45s' }}>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up animate-delay-300" style={{ animationDelay: '0.45s' }}>
           <div ref={workBtn.ref} onMouseMove={workBtn.onMouseMove} onMouseLeave={workBtn.onMouseLeave} className="transition-transform duration-300 ease-out">
             <Button size="lg" asChild className="px-8 text-base glow-blue group relative overflow-hidden">
               <a href="#projects">
                 <span className="relative z-10">View My Work</span>
                 <span className="absolute inset-0 bg-gradient-to-r from-primary to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </a>
+            </Button>
+          </div>
+          <div ref={resumeBtn.ref} onMouseMove={resumeBtn.onMouseMove} onMouseLeave={resumeBtn.onMouseLeave} className="transition-transform duration-300 ease-out">
+            <Button size="lg" variant="outline" className="px-8 text-base border-primary/30 hover:border-primary/60 transition-colors duration-500 group gap-2" onClick={() => useResumeModal.getState().setOpen(true)}>
+              <Download size={16} className="group-hover:animate-bounce shrink-0" />
+              <span className="group-hover:gradient-text transition-all duration-300">Resume</span>
             </Button>
           </div>
           <div ref={contactBtn.ref} onMouseMove={contactBtn.onMouseMove} onMouseLeave={contactBtn.onMouseLeave} className="transition-transform duration-300 ease-out">

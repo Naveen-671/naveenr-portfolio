@@ -1,37 +1,33 @@
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { Building2 } from 'lucide-react';
 
 const experiences = [
   {
-    company: 'Cryptotech',
+    company: 'CryptoTech Laboratories Pvt. Ltd.',
     role: 'AI Developer Intern',
-    period: 'Feb 2026 – Present',
+    period: 'Feb 2026 – May 2026',
     description:
-      'Developed a Qwen-VL-based form field parser that extracts structured data from document images using vision-language models. Implemented agentic RAG systems with multi-step reasoning and tool-calling for enterprise document workflows.',
-    highlights: ['Qwen-VL Form Parser', 'Agentic RAG systems', 'Vision-Language Models', 'Enterprise Workflows'],
+      'Developed an AI pipeline for a digital signature platform using multimodal VLM fine-tuning, QLoRA, and layout-aware document analysis, improving checkbox and signature field recall by 65%. Architected a vectorless RAG backend with FastAPI, LangChain, PyMuPDF, and Docling to preserve document structure and visual hierarchy during retrieval and reasoning. Engineered secure multi-agent workflows using CrewAI, Qdrant, ChromaDB, Pydantic, and MCP-based validation to reduce hallucinations and enforce controlled agent access.',
+    highlights: ['Multimodal VLM Fine-tuning', 'QLoRA', 'Vectorless RAG', 'CrewAI Multi-Agent', 'MCP Validation'],
+    logo: '/cryptotech_logo.jpg',
   },
   {
     company: 'ScalePods',
     role: 'AI Automation Intern',
     period: 'Oct 2025 – Jan 2026',
     description:
-      'Built AI-driven WhatsApp outreach automation using Apify and n8n workflows. Developed conversational AI agents to qualify leads, schedule meetings, and track interactions across multiple channels.',
-    highlights: ['WhatsApp AI automation', 'n8n workflow orchestration', 'Lead qualification agents', 'CRM integration'],
+      'Architected AI-driven WhatsApp outreach and lead automation workflows using n8n, Apify, webhooks, and Google Maps data pipelines to manage 500+ leads per week across multiple business domains. Developed conversational agent flows for lead qualification, response handling, meeting scheduling, calendar synchronization, and CRM/dashboard status tracking.',
+    highlights: ['500+ Leads/Week', 'n8n Orchestration', 'WhatsApp AI Outreach', 'CRM Integration'],
+    logo: '/scalepods_logo.jpg',
   },
   {
     company: 'Infosys Springboard',
     role: 'AI Intern',
     period: 'Oct 2025 – Dec 2025',
     description:
-      'Built an AI financial document analysis platform using NLP pipelines and RAG-based querying to extract insights from financial reports. Implemented entity extraction, sentiment analysis, and interactive visualizations.',
-    highlights: ['NLP pipelines', 'RAG-based querying', 'Financial report analysis', 'Named entity recognition'],
-  },
-  {
-    company: 'CodeAlpha',
-    role: 'Full-Stack Developer Intern',
-    period: 'Sep 2024',
-    description:
-      'Built production-grade e-commerce and social media platforms from the ground up. Developed a full-featured online store with product catalog, cart, checkout, and payment integration. Created an Instagram-style social media app with user feeds, image uploads, likes, comments, and real-time notifications.',
-    highlights: ['E-commerce platform', 'Instagram clone', 'Payment integration', 'Real-time notifications'],
+      'Built a financial document intelligence platform to extract entities, analyze sentiment, and generate insights from large-scale reports. Implemented RAG-based search and NLP pipelines using Python, FastAPI, LangChain, and transformer models. Delivered REST APIs and a responsive frontend for document ingestion, analysis, and visualization.',
+    highlights: ['NLP Pipelines', 'RAG-based Search', 'Sentiment Analysis', 'FastAPI + React'],
+    logo: '/infosys_logo.png',
   },
 ];
 
@@ -78,9 +74,18 @@ export default function ExperienceSection() {
                 <div className={`absolute ${i % 2 === 0 ? 'left-0' : 'right-0 md:left-0'} top-0 w-[3px] h-0 group-hover:h-full bg-gradient-to-b from-primary to-accent transition-all duration-700`} />
                 
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-                  <div>
-                    <h3 className="text-lg font-bold">{exp.company}</h3>
-                    <p className="text-sm text-primary font-medium">{exp.role}</p>
+                  <div className="flex items-center gap-3">
+                    <div className="h-10 w-auto min-w-[40px] max-w-[140px] rounded-md overflow-hidden bg-white/5 flex items-center justify-center shrink-0 border border-border/50 p-1">
+                      {exp.logo ? (
+                        <img src={exp.logo} alt={exp.company} className="w-auto h-full object-contain" />
+                      ) : (
+                        <Building2 size={20} className="text-muted-foreground" />
+                      )}
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold">{exp.company}</h3>
+                      <p className="text-sm text-primary font-medium">{exp.role}</p>
+                    </div>
                   </div>
                   <span className="text-xs text-muted-foreground font-mono bg-muted/60 px-2 py-1 rounded-md whitespace-nowrap self-start">{exp.period}</span>
                 </div>

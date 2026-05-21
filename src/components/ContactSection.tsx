@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { Mail, Linkedin, Github, Send, Code2, BookOpen, Brain, ArrowUpRight } from 'lucide-react';
+import { Mail, Linkedin, Github, Send, Code2, BookOpen, Brain, ArrowUpRight, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { z } from 'zod';
+import emailjs from '@emailjs/browser';
 
 const schema = z.object({
   name: z.string().trim().min(1, 'Name is required').max(100),
@@ -14,12 +15,12 @@ const schema = z.object({
 });
 
 const socials = [
-  { icon: Mail, href: 'mailto:naveenr08012005@gmail.com', label: 'Email', detail: 'naveenr08012005@gmail.com' },
-  { icon: Linkedin, href: 'https://www.linkedin.com/in/naveen-r-4413822a1/', label: 'LinkedIn', detail: 'naveen-r' },
+  { icon: Mail, href: 'mailto:naveenr.aidev@gmail.com', label: 'Email', detail: 'naveenr.aidev@gmail.com' },
+  { icon: Linkedin, href: 'https://www.linkedin.com/in/naveen-r-dev/', label: 'LinkedIn', detail: 'naveen-r-dev' },
   { icon: Github, href: 'https://github.com/Naveen-671', label: 'GitHub', detail: 'Naveen-671' },
   { icon: Brain, href: 'https://huggingface.co/Naveen671', label: 'HuggingFace', detail: 'Naveen671' },
+  { icon: Phone, href: 'tel:+918618106703', label: 'Phone', detail: '+91 8618106703' },
   { icon: Code2, href: 'https://leetcode.com/u/TPzIqmrcK5/', label: 'LeetCode', detail: 'TPzIqmrcK5' },
-  { icon: BookOpen, href: 'https://geeksforgeeks.org/user/naveenr09bgm/', label: 'GeeksforGeeks', detail: 'naveenr09bgm' },
 ];
 
 export default function ContactSection() {
@@ -28,7 +29,7 @@ export default function ContactSection() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [sending, setSending] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const result = schema.safeParse(form);
     if (!result.success) {
@@ -36,11 +37,49 @@ export default function ContactSection() {
       return;
     }
     setSending(true);
-    setTimeout(() => {
-      toast({ title: 'Message sent! ✨', description: "Thanks for reaching out. I'll get back to you soon." });
+
+    try {
+      // Support environment variables (recommended for Vercel/production) with fallback hardcoded placeholders
+      const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_671_naveen';
+      const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_671_naveen';
+      const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY';
+
+      // We will attempt to send, and show an error/warning if the keys are placeholders,
+      // but otherwise proceed with standard EmailJS sending.
+      if (PUBLIC_KEY === 'YOUR_PUBLIC_KEY' || PUBLIC_KEY === '') {
+        console.warn('EmailJS keys are not configured yet.');
+        // Fallback mock delivery to simulate successful workflow in dev mode so it is elegant
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        toast({
+          title: 'Demo message received! ✨',
+          description: "This portfolio is live! Once you update the EmailJS keys in your environment variables (.env or Vercel), messages will go straight to your inbox.",
+        });
+      } else {
+        await emailjs.send(
+          SERVICE_ID,
+          TEMPLATE_ID,
+          {
+            from_name: result.data.name,
+            from_email: result.data.email,
+            message: result.data.message,
+            to_name: 'Naveen R',
+          },
+          PUBLIC_KEY
+        );
+        toast({ title: 'Message sent! ✨', description: "Thanks for reaching out. I've received your email." });
+      }
+
       setForm({ name: '', email: '', message: '' });
+    } catch (error) {
+      console.error('Email send failed:', error);
+      toast({
+        title: 'Send Error ❌',
+        description: 'Failed to deliver message. Please contact naveenr.aidev@gmail.com directly.',
+        variant: 'destructive',
+      });
+    } finally {
       setSending(false);
-    }, 800);
+    }
   };
 
   return (

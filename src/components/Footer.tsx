@@ -2,9 +2,9 @@ import { Github, Linkedin, Mail, Code2, BookOpen, Heart, Brain } from 'lucide-re
 
 const socialLinks = [
   { icon: Github, href: 'https://github.com/Naveen-671', label: 'GitHub' },
-  { icon: Linkedin, href: 'https://www.linkedin.com/in/naveen-r-4413822a1/', label: 'LinkedIn' },
+  { icon: Linkedin, href: 'https://www.linkedin.com/in/naveen-r-dev/', label: 'LinkedIn' },
   { icon: Brain, href: 'https://huggingface.co/Naveen671', label: 'HuggingFace' },
-  { icon: Mail, href: 'mailto:naveenr08012005@gmail.com', label: 'Email' },
+  { icon: Mail, href: 'mailto:naveenr.aidev@gmail.com', label: 'Email' },
   { icon: Code2, href: 'https://leetcode.com/u/TPzIqmrcK5/', label: 'LeetCode' },
   { icon: BookOpen, href: 'https://geeksforgeeks.org/user/naveenr09bgm/', label: 'GeeksforGeeks' },
 ];

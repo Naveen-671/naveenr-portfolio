@@ -5,6 +5,7 @@ import ScrollProgress from '@/components/ScrollProgress';
 import FloatingElements from '@/components/FloatingElements';
 import MouseSpotlight from '@/components/MouseSpotlight';
 import HeroSection from '@/components/HeroSection';
+import AboutSection from '@/components/AboutSection';
 import GlowingDivider from '@/components/GlowingDivider';
 import MetricsStrip from '@/components/MetricsStrip';
 import ProjectsSection from '@/components/ProjectsSection';
@@ -23,10 +24,10 @@ const jsonLd = {
       name: 'Naveen R',
       jobTitle: 'AI Engineer | Full-Stack Developer',
       url: 'https://naveenr.dev',
-      email: 'naveenr08012005@gmail.com',
+      email: 'naveenr.aidev@gmail.com',
       sameAs: [
         'https://github.com/Naveen-671',
-        'https://www.linkedin.com/in/naveen-r-4413822a1/',
+        'https://www.linkedin.com/in/naveen-r-dev/',
         'https://huggingface.co/Naveen671',
         'https://leetcode.com/u/TPzIqmrcK5/',
         'https://geeksforgeeks.org/user/naveenr09bgm/',
@@ -62,6 +63,8 @@ const Index = () => (
     <FloatingElements />
     <main className="relative z-10">
       <HeroSection />
+      <GlowingDivider />
+      <AboutSection />
       <GlowingDivider />
       <MetricsStrip />
       <GlowingDivider />

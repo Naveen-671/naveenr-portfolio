@@ -6,12 +6,11 @@ import { techLogoMap } from './TechLogos';
 const SkillsGraph3D = lazy(() => import('./3d/SkillsGraph3D'));
 
 const categories = [
-  { title: 'Languages', skills: ['TypeScript', 'JavaScript', 'Python', 'C', 'C#'], icon: '⟨/⟩' },
-  { title: 'Frontend', skills: ['React', 'Next.js', 'TailwindCSS', 'HTML', 'CSS'], icon: '◧' },
-  { title: 'Backend', skills: ['Node.js', 'Express.js', 'FastAPI', 'REST APIs'], icon: '⚙' },
-  { title: 'AI / ML', skills: ['RAG', 'LangChain', 'LLMs', 'AI Agents', 'NLP', 'Transformers', 'Tanstack AI', 'Finetuning', 'Ollama'], icon: '◎' },
-  { title: 'Infrastructure', skills: ['Git', 'Vercel', 'n8n', 'Webhooks', 'Postman', 'Docker'], icon: '△' },
-  { title: 'Databases', skills: ['PostgreSQL', 'MongoDB', 'SQL', 'Pinecone', 'Qdrant DB'], icon: '⬡' },
+  { title: 'Languages', skills: ['Python', 'TypeScript', 'Java', 'SQL', 'C'], icon: '⟨/⟩' },
+  { title: 'Frameworks / APIs', skills: ['FastAPI', 'Next.js', 'React', 'Node.js', 'Express.js', 'REST APIs'], icon: '◧' },
+  { title: 'AI / ML', skills: ['LangChain', 'RAG', 'AI Agents', 'LLMs', 'NLP', 'QLoRA', 'CrewAI', 'Pydantic', 'MCP'], icon: '◎' },
+  { title: 'Databases / Vector Stores', skills: ['PostgreSQL', 'MongoDB', 'Qdrant', 'Pinecone', 'ChromaDB'], icon: '⬡' },
+  { title: 'Tools / Infrastructure', skills: ['Git', 'Docker', 'n8n', 'Postman', 'Vercel', 'Webhooks'], icon: '△' },
 ];
 
 export default function SkillsSection() {

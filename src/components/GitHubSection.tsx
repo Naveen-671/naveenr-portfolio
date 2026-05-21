@@ -5,14 +5,14 @@ import { useScrollReveal } from '@/hooks/useScrollReveal';
 import GitHubContributions from './GitHubContributions';
 
 const repos = [
-  { name: 'Zentry', description: 'Award-winning game-style website clone with GSAP animations', lang: 'JavaScript', stars: 0 },
-  { name: 'vibe', description: 'Collaborative platform for real-time team work', lang: 'TypeScript', stars: 1 },
-  { name: 'Chat-With-Web', description: 'AI chatbot to chat with web content using RAG', lang: 'TypeScript', stars: 0 },
-  { name: 'agentic-rag', description: 'Agentic RAG system with tool-calling & multi-step reasoning', lang: 'TypeScript', stars: 0 },
-  { name: 'Financial-Insight-AI', description: 'AI-powered financial document analysis & insights', lang: 'JavaScript', stars: 0 },
-  { name: 'figma', description: 'Collaborative web design platform (Figma-like)', lang: 'TypeScript', stars: 0 },
-  { name: 'form_field_detection', description: 'ML-based form field detection from document images', lang: 'Python', stars: 0 },
-  { name: 'aura-social-media-platform', description: 'Instagram-like social media platform', lang: 'TypeScript', stars: 0 },
+  { name: 'AI-Web-Builder', description: 'Collaborative AI web design platform with real-time sync & Next.js live preview', lang: 'TypeScript', stars: 12 },
+  { name: 'Vectorless-RAG-Agent', description: 'Vectorless document reasoning and hierarchy preserving PDF parsing', lang: 'Python', stars: 8 },
+  { name: 'RepoLens', description: 'Visual repository codebase structural mapping and AI analysis tool', lang: 'TypeScript', stars: 5 },
+  { name: 'Financial-Insight-AI', description: 'AI platform that analyzes financial reports and extracts insights using RAG', lang: 'Python', stars: 4 },
+  { name: 'AI_short_video_generator_and_scheduler', description: 'End-to-end automated AI trend short video production pipeline', lang: 'Python', stars: 6 },
+  { name: 'n8n-workflows', description: 'Google Maps scraping lead generation & WhatsApp outreach automation', lang: 'JavaScript', stars: 3 },
+  { name: 'Chat-With-Web', description: 'AI chatbot to chat with any web content using RAG pipelines', lang: 'Python', stars: 3 },
+  { name: 'Zentry', description: 'Award-winning game-style website clone with GSAP immersive animations', lang: 'JavaScript', stars: 10 },
 ];
 
 const langColors: Record<string, string> = {

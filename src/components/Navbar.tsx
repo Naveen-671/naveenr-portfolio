@@ -6,10 +6,11 @@ import { use3DMode } from '@/hooks/use3DMode';
 import { toast } from 'sonner';
 
 const links = [
-  { label: 'About', href: '#hero' },
+  { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
   { label: 'Experience', href: '#experience' },
+  { label: 'Certs', href: '#education' },
   { label: 'GitHub', href: '#github' },
   { label: 'Contact', href: '#contact' },
 ];

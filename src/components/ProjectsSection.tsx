@@ -5,9 +5,7 @@ import { useRef, useState, lazy, Suspense } from 'react';
 import { use3DMode } from '@/hooks/use3DMode';
 import vibeAiImg from '@/assets/vibe_ai_codegen.png';
 import webDesignerImg from '@/assets/web_designer.png';
-import zentryImg from '@/assets/zentry_preview.png';
 import financialAiImg from '@/assets/financial_ai_preview.png';
-import ecommerceImg from '@/assets/ecommerce_preview.png';
 
 const ProjectHolograms = lazy(() => import('./3d/ProjectHolograms'));
 
@@ -19,78 +17,121 @@ interface LiveDemoOption {
 
 const projects = [
   {
-    title: 'Zentry — Award-Winning Game Website Clone',
+    title: 'AI-Powered Collaborative Web Builder',
     description:
-      'A visually stunning, award-winning game-style website clone built with cinematic scroll animations, GSAP-powered transitions, and immersive UI design inspired by Zentry.',
-    features: ['Cinematic scroll animations', 'GSAP transitions', 'Immersive UI design', 'Responsive layout', 'Video backgrounds', 'Interactive hover effects'],
-    stack: ['React', 'GSAP', 'Tailwind CSS'],
+      'A multi-user collaborative web design platform using Liveblocks for real-time synchronization and Fabric.js for interactive design tools. Incorporated WebContainers to run a full Next.js environment directly in the browser, enabling live previews without local setup. Implemented AI-powered design-to-code generation using Inngest AI Agents and multiple LLMs to convert visual designs into functional website code with instant previews.',
+    features: [
+      'Real-time Collaboration',
+      'Live Cursors & Presence',
+      'AI Design→Code Generation',
+      'WebContainer Live Preview',
+      'Canvas-based Editing',
+      'Published Research Paper (IJRASET)',
+    ],
+    stack: ['Next.js', 'Liveblocks', 'Fabric.js', 'WebContainers', 'AI Agents', 'LLMs'],
     color: 'neon-blue',
-    image: zentryImg,
-    github: 'https://github.com/Naveen-671/Zentry',
-    liveDemo: 'https://zentry-ecru-sigma.vercel.app/',
-  },
-  {
-    title: 'E-Commerce Store',
-    description:
-      'Full-stack e-commerce platform with product catalog, cart management, checkout flow, and order tracking. Built during CodeAlpha internship with responsive design and real-time inventory updates.',
-    features: ['Product catalog & search', 'Cart & checkout flow', 'Order management', 'Responsive design', 'Payment integration', 'Inventory tracking'],
-    stack: ['React', 'TypeScript', 'Node.js', 'MongoDB'],
-    color: 'neon-blue',
-    image: ecommerceImg,
-    github: 'https://github.com/Naveen-671',
-    liveDemo: 'https://staging-ecommerce-store-mum2.frontend.encr.app',
-  },
-  {
-    title: 'Instagram Clone — Social Media App',
-    description:
-      'Full-featured social media platform with user profiles, image feeds, likes, comments, follow system, and real-time notifications. Built during CodeAlpha internship.',
-    features: ['User profiles & feeds', 'Image upload & display', 'Like & comment system', 'Follow / unfollow', 'Real-time notifications', 'Responsive mobile UI'],
-    stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
-    color: 'neon-purple',
-    github: 'https://github.com/Naveen-671',
-    liveDemo: 'https://staging-leap-app-i6ri.frontend.encr.app',
-  },
-  {
-    title: 'Chat With PDF — RAG Chatbot',
-    description:
-      'AI chatbot that allows users to upload PDF documents and ask questions using natural language. Features document ingestion, vector embeddings, semantic retrieval, and context-aware LLM responses with citation support.',
-    features: ['Document ingestion & chunking', 'Vector embeddings (Pinecone)', 'Semantic retrieval', 'Context-aware LLM responses', 'Citation support', 'Multi-document Q&A'],
-    stack: ['Python', 'LangChain', 'Pinecone', 'OpenAI', 'FastAPI'],
-    color: 'neon-cyan',
-    github: 'https://github.com/Naveen-671/Chat-With-Web',
-  },
-  {
-    title: 'Collaborative Web Design Platform',
-    description:
-      'A real-time collaborative design platform similar to Figma with built-in AI code generation. Features multi-user collaboration with live cursors, AI-powered design-to-code generation, and WebContainer-based live preview.',
-    features: ['Multi-user real-time collaboration', 'Live cursors & presence', 'AI design→code generation', 'WebContainer live preview', 'Canvas-based editing', 'Component library'],
-    stack: ['Next.js', 'Liveblocks', 'Fabric.js', 'WebContainers', 'AI Agents'],
-    color: 'neon-blue',
-    github: 'https://github.com/Naveen-671/figma',
+    github: 'https://github.com/Naveen-671/AI-Web-Builder',
     liveDemoOptions: [
       { label: 'AI Code Generation', url: 'https://vibe-seven-chi.vercel.app/', image: vibeAiImg },
       { label: 'Web Designer', url: 'https://webdesigner-pi.vercel.app/signup', image: webDesignerImg },
     ] as LiveDemoOption[],
   },
   {
-    title: 'WhatsApp AI Outreach Automation',
+    title: 'Hierarchical Vectorless RAG Agent',
     description:
-      'End-to-end AI automation system for lead generation and conversational outreach. Integrates Google Maps scraping for lead discovery, automated WhatsApp messaging, AI-driven conversation flows, and a CRM dashboard for tracking.',
-    features: ['Google Maps lead scraping', 'Automated WhatsApp messaging', 'AI conversation flows', 'Meeting scheduling', 'CRM dashboard', 'n8n workflow orchestration'],
-    stack: ['Apify', 'n8n', 'Webhooks', 'AI Agents', 'WhatsApp API'],
+      'A vectorless document reasoning system using PageIndex, PyMuPDF, and Docling to preserve PDF structure and retrieve relevant sections without embedding-based chunk search. Developed a hybrid agent workflow with client-side and server-side tool calling for document Q&A and multi-tool orchestration.',
+    features: [
+      'Vectorless Document Reasoning',
+      'PDF Structure Preservation',
+      'Hybrid Agent Workflow',
+      'Multi-tool Orchestration',
+      'Client & Server Tool Calling',
+      'No Embedding Required',
+    ],
+    stack: ['Python', 'FastAPI', 'LangChain', 'PyMuPDF', 'Docling'],
     color: 'neon-purple',
-    github: 'https://github.com/Naveen-671/n8n-workflows',
+    github: 'https://github.com/Naveen-671/Vectorless-RAG-Agent',
   },
   {
     title: 'AI Financial Document Analysis',
     description:
       'AI platform that analyzes financial reports and extracts insights using NLP and RAG pipelines. Provides named entity extraction, sentiment analysis, and interactive document visualization with natural language querying.',
-    features: ['Named entity extraction', 'Sentiment analysis', 'RAG-based querying', 'Interactive visualization', 'Multi-format document support', 'Trend analysis'],
+    features: [
+      'Named Entity Extraction',
+      'Sentiment Analysis',
+      'RAG-based Querying',
+      'Interactive Visualization',
+      'Multi-format Support',
+      'Trend Analysis',
+    ],
     stack: ['Python', 'FastAPI', 'LangChain', 'Transformers', 'React'],
     color: 'neon-cyan',
     image: financialAiImg,
     github: 'https://github.com/Naveen-671/Financial-Insight-AI',
-    liveDemo: 'https://webdesigner-pi.vercel.app/signin',
+  },
+  {
+    title: 'RepoLens — Visual Repo Understanding',
+    description:
+      'An application where you can visually understand any GitHub repository instead of going through it manually or feeding it completely to an AI. Provides structured visual representation of codebases.',
+    features: [
+      'Visual Repo Analysis',
+      'Code Structure Mapping',
+      'AI-Powered Insights',
+      'Interactive Exploration',
+      'Dependency Visualization',
+      'Smart Summaries',
+    ],
+    stack: ['React', 'TypeScript', 'Node.js', 'AI Agents'],
+    color: 'neon-blue',
+    github: 'https://github.com/Naveen-671/RepoLens',
+  },
+  {
+    title: 'AI Short Video Generator & Scheduler',
+    description:
+      'Generate AI short videos on current trending topics across the internet and automatically schedule posting to YouTube and Instagram. End-to-end content automation pipeline.',
+    features: [
+      'Trend Detection',
+      'AI Video Generation',
+      'Auto-scheduling',
+      'YouTube Integration',
+      'Instagram Integration',
+      'Content Pipeline',
+    ],
+    stack: ['Python', 'AI Agents', 'YouTube API', 'Instagram API'],
+    color: 'neon-purple',
+    github: 'https://github.com/Naveen-671/AI_short_video_generator_and_scheduler',
+  },
+  {
+    title: 'WhatsApp AI Outreach Automation',
+    description:
+      'End-to-end AI automation system for lead generation and conversational outreach. Integrates Google Maps scraping for lead discovery, automated WhatsApp messaging, AI-driven conversation flows, and a CRM dashboard for tracking.',
+    features: [
+      'Google Maps Lead Scraping',
+      'Automated WhatsApp Messaging',
+      'AI Conversation Flows',
+      'Meeting Scheduling',
+      'CRM Dashboard',
+      'n8n Orchestration',
+    ],
+    stack: ['Apify', 'n8n', 'Webhooks', 'AI Agents', 'WhatsApp API'],
+    color: 'neon-cyan',
+    github: 'https://github.com/Naveen-671/n8n-workflows',
+  },
+  {
+    title: 'Chat With Web — RAG Chatbot',
+    description:
+      'AI chatbot that allows users to chat with web content using RAG pipelines. Features document ingestion, vector embeddings, semantic retrieval, and context-aware LLM responses.',
+    features: [
+      'Web Content Ingestion',
+      'Vector Embeddings',
+      'Semantic Retrieval',
+      'Context-aware Responses',
+      'Citation Support',
+      'Multi-source Q&A',
+    ],
+    stack: ['Python', 'LangChain', 'Pinecone', 'OpenAI', 'FastAPI'],
+    color: 'neon-blue',
+    github: 'https://github.com/Naveen-671/Chat-With-Web',
   },
 ];
 

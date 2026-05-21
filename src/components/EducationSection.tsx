@@ -4,6 +4,27 @@ import { getProviderLogo } from './TechLogos';
 
 const certs = [
   {
+    name: 'Pydantic for LLM Workflows',
+    provider: 'DeepLearning.AI',
+    detail: 'Course covering Pydantic for robust data validation, parsing, and structured outputs in LLM workflows.',
+    brandColor: '#F83151',
+    verifyUrl: 'https://learn.deeplearning.ai/accomplishments/c992d2b3-f46d-4f5e-b9ec-133343ebf0b8',
+  },
+  {
+    name: 'Model Context Protocol: Advanced Topics',
+    provider: 'Anthropic',
+    detail: 'Explored advanced MCP concepts including multi-tool workflows, context management, scalable AI agent communication, and structured orchestration.',
+    brandColor: '#F0F0F0',
+    verifyUrl: 'https://verify.skilljar.com/c/49x3hzjz4cme',
+  },
+  {
+    name: 'Introduction to Model Context Protocol',
+    provider: 'Anthropic',
+    detail: 'Learned the fundamentals of Model Context Protocol (MCP) and AI tool integration, exploring communication between AI models, external tools, and applications.',
+    brandColor: '#F0F0F0',
+    verifyUrl: 'https://verify.skilljar.com/c/xefbumz6549x',
+  },
+  {
     name: 'Oracle Cloud Infrastructure 2025 AI Foundations',
     provider: 'Oracle',
     detail: 'Associate certification covering OCI AI services, machine learning fundamentals, and generative AI on Oracle Cloud.',

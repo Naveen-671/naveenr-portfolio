@@ -278,6 +278,25 @@ export function PostmanLogo({ size = 20, className }: LogoProps) {
   );
 }
 
+export function AnthropicLogo({ size = 20, className }: LogoProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className}>
+      <rect width="24" height="24" rx="3" fill="#F0F0F0"/>
+      <path d="M7 17L12 7L17 17M10 13H14" stroke="#1A1A1A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+    </svg>
+  );
+}
+
+export function DeepLearningAILogo({ size = 20, className }: LogoProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className}>
+      <rect width="24" height="24" rx="12" fill="#F83151"/>
+      <circle cx="12" cy="12" r="6" stroke="white" strokeWidth="2" fill="none"/>
+      <circle cx="12" cy="12" r="3" fill="white"/>
+    </svg>
+  );
+}
+
 // Map skill/provider names to their logo components
 export const techLogoMap: Record<string, React.FC<LogoProps>> = {
   'Python': PythonLogo,
@@ -310,6 +329,8 @@ export const techLogoMap: Record<string, React.FC<LogoProps>> = {
   'Pinecone': PineconeLogo,
   'ChromaDB': ChromaDBLogo,
   'Postman': PostmanLogo,
+  'Anthropic': AnthropicLogo,
+  'DeepLearning.AI': DeepLearningAILogo,
 };
 
 // Get a logo for a provider name (checks partial matches)
