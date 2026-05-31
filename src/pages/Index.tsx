@@ -23,7 +23,7 @@ const jsonLd = {
       '@type': 'Person',
       name: 'Naveen R',
       jobTitle: 'AI Engineer | Full-Stack Developer',
-      url: 'https://naveenr.dev',
+      url: 'https://naveenr-portfolio-nine.vercel.app',
       email: 'naveenr.aidev@gmail.com',
       sameAs: [
         'https://github.com/Naveen-671',

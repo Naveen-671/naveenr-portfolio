@@ -6,7 +6,7 @@ const socialLinks = [
   { icon: Brain, href: 'https://huggingface.co/Naveen671', label: 'HuggingFace' },
   { icon: Mail, href: 'mailto:naveenr.aidev@gmail.com', label: 'Email' },
   { icon: Code2, href: 'https://leetcode.com/u/TPzIqmrcK5/', label: 'LeetCode' },
-  { icon: BookOpen, href: 'https://geeksforgeeks.org/user/naveenr09bgm/', label: 'GeeksforGeeks' },
+  { icon: BookOpen, href: 'https://www.geeksforgeeks.org/user/naveenr09bgm/', label: 'GeeksforGeeks' },
 ];
 
 export default function Footer() {

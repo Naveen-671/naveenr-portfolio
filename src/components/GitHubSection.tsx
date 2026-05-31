@@ -1,18 +1,17 @@
-import { Github, Star } from 'lucide-react';
+import { Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import GitHubContributions from './GitHubContributions';
 
 const repos = [
-  { name: 'AI-Web-Builder', description: 'Collaborative AI web design platform with real-time sync & Next.js live preview', lang: 'TypeScript', stars: 12 },
-  { name: 'Vectorless-RAG-Agent', description: 'Vectorless document reasoning and hierarchy preserving PDF parsing', lang: 'Python', stars: 8 },
-  { name: 'RepoLens', description: 'Visual repository codebase structural mapping and AI analysis tool', lang: 'TypeScript', stars: 5 },
-  { name: 'Financial-Insight-AI', description: 'AI platform that analyzes financial reports and extracts insights using RAG', lang: 'Python', stars: 4 },
-  { name: 'AI_short_video_generator_and_scheduler', description: 'End-to-end automated AI trend short video production pipeline', lang: 'Python', stars: 6 },
-  { name: 'n8n-workflows', description: 'Google Maps scraping lead generation & WhatsApp outreach automation', lang: 'JavaScript', stars: 3 },
-  { name: 'Chat-With-Web', description: 'AI chatbot to chat with any web content using RAG pipelines', lang: 'Python', stars: 3 },
-  { name: 'Zentry', description: 'Award-winning game-style website clone with GSAP immersive animations', lang: 'JavaScript', stars: 10 },
+  { name: 'AI-Web-Builder', description: 'Collaborative AI web design platform with real-time sync & Next.js live preview', lang: 'TypeScript' },
+  { name: 'Vectorless-RAG-Agent', description: 'Vectorless document reasoning and hierarchy preserving PDF parsing', lang: 'Python' },
+  { name: 'RepoLens', description: 'Visual repository codebase structural mapping and AI analysis tool', lang: 'TypeScript' },
+  { name: 'Financial-Insight-AI', description: 'AI platform that analyzes financial reports and extracts insights using RAG', lang: 'Python' },
+  { name: 'AI_short_video_generator_and_scheduler', description: 'End-to-end automated AI trend short video production pipeline', lang: 'Python' },
+  { name: 'n8n-workflows', description: 'Google Maps scraping lead generation & WhatsApp outreach automation', lang: 'JavaScript' },
+  { name: 'Chat-With-Web', description: 'AI chatbot to chat with any web content using RAG pipelines', lang: 'Python' },
 ];
 
 const langColors: Record<string, string> = {
@@ -64,11 +63,6 @@ export default function GitHubSection() {
                   <span className={`h-2 w-2 rounded-full ${langColors[repo.lang] ?? 'bg-muted-foreground'}`} />
                   {repo.lang}
                 </Badge>
-                {repo.stars > 0 && (
-                  <span className="flex items-center gap-1 text-[10px] text-muted-foreground">
-                    <Star size={10} /> {repo.stars}
-                  </span>
-                )}
               </div>
             </a>
           ))}
