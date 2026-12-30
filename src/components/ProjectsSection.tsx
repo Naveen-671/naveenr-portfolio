@@ -293,24 +293,20 @@ export default function ProjectsSection() {
       <div className="editorial-container">
         <div className="grid gap-4 lg:grid-cols-12 lg:items-end mb-14">
           <div className="min-w-0 lg:col-span-7">
-            <span className="section-kicker">01 / Selected Engineering</span>
-            <h2 className="section-heading mt-2">Flagship Case Studies</h2>
+            <span className="section-kicker">02 · Selected Projects</span>
+            <h2 className="section-heading mt-2">Flagship Builds</h2>
           </div>
           <p className="min-w-0 lg:col-span-5 text-[14.5px] leading-[1.6] text-[var(--ink-muted)]">
-            Seven systems spanning deterministic automation, vectorless retrieval, multimodal CV,
-            AST visualization, and real-time codegen. Hover or click any diagram node to inspect.
+            Four builds you can try live or inspect via architecture diagrams. Click any diagram
+            node to inspect its contract, or expand details for trade-offs and safeguards.
           </p>
         </div>
 
         <div>
-          {FLAGSHIP_PROJECTS.map((study, idx) => (
-            <CaseStudyArticle key={study.id} study={study} defaultOpen={idx === 0} />
+          {FLAGSHIP_PROJECTS.map((study) => (
+            <CaseStudyArticle key={study.id} study={study} defaultOpen={false} />
           ))}
         </div>
-
-        <p className="mt-2 font-mono-tech text-[11px] text-[var(--ink-muted)]">
-          * Reference benchmark published by the PageIndex framework cited in Vectorless-RAG-Agent; not an internal benchmark claim.
-        </p>
       </div>
     </section>
   );

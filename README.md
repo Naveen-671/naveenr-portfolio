@@ -1,66 +1,42 @@
-# Naveen R - Portfolio
+# Naveen R | Portfolio
 
-## Project info
+Source code for [naveenr-portfolio-nine.vercel.app](https://naveenr-portfolio-nine.vercel.app), built as an editorial, token-driven engineering portfolio covering AI automation, document reasoning pipelines, and full-stack web tools.
 
-A modern, responsive portfolio website showcasing projects, skills, and professional experience.
+## Highlights
+- **Design system:** Warm archival light and matte-carbon dark themes using CSS custom properties, Newsreader / IBM Plex Sans / IBM Plex Mono typography, hairline rules, and a single vermilion accent.
+- **Interactive architecture diagrams:** Inline SVG schematics where every node is clickable and keyboard-focusable to inspect its layer, responsibility, and interface contract.
+- **Official local icons:** 35 Simple Icons vector marks bundled locally with zero runtime CDN requests.
+- **Optimized media:** Compressed WebP project screenshots and a 300 DPI resume preview (`public/Naveen_R_Resume.png`).
+- **AI / crawler discoverability:** Static `<noscript>` profile summary, JSON-LD `Person` + `ScholarlyArticle` schema, `public/llms.txt`, `public/robots.txt`, and `public/sitemap.xml`.
+- **Contact form:** Sends via EmailJS when `VITE_EMAILJS_*` variables are configured; otherwise opens a pre-filled `mailto:` draft with a one-click Copy Draft button.
 
-## How can I edit this code?
+## Tech Stack
+- Vite 5 · React 18 · TypeScript 5 · Tailwind CSS 3
+- Zod validation · `@emailjs/browser` · `react-helmet-async` · `lucide-react`
 
-There are several ways of editing your application.
+## Local Development
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## Build & Checks
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```bash
+npm run build
+npx tsc -p tsconfig.app.json --noEmit
+npm run lint
+```
 
-**Use GitHub Codespaces**
+## Environment Variables (Optional)
+Create `.env` from `.env.example` if enabling direct EmailJS delivery:
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```env
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+```
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-You can deploy this project to various platforms:
-
-- **Vercel**: Connect your GitHub repository to Vercel for automatic deployments
-- **Netlify**: Use Netlify's GitHub integration for continuous deployment
-- **GitHub Pages**: Build and deploy using GitHub Actions
-- **Other platforms**: Any hosting service that supports static sites or Node.js applications
-
-Simply build the project with `npm run build` and deploy the `dist` folder.
+## Deployment
+Deployed automatically on Vercel from the `main` branch.

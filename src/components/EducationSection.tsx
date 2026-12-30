@@ -8,7 +8,7 @@ export default function EducationSection() {
       <div className="editorial-container">
         <div className="grid gap-4 lg:grid-cols-12 lg:items-end mb-12">
           <div className="lg:col-span-7">
-            <span className="section-kicker">04 / Credentials</span>
+            <span className="section-kicker">04 · Credentials</span>
             <h2 className="section-heading mt-2">Education, Paper &amp; Certifications</h2>
           </div>
           <p className="lg:col-span-5 text-[14.5px] leading-[1.6] text-[var(--ink-muted)]">

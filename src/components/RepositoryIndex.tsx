@@ -21,7 +21,7 @@ export default function RepositoryIndex() {
       <div className="editorial-container">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-8">
           <div className="min-w-0">
-            <span className="section-kicker">05 / Open Source</span>
+            <span className="section-kicker">05 · Open Source</span>
             <h2 className="section-heading mt-2">Repository Index</h2>
             <p className="mt-2 font-mono-tech text-[12px] text-[var(--ink-muted)] tabular-nums">
               30 public repositories · 431 contributions in the last year (GitHub snapshot, Dec 2026) · Pull Shark ×2

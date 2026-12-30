@@ -126,7 +126,7 @@ export default function ContactSection() {
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Left direct contact column */}
           <div className="min-w-0 lg:col-span-5">
-            <span className="section-kicker">06 / Contact</span>
+            <span className="section-kicker">06 · Contact</span>
             <h2 className="section-heading mt-2">Start a conversation</h2>
             <p className="prose-measure mt-4 text-[15px] leading-[1.6] text-[var(--ink-secondary)]">
               Reach out about AI automation architecture, document reasoning pipelines, agent

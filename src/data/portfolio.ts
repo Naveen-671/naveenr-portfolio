@@ -1,8 +1,8 @@
-import vibeAiImg from '@/assets/vibe_ai_codegen.png';
-import vibePromptHomeImg from '@/assets/vibe_prompt_home.png';
-import financialAiImg from '@/assets/financial_ai_preview.png';
-import financialAiFeaturesImg from '@/assets/financial_ai_features.png';
-import financialAiResultsImg from '@/assets/financial_ai_results.png';
+import vibeAiImg from '@/assets/vibe_ai_codegen.webp';
+import vibePromptHomeImg from '@/assets/vibe_prompt_home.webp';
+import financialAiImg from '@/assets/financial_ai_preview.webp';
+import financialAiFeaturesImg from '@/assets/financial_ai_features.webp';
+import financialAiResultsImg from '@/assets/financial_ai_results.webp';
 
 export const PROFILE = {
   name: 'Naveen R',
@@ -18,16 +18,15 @@ export const PROFILE = {
   leetcodeUrl: 'https://leetcode.com/u/TPzIqmrcK5/',
   gfgUrl: 'https://www.geeksforgeeks.org/user/naveenr09bgm/',
   portfolioUrl: 'https://naveenr-portfolio-nine.vercel.app',
-  cloneSnippet: 'git clone https://github.com/Naveen-671/Vectorless-RAG-Agent.git',
   summary:
-    'I engineer AI automation pipelines, document reasoning systems, and full-stack web tools—from layout-aware VLM fine-tuning and vectorless RAG backends to streaming copilot UIs with human-in-the-loop approvals.',
+    'Full-stack AI engineer at ScalePods building sales outreach automation, streaming copilots with human-in-the-loop approvals, and layout-aware document processing backends in Python, TypeScript, FastAPI, and Next.js.',
 } as const;
 
 export const LEDGER_METRICS = [
   { value: '+65%', label: 'Checkbox & signature recall', context: 'QLoRA VLM fine-tuning @ CryptoTech Labs' },
-  { value: '500+', label: 'Leads processed / week', context: 'n8n + Apify + WhatsApp outreach @ ScalePods' },
-  { value: '9.22', label: 'B.E. CGPA / 10.0', context: 'VTU Belagavi · Graduated May 2026' },
-  { value: '30', label: 'Public GitHub repos', context: 'AI agents, RAG, document ML & Next.js apps' },
+  { value: '500+', label: 'Leads handled / week', context: 'n8n + Apify + WhatsApp @ ScalePods' },
+  { value: '4', label: 'Engineering roles', context: 'Full-time @ ScalePods + 3 internships' },
+  { value: '3', label: 'Live deployed apps', context: 'Web Builder, RepoLens, FinSight AI' },
 ] as const;
 
 export interface ExperienceItem {
@@ -155,90 +154,8 @@ export interface CaseStudy {
 
 export const FLAGSHIP_PROJECTS: CaseStudy[] = [
   {
-    id: 'ai-shorts-factory',
-    index: '01',
-    category: 'Systems & Deterministic AI',
-    title: 'AI Shorts & Reels Factory',
-    outcome:
-      'Self-hosted 9:16 video production pipeline with SHA-256 approval binding, SQLite WAL atomic job leasing, and fail-closed publishing.',
-    stack: ['Python', 'FastAPI', 'SQLite WAL', 'FFmpeg', 'ffprobe', 'Next.js Static Export', 'SSE'],
-    githubUrl: 'https://github.com/Naveen-671/AI-video-gen-automation',
-    liveLinks: [],
-    diagramId: 'video-factory',
-    diagramCaption: 'Two-process local topology: FastAPI policy server + single-GPU worker daemon over SQLite WAL.',
-    problem:
-      'Automated video pipelines fail silently when LLMs control state transitions, metered APIs spike costs, or partial renders get published without review.',
-    constraints:
-      'Runs single-user on 127.0.0.1 with 14 GiB RAM / 6 GB VRAM (RTX 3050). Zero recurring metered API spend allowed by default; strict human sign-off required.',
-    tradeoff:
-      'Single-worker concurrency (1 GPU slot) and local SQLite WAL (`BEGIN IMMEDIATE`) instead of Redis/Celery—trades horizontal throughput for predictable memory and zero broker ops.',
-    failureModes:
-      'Worker pauses automatically if RAM < 3.0 GiB or disk < 10.0 GB; outbox pattern reconciles uncertain upload timeouts instead of blind re-posting; DB triggers block unapproved publishes.',
-    metricBadge: '1 GPU slot · < 3 GiB RAM pause guard',
-    invariants: [
-      'Zero metered API spend enabled by default',
-      'SHA-256 immutable approval binding before publish',
-      'Single-worker lock: max 1 GPU render at a time',
-      'Auto-pause if RAM < 3.0 GiB or Disk < 10.0 GB',
-    ],
-  },
-  {
-    id: 'vectorless-rag',
-    index: '02',
-    category: 'Retrieval & Document Reasoning',
-    title: 'Hierarchical Vectorless RAG Agent',
-    outcome:
-      'Replaces embedding chunk search with PageIndex hierarchical JSON tree navigation for traceable, section-level PDF Q&A—zero vector DB hosting.',
-    stack: ['Python', 'FastAPI', 'LangChain', 'PageIndex', 'PyMuPDF', 'Docling', 'Groq Cloud', 'React'],
-    githubUrl: 'https://github.com/Naveen-671/Vectorless-RAG-Agent',
-    liveLinks: [],
-    diagramId: 'vectorless-rag',
-    diagramCaption: 'Structure-preserving ingestion into a lightweight JSON tree navigated by LLM reasoning and tool calls.',
-    problem:
-      'Arbitrary token chunking breaks tables, headers, and cross-references in SEC filings and contracts—cosine similarity often misses exact legal or financial clauses.',
-    constraints:
-      'Must preserve section hierarchy, cite exact page/line ranges, run hybrid client + server tool calls, and eliminate standing vector database costs.',
-    tradeoff:
-      'LLM-guided tree traversal removes embedding compute and Qdrant/Pinecone hosting, but adds sequential reasoning turns on deeply nested documents versus single-shot ANN lookup.',
-    failureModes:
-      'Deeply malformed or image-only PDFs degrade Markdown heading extraction; mitigated via Docling fallback parsing and explicit page-range verification before synthesis.',
-    metricBadge: 'Zero vector DB cost · PageIndex ref: 98.7% FinanceBench*',
-    comparison: {
-      caption: 'Architectural comparison documented in Vectorless-RAG-Agent',
-      headers: ['Dimension', 'Traditional Vector RAG', 'PageIndex Vectorless RAG'],
-      rows: [
-        ['Index Structure', 'Fixed token chunks + dense embeddings', 'Hierarchical JSON tree (Table of Contents)'],
-        ['Retrieval Logic', 'Cosine KNN distance similarity', 'LLM-guided section tree navigation'],
-        ['Explainability', 'Opaque chunk IDs & similarity scores', 'Traceable section titles, depth & page ranges'],
-        ['Infrastructure', 'Hosted vector DB + embedding compute', 'Lightweight JSON index on disk ($0 standing DB)'],
-      ],
-    },
-  },
-  {
-    id: 'form-field-detection',
-    index: '03',
-    category: 'Multimodal CV & Compliance',
-    title: 'Hybrid Form Field Detection & Redaction API',
-    outcome:
-      'Local-first FastAPI pipeline pairing YOLO11 (FFDNet-L), PaddleOCR, and Qwen3.5-397B reasoning with deterministic coordinate-based PDF masking.',
-    stack: ['Python', 'FastAPI', 'YOLO11 (FFDNet-L)', 'PaddleOCR', 'Qwen3.5 via NVIDIA NIM', 'PyMuPDF'],
-    githubUrl: 'https://github.com/Naveen-671/form_field_detection',
-    liveLinks: [],
-    diagramId: 'form-field-detection',
-    diagramCaption: 'Multi-stage per-page detector → OCR → VLM validation → deterministic pixel-coordinate redaction.',
-    problem:
-      'Detecting fillable text boxes, signatures, checkboxes, and radio buttons on real-world PDFs fails with OCR alone (misses blank boxes) or VLMs alone (hallucinated coordinates).',
-    constraints:
-      'Must run multi-page PDF redaction deterministically on the backend so sensitive fields are physically masked, never left in UI overlays.',
-    tradeoff:
-      'Combines fast local visual detection (FFDNet-L + PaddleOCR) with a remote 397B reasoning pass via NVIDIA NIM—higher precision on ambiguous layouts at the cost of per-page VLM API latency.',
-    failureModes:
-      'LLM classification hallucinations are filtered by a strict validation layer before coordinates reach PyMuPDF; low-confidence detections fail safe rather than silently shifting masks.',
-    metricBadge: 'Related VLM/QLoRA domain work: +65% field recall',
-  },
-  {
     id: 'ai-web-builder',
-    index: '04',
+    index: '01',
     category: 'Real-Time Apps & Codegen',
     title: 'AI-Powered Collaborative Web Builder',
     outcome:
@@ -273,33 +190,43 @@ export const FLAGSHIP_PROJECTS: CaseStudy[] = [
       'E2B cloud sandboxes and WebContainers isolate execution safely and eliminate local setup, but introduce cold-start latency and credit-tier enforcement (15 free / 700 pro credits per week).',
     failureModes:
       'Generated fragments can fail builds or exhaust context; fragments are persisted with metadata and conversation history in Prisma so users roll back cleanly to prior working snapshots.',
-    metricBadge: 'Published in IJRASET · 2 Live Demos',
+    metricBadge: '2 Live Demos · Published in IJRASET',
   },
   {
-    id: 'closira-agent',
-    index: '05',
-    category: 'Stateful Agent Orchestration',
-    title: 'Closira — LangGraph Support & Lead Agent',
+    id: 'vectorless-rag',
+    index: '02',
+    category: 'Retrieval & Document Reasoning',
+    title: 'Hierarchical Vectorless RAG Agent',
     outcome:
-      'Deterministic StateGraph customer-support workflow with Pydantic structured outputs, turn checkpointing, escalation logging, and SOP gap capture.',
-    stack: ['Python', 'LangGraph', 'LangChain', 'Groq (Llama 3.3 70B)', 'Pydantic', 'MemorySaver'],
-    githubUrl: 'https://github.com/Naveen-671/Closira-Agent',
+      'Replaces embedding chunk search with PageIndex hierarchical JSON tree navigation for traceable, section-level PDF Q&A with zero standing vector database.',
+    stack: ['Python', 'FastAPI', 'LangChain', 'PageIndex', 'PyMuPDF', 'Docling', 'Groq Cloud', 'React'],
+    githubUrl: 'https://github.com/Naveen-671/Vectorless-RAG-Agent',
     liveLinks: [],
-    diagramId: 'closira-agent',
-    diagramCaption: 'Conditional LangGraph routing with typed state persistence and structured JSON outputs at every node.',
+    diagramId: 'vectorless-rag',
+    diagramCaption: 'Structure-preserving ingestion into a lightweight JSON tree navigated by LLM reasoning and tool calls.',
     problem:
-      'Prompt-only support chatbots leak unverified policies, drop lead fields mid-conversation, and fail to hand off high-risk clinical or billing enquiries to humans.',
+      'Arbitrary token chunking breaks tables, headers, and cross-references in SEC filings and contracts—cosine similarity often misses exact legal or financial clauses.',
     constraints:
-      'Every node must emit Pydantic-validated structured output, persist state across multi-turn sessions, and record SOP gaps when policy docs lack answers.',
+      'Must preserve section hierarchy, cite exact page/line ranges, run hybrid client + server tool calls, and eliminate standing vector database costs.',
     tradeoff:
-      'Explicit StateGraph nodes (Router → FAQ / Qualification / Escalation / Summary) with Groq Llama 3.3 70B give predictable control flow and low latency, at the expense of rigid edge definitions versus open-ended tool loops.',
+      'LLM-guided tree traversal removes embedding compute and Qdrant/Pinecone hosting, but adds sequential reasoning turns on deeply nested documents versus single-shot ANN lookup.',
     failureModes:
-      'In-memory `MemorySaver` resets on process restart (must swap for PostgresSaver in production); escalation triggers write structured logs to disk rather than attempting risky auto-resolution.',
-    metricBadge: '4 typed graph nodes · 100% schema-validated',
+      'Deeply malformed or image-only PDFs degrade Markdown heading extraction; mitigated via Docling fallback parsing and explicit page-range verification before synthesis.',
+    metricBadge: 'Zero vector DB hosting · Traceable page citations',
+    comparison: {
+      caption: 'Architectural comparison documented in Vectorless-RAG-Agent',
+      headers: ['Dimension', 'Traditional Vector RAG', 'PageIndex Vectorless RAG'],
+      rows: [
+        ['Index Structure', 'Fixed token chunks + dense embeddings', 'Hierarchical JSON tree (Table of Contents)'],
+        ['Retrieval Logic', 'Cosine KNN distance similarity', 'LLM-guided section tree navigation'],
+        ['Explainability', 'Opaque chunk IDs & similarity scores', 'Traceable section titles, depth & page ranges'],
+        ['Infrastructure', 'Hosted vector DB + embedding compute', 'Lightweight JSON index on disk (no vector DB)'],
+      ],
+    },
   },
   {
     id: 'financial-insight',
-    index: '06',
+    index: '03',
     category: 'NLP & Financial Analytics',
     title: 'Financial Insight AI',
     outcome:
@@ -341,9 +268,9 @@ export const FLAGSHIP_PROJECTS: CaseStudy[] = [
   },
   {
     id: 'repolens',
-    index: '07',
+    index: '04',
     category: 'Developer Tooling & Static Analysis',
-    title: 'RepoLens — AST Architecture Visualizer',
+    title: 'RepoLens: AST Architecture Visualizer',
     outcome:
       'Turns any GitHub repository into an interactive dependency graph using ts-morph AST parsing, simple-git, Express, React Flow, and a bundled CLI binary.',
     stack: ['TypeScript', 'ts-morph', 'simple-git', 'fast-glob', 'Express', 'React 18', 'React Flow', 'Vitest'],
@@ -374,25 +301,31 @@ export interface RepoIndexItem {
 
 export const REPO_INDEX: RepoIndexItem[] = [
   {
-    name: 'RepoLens',
-    category: 'Full-Stack',
-    stack: 'TypeScript · ts-morph · React Flow · Express · CLI',
-    summary: 'AST-based GitHub repository architecture visualizer with interactive dependency graphs and a bundled CLI binary.',
-    githubUrl: 'https://github.com/Naveen-671/RepoLens',
-    liveUrl: 'https://repo-lens-eta.vercel.app',
+    name: 'AI-video-gen-automation',
+    category: 'Automation',
+    stack: 'Python · FastAPI · SQLite WAL · FFmpeg · Next.js',
+    summary: 'Self-hosted 9:16 video pipeline with SHA-256 approval binding, single-GPU worker leasing, RAM/disk guardrails, and outbox publishing.',
+    githubUrl: 'https://github.com/Naveen-671/AI-video-gen-automation',
   },
   {
-    name: 'agentic-rag',
+    name: 'form_field_detection',
     category: 'RAG / ML',
-    stack: 'Next.js 16 · React 19 · TypeScript · Tailwind v4',
-    summary: 'Full-stack RAG web application scaffold exploring modern App Router architecture and responsive dark/light UX.',
-    githubUrl: 'https://github.com/Naveen-671/agentic-rag',
+    stack: 'Python · FastAPI · YOLO11 · PaddleOCR · Qwen3.5 · PyMuPDF',
+    summary: 'Local-first hybrid PDF field detector combining FFDNet-L, PaddleOCR, VLM validation via NVIDIA NIM, and backend coordinate masking.',
+    githubUrl: 'https://github.com/Naveen-671/form_field_detection',
+  },
+  {
+    name: 'Closira-Agent',
+    category: 'AI / Agents',
+    stack: 'Python · LangGraph · Groq (Llama 3.3 70B) · Pydantic',
+    summary: 'Stateful support workflow (Router → FAQ / Qualification / Escalation / Summary) with MemorySaver checkpointing and SOP gap logs.',
+    githubUrl: 'https://github.com/Naveen-671/Closira-Agent',
   },
   {
     name: 'n8n-workflows',
     category: 'Automation',
     stack: 'n8n · Apify · Webhooks · WhatsApp API',
-    summary: 'Lead-scraping, webhook routing, and conversational WhatsApp outreach workflows powering ScalePods automation.',
+    summary: 'Workflow templates and automation examples exploring lead capture, webhook routing, and conversational WhatsApp outreach.',
     githubUrl: 'https://github.com/Naveen-671/n8n-workflows',
   },
   {
@@ -401,13 +334,6 @@ export const REPO_INDEX: RepoIndexItem[] = [
     stack: 'Python · FastAPI · LangChain · Pinecone',
     summary: 'Web-content ingestion and semantic retrieval chatbot with context-grounded answers.',
     githubUrl: 'https://github.com/Naveen-671/Chat-With-Web',
-  },
-  {
-    name: 'AI_short_video_generator_and_scheduler',
-    category: 'Automation',
-    stack: 'TypeScript · AI Agents · YouTube & IG APIs',
-    summary: 'Early prototype exploring automated short-form video creation and cross-platform social scheduling.',
-    githubUrl: 'https://github.com/Naveen-671/AI_short_video_generator_and_scheduler',
   },
   {
     name: 'AI-Pronunciation-master',
@@ -423,13 +349,6 @@ export const REPO_INDEX: RepoIndexItem[] = [
     summary: 'Standalone real-time collaborative canvas editor deployed separately as Web Designer.',
     githubUrl: 'https://github.com/Naveen-671/figma',
     liveUrl: 'https://webdesigner-pi.vercel.app',
-  },
-  {
-    name: 'form_field_detection_mlModels',
-    category: 'RAG / ML',
-    stack: 'Python · ML Experiments',
-    summary: 'Model evaluation and training scripts supporting the hybrid PDF form field detection pipeline.',
-    githubUrl: 'https://github.com/Naveen-671/form_field_detection_mlModels',
   },
 ];
 
@@ -563,7 +482,7 @@ export const EDUCATION = {
 
 export const PUBLICATION = {
   title: 'Collaborative Web Designing Platform Using Liveblocks',
-  journal: 'IJRASET — Vol. 13, Issue XII · Dec 2025 (International Journal for Research in Applied Science & Engineering Technology)',
+  journal: 'IJRASET Vol. 13, Issue XII · Dec 2025 (International Journal for Research in Applied Science & Engineering Technology)',
   summary:
     'Documents the real-time presence architecture, Fabric.js canvas synchronization, WebContainers browser runtime, and LLM-assisted code generation behind the AI Web Builder project.',
   url: 'https://www.ijraset.com/best-journal/collaborative-web-designing-platform-using-liveblocks',

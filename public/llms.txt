@@ -1,0 +1,69 @@
+# Naveen R
+
+> AI Automation & Full-Stack Engineer at ScalePods (Remote, Jun 2026 to Present), based in Bangalore, Karnataka. Builds AI agents, automation workflows, vectorless RAG pipelines, multimodal document systems, and full-stack web applications using Python, TypeScript, Next.js, FastAPI, LangChain, and LangGraph.
+
+## Contact & Canonical Links
+- Portfolio: https://naveenr-portfolio-nine.vercel.app
+- Email: naveenr.aidev@gmail.com
+- GitHub: https://github.com/Naveen-671
+- LinkedIn: https://www.linkedin.com/in/naveen-r-dev/
+- Hugging Face: https://huggingface.co/Naveen671
+- LeetCode: https://leetcode.com/u/TPzIqmrcK5/
+- GeeksforGeeks: https://www.geeksforgeeks.org/user/naveenr09bgm/
+- Resume (PDF): https://naveenr-portfolio-nine.vercel.app/Naveen_R_Resume.pdf
+
+## Experience
+- **ScalePods | AI Automation Engineer (Remote)** (Jun 2026 to Present)
+  - Co-develops a multi-channel sales outreach platform (in development) with Next.js, TypeScript, Supabase (PostgreSQL), and Gmail/SMTP APIs.
+  - Builds an embedded AI copilot with streaming tool-call timelines and human-in-the-loop approval cards before outbound actions run.
+  - Deploys custom email and WhatsApp automation workflows using n8n and Docker.
+- **CryptoTech Laboratories Pvt. Ltd. | AI Developer Intern** (Feb 2026 to May 2026)
+  - Fine-tuned multimodal vision-language models (QLoRA) with layout-aware document analysis, improving checkbox and signature field recall by 65%.
+  - Architected a vectorless RAG backend with FastAPI, LangChain, PyMuPDF, and Docling preserving document structure and visual hierarchy.
+  - Engineered multi-agent workflows with CrewAI, Qdrant, Pydantic validation, and MCP access controls.
+- **ScalePods | AI Automation Intern** (Oct 2025 to Jan 2026)
+  - Architected WhatsApp outreach and lead automation workflows using n8n, Apify, webhooks, and Google Maps data sources, managing 500+ leads per week.
+  - Built conversational agents for lead qualification, meeting scheduling, calendar sync, and CRM updates.
+- **Infosys Springboard | AI Intern** (Oct 2025 to Dec 2025, Concurrent)
+  - Built a financial document intelligence platform for entity extraction, sentiment analysis, and report insights using Python, FastAPI, LangChain, Transformers, REST APIs, and React.
+
+## Featured Projects
+- [AI-Powered Collaborative Web Builder (Vibe)](https://github.com/Naveen-671/AI-Web-Builder): Next.js 15, React 19, TypeScript, tRPC 11, Prisma 6, Clerk, UploadThing, Liveblocks, WebContainers, E2B, Inngest. Live apps: https://vibe-seven-chi.vercel.app and https://webdesigner-pi.vercel.app.
+- [Hierarchical Vectorless RAG Agent](https://github.com/Naveen-671/Vectorless-RAG-Agent): Python, FastAPI, LangChain, PageIndex, PyMuPDF, Docling, Groq Cloud, React. Tree-based PDF section navigation with traceable page citations and no standing vector database.
+- [Financial Insight AI](https://github.com/Naveen-671/Financial-Insight-AI): Python, FastAPI, PyTorch, FinBERT, spaCy, LangChain, Groq, Pinecone (with in-memory fallback), React. Live app: https://financial-insight-ai-three.vercel.app/.
+- [RepoLens: AST Architecture Visualizer](https://github.com/Naveen-671/RepoLens): TypeScript, ts-morph, simple-git, fast-glob, Express, React 18, React Flow, Vitest, bundled CLI binary. Live app: https://repo-lens-eta.vercel.app.
+
+## Additional Public Repositories
+- [AI-video-gen-automation](https://github.com/Naveen-671/AI-video-gen-automation): Local-first 9:16 video pipeline with SQLite WAL atomic job leasing, SHA-256 approval binding, RAM/disk guardrails, and outbox publishing.
+- [form_field_detection](https://github.com/Naveen-671/form_field_detection): Hybrid PDF field detector combining FFDNet-L (YOLO11), PaddleOCR, Qwen3.5 via NVIDIA NIM, and backend PyMuPDF redaction.
+- [Closira-Agent](https://github.com/Naveen-671/Closira-Agent): LangGraph StateGraph support workflow with Pydantic structured outputs, MemorySaver, and SOP gap logging.
+- [n8n-workflows](https://github.com/Naveen-671/n8n-workflows): Workflow templates and automation examples for lead capture, webhooks, and WhatsApp outreach.
+- [Chat-With-Web](https://github.com/Naveen-671/Chat-With-Web): Web content ingestion and RAG chatbot with Python, FastAPI, LangChain, and Pinecone.
+- [AI-Pronunciation-master](https://github.com/Naveen-671/AI-Pronunciation-master): Interactive pronunciation coaching web app.
+- [figma](https://github.com/Naveen-671/figma): Standalone Liveblocks + Fabric.js collaborative canvas editor.
+
+## Education & Publication
+- Bachelor of Engineering in Information Science and Engineering, Bahubali College of Engineering (VTU Belagavi), Graduated May 2026, CGPA 9.22 / 10.0.
+- Publication: "Collaborative Web Designing Platform Using Liveblocks", IJRASET Vol. 13, Issue XII, Dec 2025 (https://www.ijraset.com/best-journal/collaborative-web-designing-platform-using-liveblocks).
+
+## Certifications
+- Claude Certified Architect – Foundations (Anthropic, Aug 2026): https://www.credly.com/badges/edca82e2-3a8f-466e-b77e-b78e7e590e5a
+- Model Context Protocol: Advanced Topics (Anthropic): https://verify.skilljar.com/c/49x3hzjz4cme
+- Introduction to Model Context Protocol (Anthropic): https://verify.skilljar.com/c/xefbumz6549x
+- Fine-tuning & RL for LLMs: Intro to Post-training (DeepLearning.AI): https://www.deeplearning.ai/certificates/229a62f8-bfd4-48d1-a3b4-a095bef909c1
+- Pydantic for LLM Workflows (DeepLearning.AI): https://www.deeplearning.ai/accomplishments/c992d2b3-f46d-4f5e-b9ec-133343ebf0b8
+- OCI 2025 AI Foundations Associate (Oracle): https://catalog-education.oracle.com/ords/certview/sharebadge?id=A18A7480D290ED804583BB2B45ABB04976B78C0A94C2C52E9E3139BF421ABFD1
+- AI Agents Fundamentals (Hugging Face): https://huggingface.co/datasets/agents-course/certificates/resolve/main/certificates/Naveen671/2025-08-05.png
+- Artificial Intelligence Fundamentals (IBM SkillsBuild): https://www.credly.com/badges/868a2af0-eef7-4cd3-86bf-d5d656da8674/linked_in_profile
+- Google Data Analytics Professional Certificate (Coursera): https://www.coursera.org/account/accomplishments/specialization/6D4TE6RJBM5U
+- Google Cybersecurity Professional Certificate (Coursera): https://www.coursera.org/account/accomplishments/professional-cert/JQ76TVT278HN
+- Foundational C# with Microsoft (freeCodeCamp): https://www.freecodecamp.org/certification/NaveenR/foundational-c-sharp-with-microsoft
+- HTML Essential Training (LinkedIn Learning): https://www.linkedin.com/learning/certificates/ce64aaa28d866a20c05e23eb0b393d6bd262af428a77d26c986f9cbb5d763b79
+
+## Skills
+- AI / Agents / Retrieval: LangChain, LangGraph, CrewAI, RAG (Vector & Vectorless), MCP, Pydantic, QLoRA, VLMs, NLP
+- Languages: Python, TypeScript, Java, SQL, C
+- Backend & APIs: FastAPI, Node.js, Express, tRPC, REST APIs, SSE / WebSockets, Webhooks
+- Frontend & Real-Time: Next.js, React, Tailwind CSS, Fabric.js, Liveblocks, React Flow, WebContainers
+- Data & Vector Stores: PostgreSQL (Supabase), SQLite (WAL), MongoDB, Prisma, Qdrant, Pinecone
+- Infra & Automation: Docker, n8n, Git, Postman, Vercel, FFmpeg, Apify, E2B

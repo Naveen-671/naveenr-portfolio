@@ -4,8 +4,8 @@ import { useResumeModal } from '@/hooks/useResumeModal';
 import { PROFILE } from '@/data/portfolio';
 
 const NAV_LINKS = [
-  { label: 'Work', href: '#projects' },
   { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
   { label: 'Stack', href: '#skills' },
   { label: 'Credentials', href: '#education' },
   { label: 'Repos', href: '#github' },

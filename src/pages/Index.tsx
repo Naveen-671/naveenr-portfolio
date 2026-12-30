@@ -2,8 +2,8 @@ import { Helmet } from 'react-helmet-async';
 import Navbar from '@/components/Navbar';
 import ResumePreviewModal from '@/components/ResumePreviewModal';
 import HeroSection from '@/components/HeroSection';
-import ProjectsSection from '@/components/ProjectsSection';
 import ExperienceSection from '@/components/ExperienceSection';
+import ProjectsSection from '@/components/ProjectsSection';
 import SkillsSection from '@/components/SkillsSection';
 import EducationSection from '@/components/EducationSection';
 import RepositoryIndex from '@/components/RepositoryIndex';
@@ -42,15 +42,15 @@ const jsonLd = {
 const Index = () => (
   <>
     <Helmet>
-      <title>Naveen R — AI Automation &amp; Full-Stack Engineer</title>
+      <title>Naveen R | AI Automation &amp; Full-Stack Engineer</title>
       <meta
         name="description"
-        content="Engineering dossier of Naveen R — AI Automation Engineer building vectorless RAG systems, multimodal document pipelines, deterministic agent workflows, and real-time web tools."
+        content="Portfolio of Naveen R, AI Automation Engineer at ScalePods building AI agents, vectorless RAG pipelines, multimodal document systems, and full-stack web apps."
       />
-      <meta property="og:title" content="Naveen R — AI Automation & Full-Stack Engineer" />
+      <meta property="og:title" content="Naveen R | AI Automation & Full-Stack Engineer" />
       <meta
         property="og:description"
-        content="Production AI automation, vectorless RAG, multimodal CV pipelines, and full-stack developer tools."
+        content="AI agents, document pipelines, vectorless RAG, and full-stack web tools with architecture diagrams and trade-offs."
       />
       <meta property="og:type" content="website" />
       <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
@@ -65,8 +65,8 @@ const Index = () => (
 
     <main id="main-content">
       <HeroSection />
-      <ProjectsSection />
       <ExperienceSection />
+      <ProjectsSection />
       <SkillsSection />
       <EducationSection />
       <RepositoryIndex />

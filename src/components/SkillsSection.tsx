@@ -7,7 +7,7 @@ export default function SkillsSection() {
       <div className="editorial-container">
         <div className="grid gap-4 lg:grid-cols-12 lg:items-end mb-12">
           <div className="min-w-0 lg:col-span-7">
-            <span className="section-kicker">03 / Technical Specification</span>
+            <span className="section-kicker">03 · Technical Stack</span>
             <h2 className="section-heading mt-2">Stack &amp; Capabilities</h2>
           </div>
           <p className="min-w-0 lg:col-span-5 text-[14.5px] leading-[1.6] text-[var(--ink-muted)]">
