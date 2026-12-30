@@ -30,6 +30,7 @@
 ## Featured Projects
 - [AI-Powered Collaborative Web Builder (Vibe)](https://github.com/Naveen-671/AI-Web-Builder): Next.js 15, React 19, TypeScript, tRPC 11, Prisma 6, Clerk, UploadThing, Liveblocks, WebContainers, E2B, Inngest. Live apps: https://vibe-seven-chi.vercel.app and https://webdesigner-pi.vercel.app.
 - [Hierarchical Vectorless RAG Agent](https://github.com/Naveen-671/Vectorless-RAG-Agent): Python, FastAPI, LangChain, PageIndex, PyMuPDF, Docling, Groq Cloud, React. Tree-based PDF section navigation with traceable page citations and no standing vector database.
+- Form Field Detection VLM (laptop prototype, personal project): Fine-tuned Qwen3-VL-2B with 4-bit QLoRA using Unsloth on about 5K document images on a 6GB VRAM laptop GPU across three rounds (language-only, then vision + language). Single-sample result on one page: F1 went from 0.36 (Round 2) to 0.76 (Round 3). Known limitation: Round 3 missed both checkboxes on that page.
 - [Financial Insight AI](https://github.com/Naveen-671/Financial-Insight-AI): Python, FastAPI, PyTorch, FinBERT, spaCy, LangChain, Groq, Pinecone (with in-memory fallback), React. Live app: https://financial-insight-ai-three.vercel.app/.
 - [RepoLens: AST Architecture Visualizer](https://github.com/Naveen-671/RepoLens): TypeScript, ts-morph, simple-git, fast-glob, Express, React 18, React Flow, Vitest, bundled CLI binary. Live app: https://repo-lens-eta.vercel.app.
 

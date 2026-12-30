@@ -102,19 +102,19 @@ export default function HeroSection() {
           </aside>
         </div>
 
-        {/* Hairline Ledger Metrics (work results only) */}
+        {/* Hairline Ledger Metrics (3 balanced work results) */}
         <div
           aria-label="Verified work metrics"
-          className="grid grid-cols-2 lg:grid-cols-4 border-y border-[var(--rule)]"
+          className="grid grid-cols-1 sm:grid-cols-3 border-y border-[var(--rule)]"
         >
           {LEDGER_METRICS.map((metric, idx) => (
             <div
               key={metric.label}
               className={`py-5 sm:py-6 ${
-                idx % 2 === 1 ? 'border-l border-[var(--rule)] pl-5 sm:pl-6' : 'pr-4'
-              } ${
-                idx >= 2 ? 'border-t border-[var(--rule)] lg:border-t-0 lg:border-l lg:pl-6' : ''
-              } ${idx === 1 ? 'lg:pr-6' : ''}`}
+                idx > 0
+                  ? 'border-t border-[var(--rule)] sm:border-t-0 sm:border-l sm:pl-6'
+                  : 'sm:pr-6'
+              } ${idx === 1 ? 'sm:pr-6' : ''}`}
             >
               <div className="font-display tabular-nums text-[clamp(1.85rem,3vw,2.5rem)] font-medium leading-none tracking-[-0.025em] text-[var(--ink)]">
                 {metric.value}

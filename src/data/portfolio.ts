@@ -3,6 +3,7 @@ import vibePromptHomeImg from '@/assets/vibe_prompt_home.webp';
 import financialAiImg from '@/assets/financial_ai_preview.webp';
 import financialAiFeaturesImg from '@/assets/financial_ai_features.webp';
 import financialAiResultsImg from '@/assets/financial_ai_results.webp';
+import vlmCompareImg from '@/assets/vlm_compare.webp';
 
 export const PROFILE = {
   name: 'Naveen R',
@@ -25,7 +26,6 @@ export const PROFILE = {
 export const LEDGER_METRICS = [
   { value: '+65%', label: 'Checkbox & signature recall', context: 'QLoRA VLM fine-tuning @ CryptoTech Labs' },
   { value: '500+', label: 'Leads handled / week', context: 'n8n + Apify + WhatsApp @ ScalePods' },
-  { value: '4', label: 'Engineering roles', context: 'Full-time @ ScalePods + 3 internships' },
   { value: '3', label: 'Live deployed apps', context: 'Web Builder, RepoLens, FinSight AI' },
 ] as const;
 
@@ -123,6 +123,7 @@ export interface ProjectScreenshot {
   src: string;
   alt: string;
   liveUrl?: string;
+  fit?: 'cover' | 'contain';
 }
 
 export interface ComparisonTable {
@@ -138,10 +139,10 @@ export interface CaseStudy {
   title: string;
   outcome: string;
   stack: string[];
-  githubUrl: string;
-  liveLinks: { label: string; url: string }[];
-  diagramId: ArchitectureDiagramId;
-  diagramCaption: string;
+  githubUrl?: string;
+  liveLinks?: { label: string; url: string }[];
+  diagramId?: ArchitectureDiagramId;
+  diagramCaption?: string;
   screenshots?: ProjectScreenshot[];
   problem: string;
   constraints: string;
@@ -225,8 +226,34 @@ export const FLAGSHIP_PROJECTS: CaseStudy[] = [
     },
   },
   {
-    id: 'financial-insight',
+    id: 'form-field-vlm-prototype',
     index: '03',
+    category: 'Personal Project · VLM Fine-tuning',
+    title: 'Form Field Detection VLM (laptop prototype)',
+    outcome:
+      'Fine-tuned Qwen3-VL-2B with 4-bit QLoRA using Unsloth on about 5K document images on a 6GB VRAM laptop GPU across three rounds (language-only, then vision + language).',
+    stack: ['Qwen3-VL-2B', '4-bit QLoRA', 'Unsloth'],
+    screenshots: [
+      {
+        label: 'Round 2 vs Round 3 Comparison (Sample Page)',
+        src: vlmCompareImg,
+        alt: 'Three-panel comparison on sample Image #7 (16 ground-truth fields): Round 2 language-only predicted 17 fields (F1 0.36, precision 0.35, recall 0.38) including checkboxes; Round 3 vision plus language predicted 13 fields (F1 0.76, precision 0.85, recall 0.69) with cleaner text and signature boxes but missed both checkboxes; right panel shows 16 ground-truth fields.',
+        fit: 'contain',
+      },
+    ],
+    problem:
+      'Detecting fillable text, signature, and checkbox fields on static form pages using a small model that can run and fine-tune locally.',
+    constraints:
+      'Personal project trained on a laptop GPU with 6GB VRAM on about 5K document images using 4-bit QLoRA via Unsloth in three rounds.',
+    tradeoff:
+      'Moving from language-only fine-tuning (Round 2) to vision + language fine-tuning (Round 3) improved precision and F1 on the shown sample page, trading off small-object recall.',
+    failureModes:
+      'Known limitation: Round 3 missed both checkboxes on that sample page. Reported F1 (0.36 to 0.76) is a single-sample result, not a full benchmark.',
+    metricBadge: 'Single-sample result: F1 0.36 (Round 2) to 0.76 (Round 3)',
+  },
+  {
+    id: 'financial-insight',
+    index: '04',
     category: 'NLP & Financial Analytics',
     title: 'Financial Insight AI',
     outcome:
@@ -268,7 +295,7 @@ export const FLAGSHIP_PROJECTS: CaseStudy[] = [
   },
   {
     id: 'repolens',
-    index: '04',
+    index: '05',
     category: 'Developer Tooling & Static Analysis',
     title: 'RepoLens: AST Architecture Visualizer',
     outcome:
