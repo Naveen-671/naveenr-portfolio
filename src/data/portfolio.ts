@@ -322,13 +322,6 @@ export const REPO_INDEX: RepoIndexItem[] = [
     githubUrl: 'https://github.com/Naveen-671/Closira-Agent',
   },
   {
-    name: 'n8n-workflows',
-    category: 'Automation',
-    stack: 'n8n · Apify · Webhooks · WhatsApp API',
-    summary: 'Workflow templates and automation examples exploring lead capture, webhook routing, and conversational WhatsApp outreach.',
-    githubUrl: 'https://github.com/Naveen-671/n8n-workflows',
-  },
-  {
     name: 'Chat-With-Web',
     category: 'RAG / ML',
     stack: 'Python · FastAPI · LangChain · Pinecone',

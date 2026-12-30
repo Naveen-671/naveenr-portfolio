@@ -37,7 +37,6 @@
 - [AI-video-gen-automation](https://github.com/Naveen-671/AI-video-gen-automation): Local-first 9:16 video pipeline with SQLite WAL atomic job leasing, SHA-256 approval binding, RAM/disk guardrails, and outbox publishing.
 - [form_field_detection](https://github.com/Naveen-671/form_field_detection): Hybrid PDF field detector combining FFDNet-L (YOLO11), PaddleOCR, Qwen3.5 via NVIDIA NIM, and backend PyMuPDF redaction.
 - [Closira-Agent](https://github.com/Naveen-671/Closira-Agent): LangGraph StateGraph support workflow with Pydantic structured outputs, MemorySaver, and SOP gap logging.
-- [n8n-workflows](https://github.com/Naveen-671/n8n-workflows): Workflow templates and automation examples for lead capture, webhooks, and WhatsApp outreach.
 - [Chat-With-Web](https://github.com/Naveen-671/Chat-With-Web): Web content ingestion and RAG chatbot with Python, FastAPI, LangChain, and Pinecone.
 - [AI-Pronunciation-master](https://github.com/Naveen-671/AI-Pronunciation-master): Interactive pronunciation coaching web app.
 - [figma](https://github.com/Naveen-671/figma): Standalone Liveblocks + Fabric.js collaborative canvas editor.
