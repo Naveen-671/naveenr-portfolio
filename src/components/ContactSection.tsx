@@ -1,172 +1,331 @@
 import { useState } from 'react';
-import { Mail, Linkedin, Github, Send, Code2, BookOpen, Brain, ArrowUpRight, Phone } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { useToast } from '@/hooks/use-toast';
-import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react';
 import { z } from 'zod';
 import emailjs from '@emailjs/browser';
+import { PROFILE } from '@/data/portfolio';
+import { getChannelMark } from './BrandMarks';
 
-const schema = z.object({
-  name: z.string().trim().min(1, 'Name is required').max(100),
-  email: z.string().trim().email('Invalid email').max(255),
-  message: z.string().trim().min(1, 'Message is required').max(1000),
+const contactSchema = z.object({
+  name: z.string().trim().min(1, 'Please enter your name.').max(100),
+  email: z.string().trim().email('Please enter a valid email address.').max(255),
+  message: z.string().trim().min(10, 'Message should be at least 10 characters.').max(1500),
 });
 
-const socials = [
-  { icon: Mail, href: 'mailto:naveenr.aidev@gmail.com', label: 'Email', detail: 'naveenr.aidev@gmail.com' },
-  { icon: Linkedin, href: 'https://www.linkedin.com/in/naveen-r-dev/', label: 'LinkedIn', detail: 'naveen-r-dev' },
-  { icon: Github, href: 'https://github.com/Naveen-671', label: 'GitHub', detail: 'Naveen-671' },
-  { icon: Brain, href: 'https://huggingface.co/Naveen671', label: 'HuggingFace', detail: 'Naveen671' },
-  { icon: Phone, href: 'tel:+918618106703', label: 'Phone', detail: 'Available on call' },
-  { icon: Code2, href: 'https://leetcode.com/u/TPzIqmrcK5/', label: 'LeetCode', detail: 'TPzIqmrcK5' },
+const CHANNELS = [
+  { label: 'GitHub', value: `github.com/${PROFILE.githubHandle}`, href: PROFILE.githubUrl },
+  { label: 'LinkedIn', value: 'linkedin.com/in/naveen-r-dev', href: PROFILE.linkedinUrl },
+  { label: 'Hugging Face', value: 'huggingface.co/Naveen671', href: PROFILE.huggingfaceUrl },
+  { label: 'LeetCode', value: 'leetcode.com/u/TPzIqmrcK5', href: PROFILE.leetcodeUrl },
+  { label: 'GeeksforGeeks', value: 'geeksforgeeks.org/user/naveenr09bgm', href: PROFILE.gfgUrl },
 ];
 
 export default function ContactSection() {
-  const { ref, isVisible } = useScrollReveal();
-  const { toast } = useToast();
   const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [sending, setSending] = useState(false);
+  const [errors, setErrors] = useState<Partial<Record<'name' | 'email' | 'message', string>>>({});
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'mailto' | 'error'>('idle');
+  const [feedback, setFeedback] = useState('');
+  const [mailtoHref, setMailtoHref] = useState('');
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedBody, setCopiedBody] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const result = schema.safeParse(form);
-    if (!result.success) {
-      toast({ title: 'Validation Error', description: result.error.issues[0].message, variant: 'destructive' });
-      return;
-    }
-    setSending(true);
+  const buildMailtoUrl = (data: { name: string; email: string; message: string }) => {
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${data.name}`);
+    const body = encodeURIComponent(`${data.message}\n\n—\n${data.name}\n${data.email}`);
+    return `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+  };
 
+  const copyEmail = async () => {
     try {
-      const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-      const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-      const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
-      if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
-        throw new Error('EmailJS is not configured. Please contact naveenr.aidev@gmail.com directly.');
-      }
-
-      await emailjs.send(
-        SERVICE_ID,
-        TEMPLATE_ID,
-        {
-          from_name: result.data.name,
-          from_email: result.data.email,
-          message: result.data.message,
-          to_name: 'Naveen R',
-        },
-        PUBLIC_KEY
-      );
-      toast({ title: 'Message sent! ✨', description: "Thanks for reaching out. I'll get back to you soon." });
-      setForm({ name: '', email: '', message: '' });
-    } catch (error) {
-      console.error('Email send failed:', error);
-      toast({
-        title: 'Send Error ❌',
-        description: 'Failed to deliver message. Please contact naveenr.aidev@gmail.com directly.',
-        variant: 'destructive',
-      });
-    } finally {
-      setSending(false);
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 1800);
+    } catch {
+      setCopiedEmail(false);
     }
   };
 
+  const copyDraft = async () => {
+    try {
+      await navigator.clipboard.writeText(
+        `To: ${PROFILE.email}\nFrom: ${form.name} <${form.email}>\n\n${form.message}`
+      );
+      setCopiedBody(true);
+      window.setTimeout(() => setCopiedBody(false), 1800);
+    } catch {
+      setCopiedBody(false);
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFeedback('');
+    setMailtoHref('');
+
+    const parsed = contactSchema.safeParse(form);
+    if (!parsed.success) {
+      const fieldErrors: Partial<Record<'name' | 'email' | 'message', string>> = {};
+      for (const issue of parsed.error.issues) {
+        const key = issue.path[0] as 'name' | 'email' | 'message';
+        if (!fieldErrors[key]) fieldErrors[key] = issue.message;
+      }
+      setErrors(fieldErrors);
+      setStatus('error');
+      setFeedback('Please fix the highlighted fields above.');
+      return;
+    }
+
+    setErrors({});
+    setStatus('sending');
+
+    const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    // Try EmailJS when configured in deployment environment
+    if (SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY) {
+      try {
+        await emailjs.send(
+          SERVICE_ID,
+          TEMPLATE_ID,
+          {
+            from_name: parsed.data.name,
+            from_email: parsed.data.email,
+            message: parsed.data.message,
+            to_name: PROFILE.name,
+          },
+          PUBLIC_KEY
+        );
+        setStatus('sent');
+        setFeedback('Message delivered. I will reply directly to your email.');
+        setForm({ name: '', email: '', message: '' });
+        return;
+      } catch {
+        // Fall through cleanly to mailto app launch
+      }
+    }
+
+    const contactData: { name: string; email: string; message: string } = {
+      name: parsed.data.name ?? form.name.trim(),
+      email: parsed.data.email ?? form.email.trim(),
+      message: parsed.data.message ?? form.message.trim(),
+    };
+
+    // Fallback: compose directly in the user's default mail app
+    const url = buildMailtoUrl(contactData);
+    setMailtoHref(url);
+    setStatus('mailto');
+    setFeedback(
+      'Opening your email app with this message pre-filled. If nothing opened, use the button below or copy the draft.'
+    );
+    window.location.href = url;
+  };
+
   return (
-    <section id="contact" className="py-28 relative" ref={ref}>
-      {/* Background geometric shapes */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="absolute top-20 right-[10%] w-32 h-32 border border-primary/5 rounded-full animate-float" style={{ animationDelay: '1s' }} />
-        <div className="absolute bottom-20 left-[10%] w-24 h-24 border border-accent/5 rotate-45 animate-float" style={{ animationDelay: '2.5s' }} />
-        <div className="absolute top-1/2 right-[5%] w-16 h-16 border border-neon-cyan/5 rounded-lg rotate-12 animate-float" style={{ animationDelay: '4s' }} />
-      </div>
+    <section id="contact" className="section-shell">
+      <div className="editorial-container">
+        <div className="grid gap-12 lg:grid-cols-12">
+          {/* Left direct contact column */}
+          <div className="min-w-0 lg:col-span-5">
+            <span className="section-kicker">06 / Contact</span>
+            <h2 className="section-heading mt-2">Start a conversation</h2>
+            <p className="prose-measure mt-4 text-[15px] leading-[1.6] text-[var(--ink-secondary)]">
+              Reach out about AI automation architecture, document reasoning pipelines, agent
+              reliability, or full-stack engineering roles.
+            </p>
 
-      <div className="container mx-auto px-4 relative z-10">
-        <div className={`text-center mb-20 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          <span className="text-xs font-semibold text-primary uppercase tracking-[0.3em] mb-4 block">Connect</span>
-          <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-4">
-            Get In <span className="gradient-text">Touch</span>
-          </h2>
-          <p className="text-muted-foreground max-w-xl mx-auto text-lg">
-            Have a project in mind or want to collaborate? Drop me a message.
-          </p>
-        </div>
+            {/* Un-truncated email with copy control */}
+            <div className="mt-8 border-y border-[var(--rule-strong)] py-4">
+              <span className="block font-mono-tech text-[10.5px] uppercase tracking-[0.07em] text-[var(--ink-muted)] mb-1.5">
+                Direct Email
+              </span>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="font-mono-tech text-[14px] font-medium text-[var(--ink)] hover:text-[var(--accent)] transition-colors break-all"
+                >
+                  {PROFILE.email}
+                </a>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-[0.05em] text-[var(--accent)] hover:underline underline-offset-4 shrink-0"
+                  aria-label="Copy email address"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check size={13} aria-hidden="true" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={13} aria-hidden="true" />
+                      Copy
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
 
-        <div className={`max-w-5xl mx-auto grid md:grid-cols-[1.2fr_1fr] gap-12 items-start transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`} style={{ transitionDelay: '200ms' }}>
-          {/* Form card */}
-          <div className="glass rounded-2xl p-8 relative overflow-hidden group">
-            <div className="absolute top-0 left-0 w-0 group-hover:w-full h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-700" />
-            <h3 className="text-lg font-bold mb-1">Send a Message</h3>
-            <p className="text-sm text-muted-foreground mb-6">I'll get back to you as soon as possible.</p>
-            
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div className="relative group/input">
-                  <Input
-                    placeholder="Your name"
+            {/* Channel links ledger (phone removed) */}
+            <ul className="mt-4 divide-y divide-[var(--rule)]">
+              {CHANNELS.map((ch) => {
+                const Mark = getChannelMark(ch.label);
+                return (
+                  <li key={ch.label}>
+                    <a
+                      href={ch.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-4 py-3 text-sm hover:text-[var(--accent)] transition-colors"
+                    >
+                      <span className="inline-flex items-center gap-2 font-medium text-[var(--ink)] group-hover:text-[var(--accent)]">
+                        {Mark && <Mark size={15} className="shrink-0" />}
+                        {ch.label}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11.5px] text-[var(--ink-muted)] group-hover:text-[var(--accent)] truncate">
+                        {ch.value}
+                        <ArrowUpRight size={13} className="shrink-0" aria-hidden="true" />
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          {/* Right accessible message form */}
+          <div className="min-w-0 lg:col-span-7 lg:pl-8 lg:border-l border-[var(--rule)]">
+            <h3 className="font-display text-[1.4rem] font-medium text-[var(--ink)]">
+              Send a message
+            </h3>
+            <p className="mt-1 text-[13.5px] text-[var(--ink-muted)]">
+              Submits via EmailJS when configured, or opens your mail app pre-filled directly to{' '}
+              <span className="font-mono-tech text-[12px] text-[var(--ink)]">{PROFILE.email}</span>.
+            </p>
+
+            <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="block font-mono-tech text-[11px] uppercase tracking-[0.06em] text-[var(--ink-secondary)] mb-1.5"
+                  >
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="bg-muted/40 border-border focus:border-primary/50 transition-all duration-300 h-12"
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                    className="w-full h-11 px-3 border border-[var(--rule-strong)] bg-[var(--bg-elevated)] text-[14.5px] text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)]"
+                    style={{ borderRadius: 'var(--radius-sm)' }}
+                    placeholder="Your name"
                   />
-                  <div className="absolute bottom-0 left-0 w-0 group-focus-within/input:w-full h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-500" />
+                  {errors.name && (
+                    <p id="contact-name-error" className="mt-1.5 text-[12px] text-[var(--accent)]">
+                      {errors.name}
+                    </p>
+                  )}
                 </div>
-                <div className="relative group/input">
-                  <Input
+
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="block font-mono-tech text-[11px] uppercase tracking-[0.06em] text-[var(--ink-secondary)] mb-1.5"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
                     type="email"
-                    placeholder="Your email"
+                    autoComplete="email"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="bg-muted/40 border-border focus:border-primary/50 transition-all duration-300 h-12"
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                    className="w-full h-11 px-3 border border-[var(--rule-strong)] bg-[var(--bg-elevated)] text-[14.5px] text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)]"
+                    style={{ borderRadius: 'var(--radius-sm)' }}
+                    placeholder="you@company.com"
                   />
-                  <div className="absolute bottom-0 left-0 w-0 group-focus-within/input:w-full h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-500" />
+                  {errors.email && (
+                    <p id="contact-email-error" className="mt-1.5 text-[12px] text-[var(--accent)]">
+                      {errors.email}
+                    </p>
+                  )}
                 </div>
               </div>
-              <div className="relative group/input">
-                <Textarea
-                  placeholder="Tell me about your project..."
+
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  className="block font-mono-tech text-[11px] uppercase tracking-[0.06em] text-[var(--ink-secondary)] mb-1.5"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
                   rows={6}
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="bg-muted/40 border-border resize-none focus:border-primary/50 transition-all duration-300"
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                  className="w-full p-3 border border-[var(--rule-strong)] bg-[var(--bg-elevated)] text-[14.5px] leading-[1.6] text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] resize-y"
+                  style={{ borderRadius: 'var(--radius-sm)' }}
+                  placeholder="Share context on the role, system, or problem you want to discuss."
                 />
-                <div className="absolute bottom-0 left-0 w-0 group-focus-within/input:w-full h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-500" />
+                {errors.message && (
+                  <p id="contact-message-error" className="mt-1.5 text-[12px] text-[var(--accent)]">
+                    {errors.message}
+                  </p>
+                )}
               </div>
-              <Button type="submit" disabled={sending} className="w-full gap-2 glow-blue group/btn h-12 text-base">
-                <Send size={16} className="group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform duration-300" />
-                {sending ? 'Sending...' : 'Send Message'}
-              </Button>
-            </form>
-          </div>
 
-          {/* Social links */}
-          <div className="space-y-4">
-            <div className="mb-2">
-              <h3 className="text-lg font-bold mb-1">Connect With Me</h3>
-              <p className="text-sm text-muted-foreground">Find me on these platforms.</p>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              {socials.map(({ icon: Icon, href, label, detail }, i) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`glass rounded-xl p-4 group/card relative overflow-hidden transition-all duration-500 hover:border-primary/20 hover:scale-[1.03] ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-                  style={{ transitionDelay: `${400 + i * 80}ms` }}
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="submit"
+                  disabled={status === 'sending'}
+                  className="btn-primary-ed disabled:opacity-60"
                 >
-                  <div className="absolute top-0 left-0 w-0 group-hover/card:w-full h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-500" />
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover/card:scale-110 transition-transform duration-300">
-                      <Icon size={16} />
-                    </div>
-                    <ArrowUpRight size={14} className="text-muted-foreground opacity-0 group-hover/card:opacity-100 group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5 transition-all duration-300" />
-                  </div>
-                  <span className="text-sm font-semibold text-foreground block mb-0.5">{label}</span>
-                  <span className="text-[11px] text-muted-foreground truncate block">{detail}</span>
-                </a>
-              ))}
-            </div>
+                  <Send size={15} aria-hidden="true" />
+                  {status === 'sending' ? 'Sending...' : 'Send Message'}
+                </button>
+
+                {status === 'mailto' && mailtoHref && (
+                  <>
+                    <a href={mailtoHref} className="btn-secondary-ed">
+                      <Mail size={15} aria-hidden="true" />
+                      Open Email App
+                    </a>
+                    <button type="button" onClick={copyDraft} className="btn-secondary-ed">
+                      {copiedBody ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+                      {copiedBody ? 'Draft Copied' : 'Copy Draft'}
+                    </button>
+                  </>
+                )}
+              </div>
+
+              {feedback && (
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className={`text-[13px] ${
+                    status === 'sent'
+                      ? 'text-[var(--status-ok)]'
+                      : status === 'mailto'
+                        ? 'text-[var(--ink-secondary)]'
+                        : 'text-[var(--accent)]'
+                  }`}
+                >
+                  {feedback}
+                </p>
+              )}
+            </form>
           </div>
         </div>
       </div>

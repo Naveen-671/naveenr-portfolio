@@ -1,40 +1,46 @@
-import { Github, Linkedin, Mail, Code2, BookOpen, Heart, Brain } from 'lucide-react';
-
-const socialLinks = [
-  { icon: Github, href: 'https://github.com/Naveen-671', label: 'GitHub' },
-  { icon: Linkedin, href: 'https://www.linkedin.com/in/naveen-r-dev/', label: 'LinkedIn' },
-  { icon: Brain, href: 'https://huggingface.co/Naveen671', label: 'HuggingFace' },
-  { icon: Mail, href: 'mailto:naveenr.aidev@gmail.com', label: 'Email' },
-  { icon: Code2, href: 'https://leetcode.com/u/TPzIqmrcK5/', label: 'LeetCode' },
-  { icon: BookOpen, href: 'https://www.geeksforgeeks.org/user/naveenr09bgm/', label: 'GeeksforGeeks' },
-];
+import { PROFILE } from '@/data/portfolio';
+import { GitHubMark, HuggingFaceMark, LinkedInMark } from './BrandMarks';
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-border py-10">
-      {/* Animated gradient top border */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary/40 to-transparent animate-shimmer bg-[length:200%_100%]" />
-      
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col items-center gap-6">
-          <div className="flex items-center gap-5">
-            {socialLinks.map(({ icon: Icon, href, label }) => (
-              <a
-                key={href}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-125 hover:drop-shadow-[0_0_8px_hsla(var(--neon-blue)/0.4)]"
-                aria-label={label}
-              >
-                <Icon size={18} />
-              </a>
-            ))}
-          </div>
-          <p className="text-xs text-muted-foreground flex items-center gap-1.5">
-            © {new Date().getFullYear()} Naveen R · Built with <Heart size={12} className="text-red-400 animate-pulse" /> from Bangalore
-          </p>
+    <footer className="border-t border-[var(--rule-strong)] bg-[var(--bg-subtle)] py-8">
+      <div className="editorial-container flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="font-mono-tech text-[11.5px] text-[var(--ink-muted)] tabular-nums">
+          © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.location}
         </div>
+
+        <nav aria-label="Footer links" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px]">
+          <a
+            href={PROFILE.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 hairline-link"
+          >
+            <GitHubMark size={14} />
+            GitHub
+          </a>
+          <a
+            href={PROFILE.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 hairline-link"
+          >
+            <LinkedInMark size={14} />
+            LinkedIn
+          </a>
+          <a
+            href={PROFILE.huggingfaceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 hairline-link"
+          >
+            <HuggingFaceMark size={14} />
+            Hugging Face
+          </a>
+          <a href={`mailto:${PROFILE.email}`} className="hairline-link">
+            Email
+          </a>
+        </nav>
       </div>
     </footer>
   );

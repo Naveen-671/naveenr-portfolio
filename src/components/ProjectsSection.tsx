@@ -1,293 +1,286 @@
-import { ExternalLink, Github } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { useScrollReveal } from '@/hooks/useScrollReveal';
-import { useRef, useState, lazy, Suspense } from 'react';
-import { use3DMode } from '@/hooks/use3DMode';
-import vibeAiImg from '@/assets/vibe_ai_codegen.png';
-import webDesignerImg from '@/assets/web_designer.png';
-import financialAiImg from '@/assets/financial_ai_preview.png';
+import { useState } from 'react';
+import { ArrowUpRight, ChevronDown, Github } from 'lucide-react';
+import {
+  CaseStudy,
+  FLAGSHIP_PROJECTS,
+} from '@/data/portfolio';
+import ArchitectureDiagram from './ArchitectureDiagram';
 
-const ProjectHolograms = lazy(() => import('./3d/ProjectHolograms'));
-
-interface LiveDemoOption {
-  label: string;
-  url: string;
-  image: string;
-}
-
-const projects = [
-  {
-    title: 'AI-Powered Collaborative Web Builder',
-    description:
-      'A multi-user collaborative web design platform using Liveblocks for real-time synchronization and Fabric.js for interactive design tools. Incorporated WebContainers to run a full Next.js environment directly in the browser, enabling live previews without local setup. Implemented AI-powered design-to-code generation using Inngest AI Agents and multiple LLMs to convert visual designs into functional website code with instant previews.',
-    features: [
-      'Real-time Collaboration',
-      'Live Cursors & Presence',
-      'AI Design→Code Generation',
-      'WebContainer Live Preview',
-      'Canvas-based Editing',
-      'Published Research Paper (IJRASET)',
-    ],
-    stack: ['Next.js', 'Liveblocks', 'Fabric.js', 'WebContainers', 'AI Agents', 'LLMs'],
-    color: 'neon-blue',
-    github: 'https://github.com/Naveen-671/AI-Web-Builder',
-    liveDemoOptions: [
-      { label: 'AI Code Generation', url: 'https://vibe-seven-chi.vercel.app/', image: vibeAiImg },
-      { label: 'Web Designer', url: 'https://webdesigner-pi.vercel.app/signup', image: webDesignerImg },
-    ] as LiveDemoOption[],
-  },
-  {
-    title: 'Hierarchical Vectorless RAG Agent',
-    description:
-      'A vectorless document reasoning system using PageIndex, PyMuPDF, and Docling to preserve PDF structure and retrieve relevant sections without embedding-based chunk search. Developed a hybrid agent workflow with client-side and server-side tool calling for document Q&A and multi-tool orchestration.',
-    features: [
-      'Vectorless Document Reasoning',
-      'PDF Structure Preservation',
-      'Hybrid Agent Workflow',
-      'Multi-tool Orchestration',
-      'Client & Server Tool Calling',
-      'No Embedding Required',
-    ],
-    stack: ['Python', 'FastAPI', 'LangChain', 'PyMuPDF', 'Docling'],
-    color: 'neon-purple',
-    github: 'https://github.com/Naveen-671/Vectorless-RAG-Agent',
-  },
-  {
-    title: 'AI Financial Document Analysis',
-    description:
-      'AI platform that analyzes financial reports and extracts insights using NLP and RAG pipelines. Provides named entity extraction, sentiment analysis, and interactive document visualization with natural language querying.',
-    features: [
-      'Named Entity Extraction',
-      'Sentiment Analysis',
-      'RAG-based Querying',
-      'Interactive Visualization',
-      'Multi-format Support',
-      'Trend Analysis',
-    ],
-    stack: ['Python', 'FastAPI', 'LangChain', 'Transformers', 'React'],
-    color: 'neon-cyan',
-    image: financialAiImg,
-    github: 'https://github.com/Naveen-671/Financial-Insight-AI',
-  },
-  {
-    title: 'RepoLens — Visual Repo Understanding',
-    description:
-      'An application where you can visually understand any GitHub repository instead of going through it manually or feeding it completely to an AI. Provides structured visual representation of codebases.',
-    features: [
-      'Visual Repo Analysis',
-      'Code Structure Mapping',
-      'AI-Powered Insights',
-      'Interactive Exploration',
-      'Dependency Visualization',
-      'Smart Summaries',
-    ],
-    stack: ['React', 'TypeScript', 'Node.js', 'AI Agents'],
-    color: 'neon-blue',
-    github: 'https://github.com/Naveen-671/RepoLens',
-  },
-  {
-    title: 'AI Short Video Generator & Scheduler',
-    description:
-      'Generate AI short videos on current trending topics across the internet and automatically schedule posting to YouTube and Instagram. End-to-end content automation pipeline.',
-    features: [
-      'Trend Detection',
-      'AI Video Generation',
-      'Auto-scheduling',
-      'YouTube Integration',
-      'Instagram Integration',
-      'Content Pipeline',
-    ],
-    stack: ['Python', 'AI Agents', 'YouTube API', 'Instagram API'],
-    color: 'neon-purple',
-    github: 'https://github.com/Naveen-671/AI_short_video_generator_and_scheduler',
-  },
-  {
-    title: 'WhatsApp AI Outreach Automation',
-    description:
-      'End-to-end AI automation system for lead generation and conversational outreach. Integrates Google Maps scraping for lead discovery, automated WhatsApp messaging, AI-driven conversation flows, and a CRM dashboard for tracking.',
-    features: [
-      'Google Maps Lead Scraping',
-      'Automated WhatsApp Messaging',
-      'AI Conversation Flows',
-      'Meeting Scheduling',
-      'CRM Dashboard',
-      'n8n Orchestration',
-    ],
-    stack: ['Apify', 'n8n', 'Webhooks', 'AI Agents', 'WhatsApp API'],
-    color: 'neon-cyan',
-    github: 'https://github.com/Naveen-671/n8n-workflows',
-  },
-  {
-    title: 'Chat With Web — RAG Chatbot',
-    description:
-      'AI chatbot that allows users to chat with web content using RAG pipelines. Features document ingestion, vector embeddings, semantic retrieval, and context-aware LLM responses.',
-    features: [
-      'Web Content Ingestion',
-      'Vector Embeddings',
-      'Semantic Retrieval',
-      'Context-aware Responses',
-      'Citation Support',
-      'Multi-source Q&A',
-    ],
-    stack: ['Python', 'LangChain', 'Pinecone', 'OpenAI', 'FastAPI'],
-    color: 'neon-blue',
-    github: 'https://github.com/Naveen-671/Chat-With-Web',
-  },
-];
-
-function ProjectCard({ project, index, isVisible }: { project: typeof projects[0]; index: number; isVisible: boolean }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [showDemoOptions, setShowDemoOptions] = useState(false);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const card = cardRef.current;
-    if (!card) return;
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    setMousePos({ x, y });
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = ((y - centerY) / centerY) * -4;
-    const rotateY = ((x - centerX) / centerX) * 4;
-    card.style.transition = 'transform 0.15s ease-out';
-    card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px) scale(1.02)`;
-  };
-
-  const handleMouseLeave = () => {
-    const card = cardRef.current;
-    if (card) {
-      card.style.transition = 'transform 0.3s ease-out';
-      card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateY(0) scale(1)';
-    }
-    setShowDemoOptions(false);
-  };
-
-  const hasMultipleDemos = !!(project as { liveDemoOptions?: LiveDemoOption[] }).liveDemoOptions;
-  const demoOptions: LiveDemoOption[] = (project as { liveDemoOptions?: LiveDemoOption[] }).liveDemoOptions || [];
-
-  const slideDir = index % 2 === 0 ? 'translate-x-0' : 'translate-x-0';
-  const slideFrom = index % 2 === 0 ? '-translate-x-12' : 'translate-x-12';
+function CaseStudyArticle({ study, defaultOpen = false }: { study: CaseStudy; defaultOpen?: boolean }) {
+  const hasScreenshots = Boolean(study.screenshots && study.screenshots.length > 0);
+  const [view, setView] = useState<'diagram' | 'screenshot'>('diagram');
+  const [activeShot, setActiveShot] = useState(0);
+  const [shotError, setShotError] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(defaultOpen);
+  const detailsId = `case-details-${study.id}`;
 
   return (
     <article
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className={`glass rounded-2xl group relative overflow-hidden transition-all duration-300 hover:border-primary/30 ${isVisible ? `opacity-100 ${slideDir}` : `opacity-0 ${slideFrom}`}`}
-      style={{ transitionDelay: `${index * 150}ms`, willChange: 'transform' }}
+      id={study.id}
+      className="border-t border-[var(--rule-strong)] pt-10 pb-14 first:border-t-0 first:pt-0 scroll-mt-24"
     >
-      {/* Project preview image */}
-      {project.image && (
-        <div className="h-44 overflow-hidden border-b border-border/30">
-          <img
-            src={project.image}
-            alt={project.title}
-            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-          />
-        </div>
-      )}
+      {/* Header row */}
+      <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
+        <div className="min-w-0 lg:col-span-4">
+          <div className="flex items-center gap-3 font-mono-tech text-[11px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+            <span className="tabular-nums font-medium text-[var(--accent)]">{study.index}</span>
+            <span>{study.category}</span>
+          </div>
 
-      <div
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-        style={{
-          background: `radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, hsla(var(--neon-blue) / 0.1), transparent 40%)`,
-        }}
-      />
-      <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none border-gradient" />
-      <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-${project.color} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
+          <h3 className="mt-3 font-display text-[clamp(1.55rem,2.4vw,2rem)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--ink)]">
+            {study.title}
+          </h3>
 
-      <div className="relative z-10 p-8">
-        <div className="flex items-start justify-between mb-5">
-          <h3 className="text-xl font-bold leading-snug pr-4 group-hover:gradient-text transition-all duration-300">{project.title}</h3>
-          <div className="flex gap-2 shrink-0 mt-1">
-            <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors duration-300" aria-label="GitHub">
-              <Github size={18} />
+          <p className="mt-3 text-[0.95rem] leading-[1.58] text-[var(--ink-secondary)]">
+            {study.outcome}
+          </p>
+
+          <p className="mt-4 inline-block border-l-2 border-[var(--accent)] pl-3 font-mono-tech text-[11.5px] text-[var(--ink)]">
+            {study.metricBadge}
+          </p>
+
+          {/* Inline stack specification */}
+          <div className="mt-5">
+            <span className="block font-mono-tech text-[10px] uppercase tracking-[0.07em] text-[var(--ink-muted)] mb-1.5">
+              Stack
+            </span>
+            <p className="font-mono-tech text-[12px] leading-[1.6] text-[var(--ink-secondary)]">
+              {study.stack.join(' · ')}
+            </p>
+          </div>
+
+          {/* Action links */}
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-medium">
+            <a
+              href={study.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hairline-link"
+            >
+              <Github size={14} aria-hidden="true" />
+              Source Code
             </a>
-            {(project.liveDemo || hasMultipleDemos) ? (
+            {study.liveLinks.map((link) => (
               <a
-                href={hasMultipleDemos ? demoOptions[0]?.url : project.liveDemo}
+                key={link.url}
+                href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors duration-300"
-                aria-label="Live Demo"
-                onClick={hasMultipleDemos ? (e) => { e.preventDefault(); setShowDemoOptions(!showDemoOptions); } : undefined}
+                className="inline-flex items-center gap-1 text-[var(--accent)] hover:underline underline-offset-4"
               >
-                <ExternalLink size={18} />
+                {link.label}
+                <ArrowUpRight size={14} aria-hidden="true" />
               </a>
-            ) : (
-              <ExternalLink size={18} className="text-muted-foreground group-hover:text-primary transition-colors group-hover:rotate-12 duration-300" />
-            )}
+            ))}
           </div>
         </div>
 
-        {hasMultipleDemos && (
-          <div className="relative mb-4">
-            <button
-              onClick={() => setShowDemoOptions(!showDemoOptions)}
-              className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full hover:bg-primary/20 transition-colors duration-300"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Live Demo
-              <ExternalLink size={10} />
-            </button>
-            {showDemoOptions && (
-              <div className="absolute top-full left-0 mt-2 z-30 flex gap-3 animate-in fade-in slide-in-from-top-2 duration-200">
-                {demoOptions.map((opt) => (
-                  <a
-                    key={opt.label}
-                    href={opt.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group/demo block rounded-xl overflow-hidden border border-border/50 bg-background/90 backdrop-blur-sm hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_-5px_hsla(var(--neon-blue)/0.3)] w-44"
+        {/* Right visual + engineering brief */}
+        <div className="min-w-0 lg:col-span-8 flex flex-col gap-6">
+          {/* Diagram / Screenshot toggle when real screenshot exists */}
+          <div>
+            {hasScreenshots && (
+              <div
+                className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule)] pb-2"
+                role="tablist"
+                aria-label={`${study.title} visual view`}
+              >
+                <div className="flex items-center gap-4">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={view === 'diagram'}
+                    onClick={() => setView('diagram')}
+                    className={`font-mono-tech text-[11px] uppercase tracking-[0.06em] pb-1 border-b-2 transition-colors ${
+                      view === 'diagram'
+                        ? 'border-[var(--accent)] text-[var(--ink)]'
+                        : 'border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                    }`}
                   >
-                    <div className="h-24 overflow-hidden">
-                      <img src={opt.image} alt={opt.label} className="w-full h-full object-cover object-top group-hover/demo:scale-110 transition-transform duration-500" />
+                    Architecture SVG
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={view === 'screenshot'}
+                    onClick={() => setView('screenshot')}
+                    className={`font-mono-tech text-[11px] uppercase tracking-[0.06em] pb-1 border-b-2 transition-colors ${
+                      view === 'screenshot'
+                        ? 'border-[var(--accent)] text-[var(--ink)]'
+                        : 'border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                    }`}
+                  >
+                    App Screenshot{study.screenshots!.length > 1 ? ` (${study.screenshots!.length})` : ''}
+                  </button>
+                </div>
+
+                {view === 'screenshot' && study.screenshots!.length > 1 && (
+                  <div className="flex items-center gap-2">
+                    {study.screenshots!.map((shot, idx) => (
+                      <button
+                        key={shot.label}
+                        type="button"
+                        onClick={() => {
+                          setShotError(false);
+                          setActiveShot(idx);
+                        }}
+                        className={`px-2 py-0.5 font-mono-tech text-[10.5px] border transition-colors ${
+                          activeShot === idx
+                            ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--bg)]'
+                            : 'border-[var(--rule)] text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                        }`}
+                        style={{ borderRadius: 'var(--radius-sm)' }}
+                      >
+                        {shot.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {view === 'diagram' || !hasScreenshots ? (
+              <ArchitectureDiagram id={study.diagramId} caption={study.diagramCaption} />
+            ) : (
+              <figure>
+                <div
+                  className="overflow-hidden border border-[var(--rule)] bg-[var(--bg-subtle)]"
+                  style={{ borderRadius: 'var(--radius-sm)' }}
+                >
+                  {!shotError ? (
+                    <img
+                      src={study.screenshots![activeShot].src}
+                      alt={study.screenshots![activeShot].alt}
+                      loading="eager"
+                      onError={() => setShotError(true)}
+                      className="block w-full aspect-[16/9] object-cover object-top"
+                    />
+                  ) : (
+                    <div className="flex aspect-[16/9] items-center justify-center p-6 text-center font-mono-tech text-[12px] text-[var(--ink-muted)]">
+                      Screenshot failed to load. Check the live deployment link below.
                     </div>
-                    <div className="px-3 py-2 text-[11px] font-semibold text-foreground text-center">
-                      {opt.label}
+                  )}
+                </div>
+                <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[11px] text-[var(--ink-muted)]">
+                  <span>{study.screenshots![activeShot].label} — Captured UI</span>
+                  {study.screenshots![activeShot].liveUrl && (
+                    <a
+                      href={study.screenshots![activeShot].liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hairline-link"
+                    >
+                      Open live deployment
+                    </a>
+                  )}
+                </figcaption>
+              </figure>
+            )}
+          </div>
+
+          {/* Visual-first summary + expandable engineering breakdown */}
+          <div className="border-t border-[var(--rule)] pt-3">
+            <button
+              type="button"
+              onClick={() => setDetailsOpen((prev) => !prev)}
+              aria-expanded={detailsOpen}
+              aria-controls={detailsId}
+              className="group flex w-full items-center justify-between gap-3 py-1.5 text-left font-mono-tech text-[11px] uppercase tracking-[0.06em] text-[var(--ink-secondary)] hover:text-[var(--accent)] transition-colors"
+            >
+              <span>
+                {detailsOpen ? 'Hide' : 'Read'} engineering details
+                <span className="ml-2 text-[var(--ink-muted)] font-normal normal-case tracking-normal">
+                  Problem · Constraints · Trade-off · Safeguards
+                </span>
+              </span>
+              <ChevronDown
+                size={15}
+                className={`shrink-0 transition-transform duration-200 ${detailsOpen ? 'rotate-180 text-[var(--accent)]' : ''}`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {detailsOpen && (
+              <div id={detailsId} className="mt-3 flex flex-col gap-5">
+                <dl className="grid sm:grid-cols-2 border-t border-[var(--rule)]">
+                  <div className="py-4 sm:pr-6 border-b border-[var(--rule)]">
+                    <dt className="font-mono-tech text-[10.5px] uppercase tracking-[0.07em] text-[var(--ink-muted)] mb-1.5">
+                      Problem
+                    </dt>
+                    <dd className="text-[13.5px] leading-[1.58] text-[var(--ink-secondary)]">
+                      {study.problem}
+                    </dd>
+                  </div>
+                  <div className="py-4 sm:pl-6 sm:border-l border-b border-[var(--rule)]">
+                    <dt className="font-mono-tech text-[10.5px] uppercase tracking-[0.07em] text-[var(--ink-muted)] mb-1.5">
+                      Constraints
+                    </dt>
+                    <dd className="text-[13.5px] leading-[1.58] text-[var(--ink-secondary)]">
+                      {study.constraints}
+                    </dd>
+                  </div>
+                  <div className="py-4 sm:pr-6 border-b sm:border-b-0 border-[var(--rule)]">
+                    <dt className="font-mono-tech text-[10.5px] uppercase tracking-[0.07em] text-[var(--accent)] mb-1.5">
+                      Key Trade-off
+                    </dt>
+                    <dd className="text-[13.5px] leading-[1.58] text-[var(--ink)]">{study.tradeoff}</dd>
+                  </div>
+                  <div className="py-4 sm:pl-6 sm:border-l border-[var(--rule)]">
+                    <dt className="font-mono-tech text-[10.5px] uppercase tracking-[0.07em] text-[var(--ink-muted)] mb-1.5">
+                      Failure Modes &amp; Safeguards
+                    </dt>
+                    <dd className="text-[13.5px] leading-[1.58] text-[var(--ink-secondary)]">
+                      {study.failureModes}
+                    </dd>
+                  </div>
+                </dl>
+
+                {study.invariants && (
+                  <div className="border border-[var(--rule)] bg-[var(--bg-subtle)] p-4" style={{ borderRadius: 'var(--radius-sm)' }}>
+                    <div className="font-mono-tech text-[10.5px] uppercase tracking-[0.07em] text-[var(--accent)] mb-2.5">
+                      Hard System Invariants
                     </div>
-                  </a>
-                ))}
+                    <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-[12.5px] font-mono-tech text-[var(--ink)]">
+                      {study.invariants.map((inv) => (
+                        <li key={inv} className="flex items-start gap-2">
+                          <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-[var(--accent)]" aria-hidden="true" />
+                          <span>{inv}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {study.comparison && (
+                  <div className="overflow-x-auto border-y border-[var(--rule)]">
+                    <table className="w-full min-w-[480px] border-collapse text-left text-[12.5px]">
+                      <caption className="py-2 text-left font-mono-tech text-[10.5px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+                        {study.comparison.caption}
+                      </caption>
+                      <thead>
+                        <tr className="border-y border-[var(--rule)] font-mono-tech text-[10.5px] uppercase tracking-[0.05em] text-[var(--ink-muted)]">
+                          <th className="py-2 pr-3 font-medium">{study.comparison.headers[0]}</th>
+                          <th className="py-2 pr-3 font-medium">{study.comparison.headers[1]}</th>
+                          <th className="py-2 font-medium text-[var(--accent)]">{study.comparison.headers[2]}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {study.comparison.rows.map(([dim, oldWay, newWay]) => (
+                          <tr key={dim} className="border-b border-[var(--rule)] last:border-b-0">
+                            <td className="py-2.5 pr-3 font-mono-tech text-[11.5px] font-medium text-[var(--ink)] whitespace-nowrap">
+                              {dim}
+                            </td>
+                            <td className="py-2.5 pr-3 text-[var(--ink-muted)]">{oldWay}</td>
+                            <td className="py-2.5 text-[var(--ink)]">{newWay}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
               </div>
             )}
           </div>
-        )}
-
-        {!hasMultipleDemos && project.liveDemo && (
-          <a
-            href={project.liveDemo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full mb-4 hover:bg-primary/20 transition-colors duration-300"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            Live Demo
-          </a>
-        )}
-
-        <p className="text-sm text-muted-foreground mb-6 leading-relaxed">{project.description}</p>
-
-        <ul className="grid grid-cols-2 gap-2 mb-6">
-          {project.features.map((f, fi) => (
-            <li
-              key={f}
-              className={`text-xs text-muted-foreground flex items-center gap-2 transition-all duration-500 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`}
-              style={{ transitionDelay: `${index * 150 + fi * 60}ms` }}
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-primary shrink-0 animate-pulse-glow" />
-              {f}
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex flex-wrap gap-2">
-          {project.stack.map((tech) => (
-            <Badge key={tech} variant="secondary" className="text-[11px] font-medium bg-muted/80 hover:bg-primary/20 hover:text-primary transition-all duration-300 hover:scale-105 hover:shadow-[0_0_15px_-5px_hsla(var(--neon-blue)/0.3)]">
-              {tech}
-            </Badge>
-          ))}
         </div>
       </div>
     </article>
@@ -295,33 +288,29 @@ function ProjectCard({ project, index, isVisible }: { project: typeof projects[0
 }
 
 export default function ProjectsSection() {
-  const { ref, isVisible } = useScrollReveal();
-  const is3D = use3DMode((s) => s.enabled);
-
   return (
-    <section id="projects" className="py-28 relative" ref={ref}>
-      {is3D && (
-        <Suspense fallback={null}>
-          <ProjectHolograms />
-        </Suspense>
-      )}
-
-      <div className="container mx-auto px-4 relative z-10">
-        <div className={`text-center mb-20 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          <span className="text-xs font-semibold text-primary uppercase tracking-[0.3em] mb-4 block">Portfolio</span>
-          <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-4">
-            Featured <span className="gradient-text">Projects</span>
-          </h2>
-          <p className="text-muted-foreground max-w-xl mx-auto text-lg">
-            AI-powered products and developer tools built to solve real-world problems.
+    <section id="projects" className="section-shell">
+      <div className="editorial-container">
+        <div className="grid gap-4 lg:grid-cols-12 lg:items-end mb-14">
+          <div className="min-w-0 lg:col-span-7">
+            <span className="section-kicker">01 / Selected Engineering</span>
+            <h2 className="section-heading mt-2">Flagship Case Studies</h2>
+          </div>
+          <p className="min-w-0 lg:col-span-5 text-[14.5px] leading-[1.6] text-[var(--ink-muted)]">
+            Seven systems spanning deterministic automation, vectorless retrieval, multimodal CV,
+            AST visualization, and real-time codegen. Hover or click any diagram node to inspect.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          {projects.map((project, i) => (
-            <ProjectCard key={project.title} project={project} index={i} isVisible={isVisible} />
+        <div>
+          {FLAGSHIP_PROJECTS.map((study, idx) => (
+            <CaseStudyArticle key={study.id} study={study} defaultOpen={idx === 0} />
           ))}
         </div>
+
+        <p className="mt-2 font-mono-tech text-[11px] text-[var(--ink-muted)]">
+          * Reference benchmark published by the PageIndex framework cited in Vectorless-RAG-Agent; not an internal benchmark claim.
+        </p>
       </div>
     </section>
   );

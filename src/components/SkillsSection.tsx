@@ -1,67 +1,65 @@
-import { useScrollReveal } from '@/hooks/useScrollReveal';
-import { lazy, Suspense } from 'react';
-import { use3DMode } from '@/hooks/use3DMode';
-import { techLogoMap } from './TechLogos';
-
-const SkillsGraph3D = lazy(() => import('./3d/SkillsGraph3D'));
-
-const categories = [
-  { title: 'Languages', skills: ['Python', 'TypeScript', 'Java', 'SQL', 'C'], icon: '⟨/⟩' },
-  { title: 'Frameworks / APIs', skills: ['FastAPI', 'Next.js', 'React', 'Node.js', 'Express.js', 'REST APIs'], icon: '◧' },
-  { title: 'AI / ML', skills: ['LangChain', 'RAG', 'AI Agents', 'LLMs', 'NLP', 'QLoRA', 'CrewAI', 'Pydantic', 'MCP'], icon: '◎' },
-  { title: 'Databases / Vector Stores', skills: ['PostgreSQL', 'MongoDB', 'Qdrant', 'Pinecone', 'ChromaDB'], icon: '⬡' },
-  { title: 'Tools / Infrastructure', skills: ['Git', 'Docker', 'n8n', 'Postman', 'Vercel', 'Webhooks'], icon: '△' },
-];
+import { SKILL_MATRIX } from '@/data/portfolio';
+import { TOOL_MARKS } from './BrandMarks';
 
 export default function SkillsSection() {
-  const { ref, isVisible } = useScrollReveal();
-  const is3D = use3DMode((s) => s.enabled);
-
   return (
-    <section id="skills" className="py-28 relative" ref={ref}>
-      {is3D && (
-        <Suspense fallback={null}>
-          <SkillsGraph3D />
-        </Suspense>
-      )}
-
-      <div className="container mx-auto px-4 relative z-10">
-        <div className={`text-center mb-20 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          <span className="text-xs font-semibold text-primary uppercase tracking-[0.3em] mb-4 block">Expertise</span>
-          <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-4">
-            Skills & <span className="gradient-text">Tech Stack</span>
-          </h2>
-          <p className="text-muted-foreground max-w-xl mx-auto text-lg">
-            Technologies I use to build intelligent, scalable applications.
+    <section id="skills" className="section-shell bg-[var(--bg-subtle)]">
+      <div className="editorial-container">
+        <div className="grid gap-4 lg:grid-cols-12 lg:items-end mb-12">
+          <div className="min-w-0 lg:col-span-7">
+            <span className="section-kicker">03 / Technical Specification</span>
+            <h2 className="section-heading mt-2">Stack &amp; Capabilities</h2>
+          </div>
+          <p className="min-w-0 lg:col-span-5 text-[14.5px] leading-[1.6] text-[var(--ink-muted)]">
+            Grouped by architectural layer—visual index of tools shipped across internships and
+            public repositories.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {categories.map((cat, catIdx) => (
+        <div className="border-y border-[var(--rule-strong)] divide-y divide-[var(--rule)]">
+          {SKILL_MATRIX.map((row) => (
             <div
-              key={cat.title}
-              className={`glass rounded-2xl p-6 group relative overflow-hidden transition-all duration-700 hover:border-primary/20 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-              style={{ transitionDelay: `${catIdx * 120}ms` }}
+              key={row.domain}
+              className="py-6 grid gap-4 md:grid-cols-12 md:gap-6 items-start"
             >
-              <span className="absolute top-4 right-4 text-4xl opacity-[0.04] font-mono group-hover:opacity-[0.08] transition-opacity duration-500">{cat.icon}</span>
-              <div className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-primary to-accent transition-all duration-700 group-hover:w-full w-0" />
+              <div className="md:col-span-3">
+                <span className="font-mono-tech text-[11.5px] font-medium uppercase tracking-[0.06em] text-[var(--accent)]">
+                  {row.domain}
+                </span>
+                <p className="mt-1.5 text-[12.5px] leading-[1.5] text-[var(--ink-muted)]">
+                  {row.note}
+                </p>
+              </div>
 
-              <h3 className="text-sm font-semibold text-primary mb-5 uppercase tracking-wider">{cat.title}</h3>
-              <div className="flex flex-wrap gap-2">
-                {cat.skills.map((skill, skillIdx) => {
-                  const Logo = techLogoMap[skill];
+              <ul className="md:col-span-9 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-3">
+                {row.tools.map((tool) => {
+                  const Mark = TOOL_MARKS[tool];
                   return (
-                    <span
-                      key={skill}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-muted/60 text-foreground/80 hover:bg-primary/20 hover:text-primary transition-all duration-300 hover:scale-110 hover:shadow-[0_0_20px_-5px_hsla(var(--neon-blue)/0.3)] cursor-default ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-                      style={{ transitionDelay: `${catIdx * 120 + skillIdx * 60}ms`, animationDelay: `${skillIdx * 0.5}s` }}
+                    <li
+                      key={tool}
+                      className="flex items-center gap-2.5 text-[13.5px] font-medium text-[var(--ink)]"
                     >
-                      {Logo && <Logo size={14} />}
-                      {skill}
-                    </span>
+                      {Mark ? (
+                        <span
+                          className="inline-flex h-6 w-6 shrink-0 items-center justify-center border border-[var(--rule)] bg-[var(--bg-elevated)]"
+                          style={{ borderRadius: 'var(--radius-sm)' }}
+                        >
+                          <Mark size={14} />
+                        </span>
+                      ) : (
+                        <span
+                          className="inline-flex h-6 w-6 shrink-0 items-center justify-center border border-[var(--rule)] bg-[var(--bg-elevated)] font-mono-tech text-[9.5px] text-[var(--ink-muted)]"
+                          style={{ borderRadius: 'var(--radius-sm)' }}
+                          aria-hidden="true"
+                        >
+                          {tool.slice(0, 2).toUpperCase()}
+                        </span>
+                      )}
+                      <span className="truncate">{tool}</span>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
             </div>
           ))}
         </div>

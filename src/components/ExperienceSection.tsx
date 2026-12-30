@@ -1,108 +1,83 @@
-import { useScrollReveal } from '@/hooks/useScrollReveal';
-import { Building2 } from 'lucide-react';
-
-const experiences = [
-  {
-    company: 'CryptoTech Laboratories Pvt. Ltd.',
-    role: 'AI Developer Intern',
-    period: 'Feb 2026 – May 2026',
-    description:
-      'Developed an AI pipeline for a digital signature platform using multimodal VLM fine-tuning, QLoRA, and layout-aware document analysis, improving checkbox and signature field recall by 65%. Architected a vectorless RAG backend with FastAPI, LangChain, PyMuPDF, and Docling to preserve document structure and visual hierarchy during retrieval and reasoning. Engineered secure multi-agent workflows using CrewAI, Qdrant, ChromaDB, Pydantic, and MCP-based validation to reduce hallucinations and enforce controlled agent access.',
-    highlights: ['Multimodal VLM Fine-tuning', 'QLoRA', 'Vectorless RAG', 'CrewAI Multi-Agent', 'MCP Validation'],
-    logo: '/cryptotech_logo.jpg',
-  },
-  {
-    company: 'ScalePods',
-    role: 'AI Automation Intern',
-    period: 'Oct 2025 – Jan 2026',
-    description:
-      'Architected AI-driven WhatsApp outreach and lead automation workflows using n8n, Apify, webhooks, and Google Maps data pipelines to manage 500+ leads per week across multiple business domains. Developed conversational agent flows for lead qualification, response handling, meeting scheduling, calendar synchronization, and CRM/dashboard status tracking.',
-    highlights: ['500+ Leads/Week', 'n8n Orchestration', 'WhatsApp AI Outreach', 'CRM Integration'],
-    logo: '/scalepods_logo.jpg',
-  },
-  {
-    company: 'Infosys Springboard',
-    role: 'AI Intern',
-    period: 'Oct 2025 – Dec 2025',
-    description:
-      'Built a financial document intelligence platform to extract entities, analyze sentiment, and generate insights from large-scale reports. Implemented RAG-based search and NLP pipelines using Python, FastAPI, LangChain, and transformer models. Delivered REST APIs and a responsive frontend for document ingestion, analysis, and visualization.',
-    highlights: ['NLP Pipelines', 'RAG-based Search', 'Sentiment Analysis', 'FastAPI + React'],
-    logo: '/infosys_logo.png',
-  },
-];
+import { EXPERIENCES } from '@/data/portfolio';
 
 export default function ExperienceSection() {
-  const { ref, isVisible } = useScrollReveal();
-
   return (
-    <section id="experience" className="py-28" ref={ref}>
-      <div className="container mx-auto px-4">
-        <div className={`text-center mb-20 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          <span className="text-xs font-semibold text-primary uppercase tracking-[0.3em] mb-4 block">Career</span>
-          <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-4">
-            Work <span className="gradient-text">Experience</span>
-          </h2>
-        </div>
-
-        <div className="max-w-3xl mx-auto relative">
-          {/* Animated timeline line */}
-          <div className="absolute left-[27px] md:left-1/2 top-0 bottom-0 w-[2px] md:-translate-x-[1px]">
-            <div
-              className={`h-full bg-gradient-to-b from-primary via-accent to-primary/20 transition-all duration-[1.5s] ease-out origin-top ${isVisible ? 'scale-y-100' : 'scale-y-0'}`}
-            />
+    <section id="experience" className="section-shell">
+      <div className="editorial-container">
+        <div className="grid gap-4 lg:grid-cols-12 lg:items-end mb-12">
+          <div className="lg:col-span-7">
+            <span className="section-kicker">02 / Career Ledger</span>
+            <h2 className="section-heading mt-2">Work Experience</h2>
           </div>
-
-          {experiences.map((exp, i) => (
-            <div
-              key={exp.company}
-              className={`relative flex items-start gap-8 mb-16 last:mb-0 transition-all duration-700 ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-              } ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
-              style={{ transitionDelay: `${400 + i * 300}ms` }}
-            >
-              {/* Timeline dot */}
-              <div className="absolute left-[20px] md:left-1/2 md:-translate-x-1/2 z-10">
-                <div className="relative">
-                  <div className="h-[14px] w-[14px] rounded-full bg-primary border-[3px] border-background" />
-                  <div className="absolute inset-0 h-[14px] w-[14px] rounded-full bg-primary animate-ping opacity-20" />
-                </div>
-              </div>
-
-              {/* Card */}
-              <div className={`ml-16 md:ml-0 md:w-[calc(50%-2rem)] glass rounded-2xl p-6 group relative overflow-hidden hover:border-primary/20 transition-all duration-500 ${i % 2 === 0 ? 'md:mr-auto md:pr-8' : 'md:ml-auto md:pl-8'}`}>
-                {/* Animated side bar */}
-                <div className={`absolute ${i % 2 === 0 ? 'left-0' : 'right-0 md:left-0'} top-0 w-[3px] h-0 group-hover:h-full bg-gradient-to-b from-primary to-accent transition-all duration-700`} />
-                
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-                  <div className="flex items-center gap-3">
-                    <div className="h-10 w-auto min-w-[40px] max-w-[140px] rounded-md overflow-hidden bg-white/5 flex items-center justify-center shrink-0 border border-border/50 p-1">
-                      {exp.logo ? (
-                        <img src={exp.logo} alt={exp.company} className="w-auto h-full object-contain" />
-                      ) : (
-                        <Building2 size={20} className="text-muted-foreground" />
-                      )}
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-bold">{exp.company}</h3>
-                      <p className="text-sm text-primary font-medium">{exp.role}</p>
-                    </div>
-                  </div>
-                  <span className="text-xs text-muted-foreground font-mono bg-muted/60 px-2 py-1 rounded-md whitespace-nowrap self-start">{exp.period}</span>
-                </div>
-                
-                <p className="text-sm text-muted-foreground leading-relaxed mb-4">{exp.description}</p>
-                
-                <div className="flex flex-wrap gap-2">
-                  {exp.highlights.map((h) => (
-                    <span key={h} className="text-[10px] font-medium text-primary/80 bg-primary/10 px-2 py-1 rounded-md">
-                      {h}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
+          <p className="lg:col-span-5 text-[14.5px] leading-[1.6] text-[var(--ink-muted)]">
+            Chronological record of shipped automation, document-understanding ML, and full-stack AI
+            engineering roles.
+          </p>
         </div>
+
+        <ol className="divide-y divide-[var(--rule)] border-y border-[var(--rule-strong)]">
+          {EXPERIENCES.map((exp) => (
+            <li key={exp.id} className="py-8 sm:py-10 grid gap-5 lg:grid-cols-12 lg:gap-10">
+              {/* Fixed date column — guarantees zero heading/badge overlap */}
+              <div className="min-w-0 lg:col-span-3 flex flex-col gap-2">
+                <div
+                  className="inline-flex h-10 w-fit max-w-[140px] items-center justify-center overflow-hidden border border-[var(--rule)] px-2 py-1"
+                  style={{ backgroundColor: exp.logoBg, borderRadius: 'var(--radius-sm)' }}
+                >
+                  <img
+                    src={exp.logo}
+                    alt={`${exp.company} logo`}
+                    className="h-full w-auto max-w-full object-contain"
+                  />
+                </div>
+                <span className="font-mono-tech tabular-nums text-[12.5px] font-medium text-[var(--ink)]">
+                  {exp.period}
+                </span>
+                <span className="font-mono-tech text-[11px] uppercase tracking-[0.05em] text-[var(--ink-muted)]">
+                  {exp.type}
+                </span>
+                {exp.current && (
+                  <span className="mt-0.5 inline-flex w-fit items-center gap-1.5 font-mono-tech text-[10.5px] uppercase tracking-[0.06em] text-[var(--status-ok)]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-ok)]" aria-hidden="true" />
+                    Current Role
+                  </span>
+                )}
+              </div>
+
+              {/* Content column */}
+              <div className="lg:col-span-9">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h3 className="font-display text-[clamp(1.35rem,2vw,1.7rem)] font-medium leading-tight tracking-[-0.015em] text-[var(--ink)]">
+                    {exp.role}
+                  </h3>
+                  <span className="text-[15px] font-medium text-[var(--accent)]">
+                    {exp.company}
+                  </span>
+                </div>
+
+                <p className="prose-measure mt-2 text-[14.5px] leading-[1.58] text-[var(--ink-muted)]">
+                  {exp.scope}
+                </p>
+
+                <ul className="prose-measure mt-4 space-y-2.5 text-[14.5px] leading-[1.6] text-[var(--ink-secondary)]">
+                  {exp.bullets.map((bullet) => (
+                    <li key={bullet} className="flex gap-3">
+                      <span
+                        className="mt-[0.65em] h-px w-3 shrink-0 bg-[var(--rule-strong)]"
+                        aria-hidden="true"
+                      />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <p className="mt-5 font-mono-tech text-[11.5px] leading-[1.6] text-[var(--ink-muted)]">
+                  {exp.stack.join(' · ')}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
